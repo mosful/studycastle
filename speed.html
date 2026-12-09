@@ -572,6 +572,785 @@
     background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
     box-shadow: 0 12px 24px rgba(234, 179, 8, 0.7);
   }
+
+  /* ⚖️ 三變數正反比關係實驗室 & 實戰小遊戲 */
+  .hero-quick-btn {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 100%);
+    color: #0F172A;
+    border: 2px solid #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.96rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hero-quick-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.28);
+  }
+  .rel-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .rel-summary-card {
+    background: #FFFFFF;
+    border: 2px solid #BAE6FD;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .rel-summary-card.direct {
+    border-color: #34D399;
+    background: #ECFDF5;
+  }
+  .rel-summary-card.inverse {
+    border-color: #FB923C;
+    background: #FFF7ED;
+  }
+  .rel-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .rel-badge.direct {
+    background: #059669;
+    color: #FFFFFF;
+  }
+  .rel-badge.inverse {
+    background: #EA580C;
+    color: #FFFFFF;
+  }
+
+  .rel-lab-box {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+    border: 2px solid #38BDF8;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin: 22px 0;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.08);
+  }
+  .lock-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .lock-mode-btn {
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 12px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .lock-mode-btn:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+  }
+  .lock-mode-btn.active {
+    background: #0369A1;
+    border-color: #0369A1;
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(3, 105, 161, 0.28);
+  }
+  .lock-mode-btn.active .lock-sub {
+    color: #E0F2FE;
+  }
+  .lock-title {
+    display: block;
+    font-size: 1rem;
+    font-weight: 900;
+    margin-bottom: 3px;
+  }
+  .lock-sub {
+    display: block;
+    font-size: 0.82rem;
+    color: #475569;
+    font-weight: 700;
+  }
+
+  .var-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .var-card {
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 16px;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .var-card.is-locked {
+    background: #FFFBEB;
+    border-color: #F59E0B;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+  }
+  .var-card.is-driver {
+    border-color: #0284C7;
+    background: #F0F9FF;
+  }
+  .var-card.is-result {
+    border-color: #10B981;
+    background: #ECFDF5;
+  }
+  .var-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .var-name {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #0F172A;
+  }
+  .var-role-pill {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .role-locked { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+  .role-driver { background: #E0F2FE; color: #0369A1; border: 1px solid #38BDF8; }
+  .role-result { background: #D1FAE5; color: #065F46; border: 1px solid #34D399; }
+
+  .var-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .var-num-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #0F172A;
+    background: #FFFFFF;
+    font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+  }
+  .var-num-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+  }
+  .var-unit {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #475569;
+    white-space: nowrap;
+  }
+  .var-ratio-tag {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #334155;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    padding: 6px 10px;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ratio-up { color: #059669; }
+  .ratio-down { color: #EA580C; }
+  .ratio-same { color: #B45309; }
+
+  .quick-mult-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid #BAE6FD;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .quick-mult-btn {
+    background: #E0F2FE;
+    color: #0369A1;
+    border: 1.5px solid #7DD3FC;
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+  .quick-mult-btn:hover {
+    background: #0284C7;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+  .quick-mult-btn.reset-btn {
+    background: #F1F5F9;
+    color: #334155;
+    border-color: #CBD5E1;
+  }
+  .quick-mult-btn.reset-btn:hover {
+    background: #334155;
+    color: #FFFFFF;
+  }
+
+  .rel-compare-visual {
+    background: #FFFFFF;
+    border: 1.5px solid #BAE6FD;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .formula-live-banner {
+    text-align: center;
+    background: #0F172A;
+    color: #F8FAFC;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+  }
+  .compare-bars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .compare-panel {
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .compare-panel.new-panel {
+    background: #F0F9FF;
+    border-color: #7DD3FC;
+  }
+  .bar-row {
+    margin-top: 8px;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    width: 100%;
+    height: 14px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .bar-fill.dist { background: linear-gradient(90deg, #0284C7, #38BDF8); }
+  .bar-fill.time { background: linear-gradient(90deg, #D97706, #FBBF24); }
+  .bar-fill.speed { background: linear-gradient(90deg, #059669, #34D399); }
+
+  .rel-conclusion-banner {
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+  .rel-conclusion-banner.direct {
+    background: #ECFDF5;
+    border: 2px solid #10B981;
+    color: #065F46;
+  }
+  .rel-conclusion-banner.inverse {
+    background: #FFF7ED;
+    border: 2px solid #F97316;
+    color: #9A3412;
+  }
+  .rel-log-list {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rel-log-chip {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  /* 🎮 正反比確認學會小遊戲 */
+  .rel-game-box {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    border: 3px solid #38BDF8;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin: 24px 0;
+    color: #F8FAFC;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+  }
+  .mastery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .mastery-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(148, 163, 184, 0.35);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .mastery-card.done {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: #34D399;
+  }
+  .mastery-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .mastery-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38BDF8, #34D399);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .game-mode-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .game-mode-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #E2E8F0;
+    border: 1.5px solid rgba(148, 163, 184, 0.4);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .game-mode-btn.active {
+    background: #38BDF8;
+    color: #0F172A;
+    border-color: #7DD3FC;
+  }
+  .rel-game-stage {
+    background: rgba(15, 23, 42, 0.65);
+    border: 2px dashed #38BDF8;
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .rel-q-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: rgba(56, 189, 248, 0.22);
+    color: #7DD3FC;
+    border: 1px solid #38BDF8;
+  }
+  .rel-q-prompt {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.65;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+  }
+  .rel-input-answer-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .rel-answer-input {
+    width: 150px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid #7DD3FC;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #0F172A;
+    background: #FFFFFF;
+    font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+  }
+  .rel-submit-btn {
+    background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 14px rgba(34, 197, 94, 0.35);
+  }
+  .rel-submit-btn:hover {
+    transform: translateY(-2px);
+  }
+  .rel-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .rel-choice-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border: 2px solid rgba(125, 211, 252, 0.5);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+  .rel-choice-btn:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.25);
+    border-color: #7DD3FC;
+    transform: translateY(-1px);
+  }
+  .rel-choice-btn.correct {
+    background: #10B981 !important;
+    border-color: #34D399 !important;
+    color: #FFFFFF !important;
+  }
+  .rel-choice-btn.wrong {
+    background: #EF4444 !important;
+    border-color: #F87171 !important;
+    color: #FFFFFF !important;
+  }
+  .rel-game-feedback {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    display: none;
+  }
+  .rel-game-feedback.ok {
+    display: block;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1.5px solid #34D399;
+    color: #D1FAE5;
+  }
+  .rel-game-feedback.ng {
+    display: block;
+    background: rgba(239, 68, 68, 0.2);
+    border: 1.5px solid #F87171;
+    color: #FEE2E2;
+  }
+
+  @media (max-width: 768px) {
+    .rel-summary-grid,
+    .lock-selector-grid,
+    .var-cards-grid,
+    .compare-bars-grid,
+    .mastery-grid,
+    .rel-choice-grid {
+      grid-template-columns: 1fr;
+    }
+    .rel-lab-box,
+    .rel-game-box {
+      padding: 16px;
+    }
+  }
+
+  /* 🎨 可愛角色、圖解金三角、雙軌賽道與題目情境徽章 */
+  .mascot-svg-wrap {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.22));
+    animation: floatMascot 3s ease-in-out infinite;
+  }
+  .mascot-svg-wrap.cheer {
+    animation: cuteBounce 0.55s ease-in-out 2;
+  }
+  .mascot-svg-wrap.encourage {
+    animation: cuteWiggle 0.45s ease-in-out 2;
+  }
+  @keyframes cuteBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    45% { transform: translateY(-10px) scale(1.08); }
+  }
+  @keyframes cuteWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-6deg); }
+    75% { transform: rotate(6deg); }
+  }
+
+  .triangle-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
+    border: 2px solid #7DD3FC;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin: 12px 0 16px;
+  }
+  .triangle-formulas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0369A1;
+  }
+  .triangle-formula-pill {
+    background: #FFFFFF;
+    border: 1.5px solid #BAE6FD;
+    border-radius: 10px;
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);
+  }
+  .rel-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .rel-card-icon {
+    min-width: 54px;
+    height: 46px;
+    padding: 0 8px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+  }
+
+  .lab-guide-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #FFFFFF;
+    border: 2px solid #BAE6FD;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.07);
+  }
+  .lab-guide-avatar {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+  }
+  .lab-guide-speech {
+    position: relative;
+    background: #F0F9FF;
+    border: 1.5px solid #7DD3FC;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0C4A6E;
+    flex: 1;
+    line-height: 1.55;
+  }
+
+  .var-icon-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    margin-right: 4px;
+  }
+  .var-icon-dist { background: #E0F2FE; }
+  .var-icon-time { background: #FEF3C7; }
+  .var-icon-speed { background: #D1FAE5; }
+
+  .dual-track-box {
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .mini-track-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .mini-track-tag {
+    width: 72px;
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #334155;
+    flex-shrink: 0;
+  }
+  .mini-track-lane {
+    flex: 1;
+    height: 32px;
+    background: repeating-linear-gradient(90deg, #E2E8F0 0px, #E2E8F0 16px, #F1F5F9 16px, #F1F5F9 32px);
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid #CBD5E1;
+  }
+  .mini-track-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+  .mini-track-fill.base-lane {
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.35), rgba(100, 116, 139, 0.55));
+  }
+  .mini-track-fill.new-lane {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.35), rgba(2, 132, 199, 0.65));
+  }
+  .mini-track-meta {
+    width: 118px;
+    text-align: right;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #0369A1;
+    flex-shrink: 0;
+  }
+
+  .game-coach-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(125, 211, 252, 0.38);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin: 12px 0 14px;
+  }
+  .game-coach-avatar {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+  }
+  .game-coach-bubble {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #E0F2FE;
+    flex: 1;
+    line-height: 1.55;
+  }
+
+  .quiz-scene-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #E0F2FE 0%, #FEF3C7 100%);
+    border: 2px solid #BAE6FD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.12);
+  }
+  .quiz-opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #E0F2FE;
+    color: #0369A1;
+    font-size: 0.82rem;
+    font-weight: 900;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .quiz-opt-btn {
+    display: flex;
+    align-items: center;
+  }
+  .quiz-opt-btn.correct-opt .quiz-opt-letter,
+  .quiz-opt-btn.wrong-opt .quiz-opt-letter {
+    background: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 768px) {
+    .lab-guide-bar,
+    .game-coach-banner {
+      flex-direction: column;
+      text-align: center;
+    }
+    .mini-track-row {
+      flex-wrap: wrap;
+    }
+    .mini-track-meta {
+      width: 100%;
+      text-align: left;
+    }
+  }
     
 </style>
 </head>
@@ -605,11 +1384,15 @@
   <div class="hero-banner">
     <div class="hero-content">
       <h1>秘魯高鐵奇境：速率魔法特快車</h1>
-      <p>從南美洲馬丘比丘印加古道與臺灣高鐵 288km/h 出發，精通速率三大定義、公式金三角、時速分速秒速換算、平均速率防陷阱與相遇追趕問題！</p>
+      <p>從南美洲馬丘比丘印加古道與臺灣高鐵 288km/h 出發，精通速率三大定義、公式金三角與三變數正反比關係、時速分速秒速換算、平均速率防陷阱與相遇追趕問題！</p>
+      <button class="hero-quick-btn" onclick="openRelationLabShortcut()">
+        <span>⚖️</span>
+        <span>直達「速率＝距離÷時間」三變數正反比實驗室 & 挑戰小遊戲</span>
+      </button>
     </div>
     <div class="hero-mascot">
-      <div class="mascot-avatar">🚄</div>
-      <div class="mascot-bubble" id="mascotMessage">歡迎搭乘速率魔法特快車！準備啟程了嗎？</div>
+      <div class="mascot-svg-wrap" id="heroMascotAvatar" aria-hidden="true"></div>
+      <div class="mascot-bubble" id="mascotMessage">歡迎搭乘速率魔法特快車！我是小鐵車長，準備啟程了嗎？</div>
     </div>
   </div>
 </section>
@@ -624,8 +1407,8 @@
     <span class="stage-tab-title">速率意義與三大單位</span>
   </div>
   <div class="stage-tab" onclick="gotoStage(2)">
-    <span class="stage-tab-num">Stage 2</span>
-    <span class="stage-tab-title">公式金三角互推</span>
+    <span class="stage-tab-num">Stage 2 🆕</span>
+    <span class="stage-tab-title">公式金三角與正反比</span>
   </div>
   <div class="stage-tab" onclick="gotoStage(3)">
     <span class="stage-tab-num">Stage 3</span>
@@ -794,9 +1577,107 @@ function resetCombo() {
   document.getElementById('comboText').textContent = userCombo;
 }
 
-function updateMascot(msg) {
+function renderTrainMascotSvg(mood = 'happy') {
+  const isCheer = mood === 'cheer' || mood === 'crown';
+  const isEnc = mood === 'encourage';
+  const eyes = isCheer
+    ? `<path d="M24 38 Q28 33 32 38" stroke="#0F172A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+       <path d="M40 38 Q44 33 48 38" stroke="#0F172A" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="28" cy="37" r="3.2" fill="#0F172A"/><circle cx="29.2" cy="35.8" r="1.1" fill="#FFFFFF"/>
+       <circle cx="44" cy="37" r="3.2" fill="#0F172A"/><circle cx="45.2" cy="35.8" r="1.1" fill="#FFFFFF"/>`;
+  const mouth = isCheer
+    ? `<path d="M30 44 Q36 51 42 44 Z" fill="#F43F5E"/>`
+    : isEnc
+      ? `<path d="M32 46 Q36 43 40 46" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+      : `<path d="M31 44 Q36 49 41 44" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const crown = mood === 'crown'
+    ? `<polygon points="24,14 29,5 36,12 43,5 48,14" fill="#FACC15" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/>`
+    : '';
+  return `
+    <svg viewBox="0 0 72 72" width="100%" height="100%" role="img" aria-label="小鐵車長">
+      <circle cx="36" cy="38" r="28" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="3"/>
+      ${crown}
+      <rect x="20" y="13" width="32" height="10" rx="5" fill="#0369A1"/>
+      <rect x="16" y="21" width="40" height="4.5" rx="2.2" fill="#0284C7"/>
+      <circle cx="36" cy="18" r="3" fill="#FACC15"/>
+      <rect x="18" y="25" width="36" height="31" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+      <rect x="22" y="28" width="28" height="4" rx="2" fill="#38BDF8"/>
+      ${eyes}
+      <ellipse cx="22.5" cy="42.5" rx="3.5" ry="2.1" fill="#FDA4AF" opacity="0.85"/>
+      <ellipse cx="49.5" cy="42.5" rx="3.5" ry="2.1" fill="#FDA4AF" opacity="0.85"/>
+      ${mouth}
+      <circle cx="24" cy="56" r="4" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
+      <circle cx="48" cy="56" r="4" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
+    </svg>
+  `;
+}
+
+function renderAlpacaCoachSvg(mood = 'happy') {
+  const isCheer = mood === 'cheer' || mood === 'crown';
+  const isEnc = mood === 'encourage';
+  const eyes = isCheer
+    ? `<path d="M25 36 Q29 31 33 36" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+       <path d="M39 36 Q43 31 47 36" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="29" cy="35" r="3" fill="#1E293B"/><circle cx="30" cy="34" r="1" fill="#FFFFFF"/>
+       <circle cx="43" cy="35" r="3" fill="#1E293B"/><circle cx="44" cy="34" r="1" fill="#FFFFFF"/>`;
+  const mouth = isCheer
+    ? `<path d="M31 43 Q36 49 41 43" stroke="#EA580C" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    : isEnc
+      ? `<circle cx="36" cy="44" r="2.2" fill="#FB923C"/>`
+      : `<path d="M32 42 Q36 46 40 42" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const crown = mood === 'crown'
+    ? `<polygon points="26,15 30,6 36,12 42,6 46,15" fill="#FACC15" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round"/>`
+    : '';
+  return `
+    <svg viewBox="0 0 72 72" width="100%" height="100%" role="img" aria-label="秘魯羊駝小教練">
+      <circle cx="36" cy="38" r="29" fill="#1E293B" stroke="#38BDF8" stroke-width="2.5"/>
+      <ellipse cx="24" cy="20" rx="5.5" ry="11" transform="rotate(-14 24 20)" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+      <ellipse cx="24" cy="21" rx="2.6" ry="6" transform="rotate(-14 24 21)" fill="#FDA4AF"/>
+      <ellipse cx="48" cy="20" rx="5.5" ry="11" transform="rotate(14 48 20)" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+      <ellipse cx="48" cy="21" rx="2.6" ry="6" transform="rotate(14 48 21)" fill="#FDA4AF"/>
+      ${crown}
+      <circle cx="36" cy="38" r="17" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+      <circle cx="29" cy="24" r="5" fill="#FFFBEB"/>
+      <circle cx="36" cy="22" r="5.5" fill="#FFFBEB"/>
+      <circle cx="43" cy="24" r="5" fill="#FFFBEB"/>
+      ${eyes}
+      <ellipse cx="23.5" cy="40" rx="3.2" ry="2" fill="#FDA4AF" opacity="0.85"/>
+      <ellipse cx="48.5" cy="40" rx="3.2" ry="2" fill="#FDA4AF" opacity="0.85"/>
+      ${mouth}
+      <path d="M22 52 Q36 59 50 52 L48 61 Q36 65 24 61 Z" fill="#F43F5E"/>
+      <path d="M26 55 L31 59 L36 55 L41 59 L46 55" stroke="#FDE047" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  `;
+}
+
+function getSpeedQuizBadge(qText) {
+  if (/正比|反比|速率固定|距離固定|時間固定/.test(qText)) return '⚖️';
+  if (/高鐵|列車/.test(qText)) return '🚄';
+  if (/馬丘比丘|登山/.test(qText)) return '🏔️';
+  if (/自行車|腳踏車/.test(qText)) return '🚲';
+  if (/機車/.test(qText)) return '🛵';
+  if (/客輪|船/.test(qText)) return '🚢';
+  if (/鴕鳥/.test(qText)) return '🐦';
+  if (/海豚|飛魚/.test(qText)) return '🐬';
+  if (/馬/.test(qText)) return '🐎';
+  if (/狗/.test(qText)) return '🐕';
+  if (/跑步|慢跑|博爾特/.test(qText)) return '🏃';
+  if (/開車/.test(qText)) return '🚗';
+  if (/秒|分鐘|小時|日/.test(qText)) return '⏱️';
+  return '🎯';
+}
+
+function updateMascot(msg, mood = 'happy') {
   const el = document.getElementById('mascotMessage');
   if (el) el.textContent = msg;
+  const avatar = document.getElementById('heroMascotAvatar');
+  if (avatar) {
+    avatar.innerHTML = renderTrainMascotSvg(mood);
+    avatar.classList.remove('cheer', 'encourage');
+    void avatar.offsetWidth;
+    if (mood === 'cheer' || mood === 'crown') avatar.classList.add('cheer');
+    if (mood === 'encourage') avatar.classList.add('encourage');
+  }
 }
 
 function shuffleArray(arr) {
@@ -883,23 +1764,89 @@ const stageData = [
     ]
   },
 
-  // Stage 2: 距離、時間與速率公式金三角 (7-2)
+  // Stage 2: 距離、時間與速率公式金三角與三變數正反比 (7-2)
   {
-    title: "第二關：距離、時間與速率公式金三角 (7-2)",
-    icon: "📐",
+    title: "第二關：公式金三角與「速率＝距離÷時間」三變數關係 (7-2)",
+    icon: "⚖️",
     concept: `
-      <strong>牢記「路程公式金三角」，一題破解三大未知數：</strong><br>
-      <div style="background:#E0F2FE; padding:12px; border-radius:8px; font-size:1.1rem; font-weight:800; color:#0369A1; text-align:center; margin:8px 0;">
-        ▲ 距離在上方，速率與時間在下方<br>
-        ① 距離 ＝ 速率 × 時間<br>
-        ② 時間 ＝ 距離 ÷ 速率<br>
-        ③ 速率 ＝ 距離 ÷ 時間
-      </div><br>
-      • <strong>例題：</strong>自行車時速 20 公里，騎了 4 小時，共行駛多少公里？<br>
-        距離 ＝ 20 × 4 ＝ 80 公里。<br>
-      • <strong>例題：</strong>騎機車時速 50 公里，要行駛 150 公里需要多少時間？<br>
-        時間 ＝ 150 ÷ 50 ＝ 3 小時。
+      <strong>1. 牢記「路程公式金三角」，一題破解三大未知數：</strong><br>
+      <div class="triangle-showcase">
+        <svg width="188" height="162" viewBox="0 0 188 162" role="img" aria-label="速率距離時間公式金三角圖解">
+          <defs>
+            <linearGradient id="triTop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#0284C7"/>
+            </linearGradient>
+            <linearGradient id="triLeft" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#34D399"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+            <linearGradient id="triRight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+          <polygon points="94,10 176,148 12,148" fill="#FFFFFF" stroke="#0369A1" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="94,14 134,82 54,82" fill="url(#triTop)"/>
+          <polygon points="52,85 92,85 92,145 16,145" fill="url(#triLeft)"/>
+          <polygon points="96,85 136,85 172,145 96,145" fill="url(#triRight)"/>
+          <line x1="48" y1="84" x2="140" y2="84" stroke="#0369A1" stroke-width="3.5"/>
+          <line x1="94" y1="84" x2="94" y2="148" stroke="#0369A1" stroke-width="3.5"/>
+          <text x="94" y="54" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900">🛣️ 距離</text>
+          <text x="94" y="73" text-anchor="middle" fill="#E0F2FE" font-size="11" font-weight="800">(d)</text>
+          <text x="58" y="120" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900">🚄 速率</text>
+          <text x="58" y="137" text-anchor="middle" fill="#D1FAE5" font-size="11" font-weight="800">(v)</text>
+          <text x="130" y="120" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900">⏱️ 時間</text>
+          <text x="130" y="137" text-anchor="middle" fill="#FEF3C7" font-size="11" font-weight="800">(t)</text>
+          <circle cx="94" cy="84" r="10" fill="#FFFFFF" stroke="#0369A1" stroke-width="2.5"/>
+          <text x="94" y="88" text-anchor="middle" fill="#0369A1" font-size="12" font-weight="900">÷</text>
+          <circle cx="94" cy="122" r="10" fill="#FFFFFF" stroke="#0369A1" stroke-width="2.5"/>
+          <text x="94" y="126" text-anchor="middle" fill="#0369A1" font-size="12" font-weight="900">×</text>
+        </svg>
+        <div class="triangle-formulas">
+          <div class="triangle-formula-pill"><span>🚄</span><span>① 速率 ＝ 距離 ÷ 時間（遮住速率，上除下）</span></div>
+          <div class="triangle-formula-pill"><span>🛣️</span><span>② 距離 ＝ 速率 × 時間（遮住距離，左乘右）</span></div>
+          <div class="triangle-formula-pill"><span>⏱️</span><span>③ 時間 ＝ 距離 ÷ 速率（遮住時間，上除下）</span></div>
+        </div>
+      </div>
+      <strong>2. 固定一個變數，看另外兩個變數的「正比／反比」關係：</strong>
+      <div class="rel-summary-grid">
+        <div class="rel-summary-card direct">
+          <div class="rel-card-head">
+            <div class="rel-card-icon">🦙💨</div>
+            <div>
+              <span class="rel-badge direct">🔒 速率固定 ➔ 正比</span><br>
+              <strong>距離與時間成正比</strong>
+            </div>
+          </div>
+          距離變為原來 <strong>2 倍</strong> ➔ 時間也變為原來 <strong>2 倍</strong><br>
+          距離變為原來 <strong>1/2 倍</strong> ➔ 時間也變為原來 <strong>1/2 倍</strong>
+        </div>
+        <div class="rel-summary-card direct">
+          <div class="rel-card-head">
+            <div class="rel-card-icon">🚀🚲</div>
+            <div>
+              <span class="rel-badge direct">🔒 時間固定 ➔ 正比</span><br>
+              <strong>距離與速率成正比</strong>
+            </div>
+          </div>
+          速率變為原來 <strong>2 倍</strong> ➔ 距離也變為原來 <strong>2 倍</strong><br>
+          距離變為原來 <strong>3 倍</strong> ➔ 速率也變為原來 <strong>3 倍</strong>
+        </div>
+        <div class="rel-summary-card inverse">
+          <div class="rel-card-head">
+            <div class="rel-card-icon">🐆⚖️🐢</div>
+            <div>
+              <span class="rel-badge inverse">🔒 距離固定 ➔ 反比</span><br>
+              <strong>速率與時間成反比</strong>
+            </div>
+          </div>
+          速率變為原來 <strong>2 倍</strong> ➔ 時間變為原來 <strong>1/2 倍</strong><br>
+          時間變為原來 <strong>3 倍</strong> ➔ 速率變為原來 <strong>1/3 倍</strong>
+        </div>
+      </div>
     `,
+    hasRelationLab: true,
     quizzes: [
       {
         q: "立生騎自行車環島，以時速 20 公里連續騎了 4 小時，他一共騎了多少公里？",
@@ -918,6 +1865,24 @@ const stageData = [
         options: ["0.5 小時 (30分鐘)", "1 小時", "0.25 小時 (15分鐘)", "2 小時"],
         ans: "0.5 小時 (30分鐘)",
         explain: "時間 = 144 ÷ 288 = 0.5 小時 = 30 分鐘。"
+      },
+      {
+        q: "當「速率固定」時，如果行駛的距離變成原來的 2 倍，所需要的時間會變成原來的幾倍？",
+        options: ["2 倍（正比關係）", "1/2 倍（反比關係）", "4 倍", "不變"],
+        ans: "2 倍（正比關係）",
+        explain: "速率固定時，距離與時間成正比。距離 × 2，時間也要 × 2（例如時速 60 公里，走 120 公里要 2 小時，走 240 公里就要 4 小時）。"
+      },
+      {
+        q: "當「距離固定」時，如果開車的速率加快成原來的 3 倍，到達目的地所需的時間會變成原來的幾倍？",
+        options: ["1/3 倍（反比關係）", "3 倍（正比關係）", "6 倍", "不變"],
+        ans: "1/3 倍（反比關係）",
+        explain: "距離固定時，速率與時間成反比。速率 × 3，時間就 ÷ 3（變成原來的 1/3 倍）。"
+      },
+      {
+        q: "當「時間固定」為 2 小時，甲車時速是乙車的 2.5 倍，那麼甲車行駛的距離是乙車的幾倍？",
+        options: ["2.5 倍（正比關係）", "1/2.5 倍（反比關係）", "5 倍", "一樣遠"],
+        ans: "2.5 倍（正比關係）",
+        explain: "時間固定時，距離與速率成正比。速率變成 2.5 倍，相同時間內走出的距離也是 2.5 倍。"
       }
     ]
   },
@@ -1047,6 +2012,8 @@ const glossaryTerms = [
   { term: "時速 (km/h)", def: "物體平均每 1 小時所移動的距離（公里）。" },
   { term: "分速 (m/min)", def: "物體平均每 1 分鐘所移動的距離（公尺）。" },
   { term: "秒速 (m/s)", def: "物體平均每 1 秒鐘所移動的距離（公尺）。" },
+  { term: "正比關係（固定速率或時間）", def: "速率固定時，距離與時間成正比（距離變 2 倍，時間也變 2 倍）；時間固定時，距離與速率成正比（速率變 2 倍，距離也變 2 倍）。" },
+  { term: "反比關係（固定距離）", def: "距離固定時，速率與時間成反比（速率變 2 倍，時間變 1/2 倍；開得越快，花的時間越少）。" },
   { term: "平均速率 (Average Speed)", def: "全程總距離除以全程總時間。公式：平均速率 ＝ 總距離 ÷ 總時間。" },
   { term: "相遇問題 (Encounter Problem)", def: "兩物體相向而行時，相遇時間 ＝ 總距離 ÷ (速率和)。" }
 ];
@@ -1112,6 +2079,232 @@ function renderStage(stageIdx) {
     `;
   }
 
+  if (data.hasRelationLab) {
+    html += `
+      <div class="rel-lab-box" id="speedRelationLab">
+        <h3 style="margin-bottom:6px; color:var(--primary-dark); display:flex; align-items:center; gap:8px; font-size:1.25rem;">
+          <span>⚖️</span><span>互動實驗室：速率 ＝ 距離 ÷ 時間（三變數連動模擬器）</span>
+        </h3>
+        <p style="color:var(--text-muted); margin-bottom:12px; font-size:0.96rem;">
+          先選一個要<strong>🔒 鎖定（固定不變）</strong>的變數，再自由輸入數字、拖動滑桿，或按倍率按鈕，觀察另外兩個變數怎麼同步變化！
+        </p>
+
+        <div class="lab-guide-bar">
+          <div class="lab-guide-avatar" id="labGuideAvatar" aria-hidden="true"></div>
+          <div class="lab-guide-speech" id="labGuideSpeech">
+            嗨！我是小鐵車長 🚄 先試著按下面的「× 2 倍」，看看鎖定速率時，距離和時間是不是像雙胞胎一樣一起變 2 倍！
+          </div>
+        </div>
+
+        <div class="lock-selector-grid">
+          <button type="button" class="lock-mode-btn active" id="lockBtn_speed" onclick="setRelationLock('speed')">
+            <span class="lock-title">🔒 固定速率 (v)</span>
+            <span class="lock-sub">距離與時間成【正比】</span>
+          </button>
+          <button type="button" class="lock-mode-btn" id="lockBtn_time" onclick="setRelationLock('time')">
+            <span class="lock-title">🔒 固定時間 (t)</span>
+            <span class="lock-sub">距離與速率成【正比】</span>
+          </button>
+          <button type="button" class="lock-mode-btn" id="lockBtn_distance" onclick="setRelationLock('distance')">
+            <span class="lock-title">🔒 固定距離 (d)</span>
+            <span class="lock-sub">速率與時間成【反比】</span>
+          </button>
+        </div>
+
+        <div class="var-cards-grid">
+          <div class="var-card" id="varCard_distance">
+            <div class="var-card-top">
+              <span class="var-name"><span class="var-icon-badge var-icon-dist">🛣️</span>距離 (d)</span>
+              <span class="var-role-pill" id="varRole_distance">自由調整</span>
+            </div>
+            <div class="var-input-row">
+              <input type="number" class="var-num-input" id="relInput_distance" min="1" max="5000" step="any" value="120" oninput="onRelationInput('distance')">
+              <span class="var-unit">公里</span>
+            </div>
+            <input type="range" id="relSlider_distance" min="10" max="600" step="10" value="120" style="width:100%; accent-color:#0284C7;" oninput="onRelationSlider('distance')">
+            <div class="var-ratio-tag">
+              <span>基準：<strong id="relBase_distance">120</strong> 公里</span>
+              <span id="relRatio_distance" class="ratio-same">× 1 倍</span>
+            </div>
+          </div>
+
+          <div class="var-card" id="varCard_time">
+            <div class="var-card-top">
+              <span class="var-name"><span class="var-icon-badge var-icon-time">⏱️</span>時間 (t)</span>
+              <span class="var-role-pill" id="varRole_time">自動連動</span>
+            </div>
+            <div class="var-input-row">
+              <input type="number" class="var-num-input" id="relInput_time" min="0.1" max="500" step="any" value="2" oninput="onRelationInput('time')">
+              <span class="var-unit">小時</span>
+            </div>
+            <input type="range" id="relSlider_time" min="0.5" max="12" step="0.5" value="2" style="width:100%; accent-color:#D97706;" oninput="onRelationSlider('time')">
+            <div class="var-ratio-tag">
+              <span>基準：<strong id="relBase_time">2</strong> 小時</span>
+              <span id="relRatio_time" class="ratio-same">× 1 倍</span>
+            </div>
+          </div>
+
+          <div class="var-card" id="varCard_speed">
+            <div class="var-card-top">
+              <span class="var-name"><span class="var-icon-badge var-icon-speed">🚄</span>速率 (v)</span>
+              <span class="var-role-pill" id="varRole_speed">🔒 固定不變</span>
+            </div>
+            <div class="var-input-row">
+              <input type="number" class="var-num-input" id="relInput_speed" min="1" max="1000" step="any" value="60" oninput="onRelationInput('speed')">
+              <span class="var-unit">公里/時</span>
+            </div>
+            <input type="range" id="relSlider_speed" min="10" max="300" step="5" value="60" style="width:100%; accent-color:#059669;" oninput="onRelationSlider('speed')">
+            <div class="var-ratio-tag">
+              <span>基準：<strong id="relBase_speed">60</strong> 公里/時</span>
+              <span id="relRatio_speed" class="ratio-same">🔒 固定</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-mult-bar">
+          <span style="font-weight:900; color:#0369A1; font-size:0.92rem;" id="quickMultLabel">⚡ 一鍵測試「距離」倍率：</span>
+          <button type="button" class="quick-mult-btn" onclick="applyRelationMultiplier(1/3)">÷ 3（變 1/3 倍）</button>
+          <button type="button" class="quick-mult-btn" onclick="applyRelationMultiplier(0.5)">÷ 2（變 1/2 倍）</button>
+          <button type="button" class="quick-mult-btn" onclick="applyRelationMultiplier(2)">× 2 倍</button>
+          <button type="button" class="quick-mult-btn" onclick="applyRelationMultiplier(3)">× 3 倍</button>
+          <button type="button" class="quick-mult-btn" onclick="applyRelationMultiplier(4)">× 4 倍</button>
+          <button type="button" class="quick-mult-btn reset-btn" onclick="resetRelationToBase()">↺ 回到基準</button>
+          <button type="button" class="quick-mult-btn reset-btn" onclick="saveCurrentAsBase()">📌 設目前為新基準</button>
+        </div>
+
+        <div class="rel-compare-visual">
+          <div class="formula-live-banner" id="relFormulaLive">
+            速率 60 km/h ＝ 距離 120 km ÷ 時間 2 小時
+          </div>
+
+          <div class="dual-track-box">
+            <div style="font-weight:900; color:#0369A1; font-size:0.9rem;">🏁 可愛列車雙軌路程對比（觀察距離長短與車速變化）</div>
+            <div class="mini-track-row">
+              <span class="mini-track-tag">📌 基準車</span>
+              <div class="mini-track-lane">
+                <div class="mini-track-fill base-lane" id="trackBaseFill" style="width:50%;">🚃</div>
+              </div>
+              <span class="mini-track-meta" id="trackBaseMeta">120km / 2時</span>
+            </div>
+            <div class="mini-track-row">
+              <span class="mini-track-tag">✨ 實驗車</span>
+              <div class="mini-track-lane">
+                <div class="mini-track-fill new-lane" id="trackNewFill" style="width:50%;">🚄💨</div>
+              </div>
+              <span class="mini-track-meta" id="trackNewMeta">120km / 2時</span>
+            </div>
+          </div>
+
+          <div class="compare-bars-grid">
+            <div class="compare-panel">
+              <div style="font-weight:900; color:#475569; margin-bottom:4px;">📌 原本基準（× 1）</div>
+              <div class="bar-row">
+                <div class="bar-label"><span>🛣️ 距離</span><span id="barBaseDistText">120 km</span></div>
+                <div class="bar-track"><div class="bar-fill dist" id="barBaseDist" style="width:50%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>⏱️ 時間</span><span id="barBaseTimeText">2 小時</span></div>
+                <div class="bar-track"><div class="bar-fill time" id="barBaseTime" style="width:50%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>🚄 速率</span><span id="barBaseSpeedText">60 km/h</span></div>
+                <div class="bar-track"><div class="bar-fill speed" id="barBaseSpeed" style="width:50%;"></div></div>
+              </div>
+            </div>
+
+            <div class="compare-panel new-panel">
+              <div style="font-weight:900; color:#0369A1; margin-bottom:4px;">✨ 改變後結果</div>
+              <div class="bar-row">
+                <div class="bar-label"><span>🛣️ 距離</span><span id="barNewDistText">120 km</span></div>
+                <div class="bar-track"><div class="bar-fill dist" id="barNewDist" style="width:50%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>⏱️ 時間</span><span id="barNewTimeText">2 小時</span></div>
+                <div class="bar-track"><div class="bar-fill time" id="barNewTime" style="width:50%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>🚄 速率</span><span id="barNewSpeedText">60 km/h</span></div>
+                <div class="bar-track"><div class="bar-fill speed" id="barNewSpeed" style="width:50%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rel-conclusion-banner direct" id="relConclusionBanner">
+            💡 試試按上方的「× 2 倍」或直接修改數字，立即觀察正反比規律！
+          </div>
+          <div class="rel-log-list" id="relLogList"></div>
+        </div>
+      </div>
+
+      <div class="rel-game-box" id="speedRelationGame">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1.5px solid rgba(148,163,184,0.3); padding-bottom:12px;">
+          <div style="font-size:1.25rem; font-weight:900; color:#7DD3FC; display:flex; align-items:center; gap:8px;">
+            <span>🎮</span><span>互動確認小遊戲：三變數正反比實戰挑戰賽</span>
+          </div>
+          <div style="display:flex; gap:10px; font-weight:800; font-size:0.95rem;">
+            <span style="background:rgba(255,255,255,0.12); padding:4px 12px; border-radius:999px;">
+              答對：<span id="relGameCorrect" style="color:#34D399;">0</span> / <span id="relGameTotal">0</span>
+            </span>
+            <span style="background:rgba(255,255,255,0.12); padding:4px 12px; border-radius:999px;">
+              連對：<span id="relGameStreak" style="color:#FBBF24;">0</span> 🔥
+            </span>
+          </div>
+        </div>
+
+        <p style="color:#CBD5E1; font-size:0.92rem; margin-top:10px;">
+          每種關係各答對 <strong>2 題</strong> 即可解鎖「正反比大師認證」！（支援直接輸入數字作答與倍率觀念測驗）
+        </p>
+
+        <div class="game-coach-banner">
+          <div class="game-coach-avatar" id="gameCoachAvatar" aria-hidden="true"></div>
+          <div class="game-coach-bubble" id="gameCoachBubble">
+            🦙 嗨！我是秘魯羊駝小教練！先看清楚題目裡【哪一個變數被固定】，就能秒判斷正比還是反比喔！
+          </div>
+        </div>
+
+        <div class="mastery-grid">
+          <div class="mastery-card" id="masteryCard_speed">
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:800;">
+              <span>🔒 速率固定（正比）</span>
+              <span id="masteryText_speed">0 / 2</span>
+            </div>
+            <div class="mastery-bar-bg"><div class="mastery-bar-fill" id="masteryFill_speed" style="width:0%;"></div></div>
+          </div>
+          <div class="mastery-card" id="masteryCard_time">
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:800;">
+              <span>🔒 時間固定（正比）</span>
+              <span id="masteryText_time">0 / 2</span>
+            </div>
+            <div class="mastery-bar-bg"><div class="mastery-bar-fill" id="masteryFill_time" style="width:0%;"></div></div>
+          </div>
+          <div class="mastery-card" id="masteryCard_distance">
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:800;">
+              <span>🔒 距離固定（反比）</span>
+              <span id="masteryText_distance">0 / 2</span>
+            </div>
+            <div class="mastery-bar-bg"><div class="mastery-bar-fill" id="masteryFill_distance" style="width:0%;"></div></div>
+          </div>
+        </div>
+
+        <div class="game-mode-tabs">
+          <button type="button" class="game-mode-btn active" id="relModeBtn_mixed" onclick="setRelGameMode('mixed')">🎲 綜合挑戰（自動出題）</button>
+          <button type="button" class="game-mode-btn" id="relModeBtn_input" onclick="setRelGameMode('input')">✍️ 數字填空實戰</button>
+          <button type="button" class="game-mode-btn" id="relModeBtn_choice" onclick="setRelGameMode('choice')">🧠 倍率觀念判斷</button>
+        </div>
+
+        <div class="rel-game-stage">
+          <div class="rel-q-badge" id="relGameBadge">🔒 速率固定・數字填空</div>
+          <div class="rel-q-prompt" id="relGamePrompt">載入題目中...</div>
+          <div id="relGameInteractArea"></div>
+          <div class="rel-game-feedback" id="relGameFeedback"></div>
+          <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-next-stage" id="relNextQBtn" style="padding:9px 18px; font-size:0.95rem;" onclick="nextRelGameQuestion()">➡️ 換下一題</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   if (data.hasConvertTool) {
     html += `
       <div class="lab-widget">
@@ -1139,23 +2332,29 @@ function renderStage(stageIdx) {
       <div class="quiz-list" id="stageQuizList">
   `;
 
+  const optLetters = ['A', 'B', 'C', 'D'];
   data.quizzes.forEach((quiz, qIdx) => {
     const shuffledOptions = shuffleArray(quiz.options);
+    const sceneIcon = getSpeedQuizBadge(quiz.q);
     html += `
       <div class="quiz-item" id="quizCard_${stageIdx}_${qIdx}">
         <div class="quiz-header">
-          <span class="quiz-qnum">題目 ${qIdx + 1}</span>
-          <div class="quiz-text">${quiz.q}</div>
+          <div class="quiz-scene-badge" title="情境圖示">${sceneIcon}</div>
+          <div style="flex:1;">
+            <span class="quiz-qnum">題目 ${qIdx + 1}</span>
+            <div class="quiz-text" style="margin-top:6px;">${quiz.q}</div>
+          </div>
         </div>
         <div class="quiz-options">
-          ${shuffledOptions.map(opt => `
+          ${shuffledOptions.map((opt, oIdx) => `
             <button class="quiz-opt-btn" onclick="checkAnswer(${stageIdx}, ${qIdx}, this, '${encodeURIComponent(opt)}', '${encodeURIComponent(quiz.ans)}')">
-              ${opt}
+              <span class="quiz-opt-letter">${optLetters[oIdx] || (oIdx + 1)}</span>
+              <span>${opt}</span>
             </button>
           `).join('')}
         </div>
         <div class="quiz-explain" id="explain_${stageIdx}_${qIdx}">
-          <strong>💡 詳解分析：</strong> ${quiz.explain}
+          <strong>🦉 小博士解題筆記：</strong> ${quiz.explain}
         </div>
       </div>
     `;
@@ -1177,6 +2376,10 @@ function renderStage(stageIdx) {
 
   if (data.hasTrainLab) {
     updateTrainSim();
+  }
+  if (data.hasRelationLab) {
+    initRelationLab();
+    initRelationGame();
   }
   if (data.hasConvertTool) {
     doConvertSpeed();
@@ -1233,6 +2436,667 @@ function doConvertSpeed() {
   `;
 }
 
+// --- ⚖️ 三變數正反比互動實驗室（速率 ＝ 距離 ÷ 時間） ---
+const relState = {
+  locked: 'speed',
+  driver: 'distance',
+  base: { distance: 120, time: 2, speed: 60 },
+  curr: { distance: 120, time: 2, speed: 60 },
+  logs: []
+};
+
+const REL_VAR_META = {
+  distance: { name: '距離', unit: '公里', shortUnit: 'km' },
+  time: { name: '時間', unit: '小時', shortUnit: '小時' },
+  speed: { name: '速率', unit: '公里/時', shortUnit: 'km/h' }
+};
+
+function fmtRelNum(n) {
+  if (!isFinite(n)) return '0';
+  const rounded = Math.round(n * 100) / 100;
+  return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+}
+
+function fmtRatioBadge(ratio) {
+  if (!isFinite(ratio) || Math.abs(ratio - 1) < 0.005) {
+    return { text: '× 1 倍（不變）', cls: 'ratio-same', short: '1 倍' };
+  }
+  const commonFracs = [
+    { val: 1 / 2, label: '1/2 倍（÷ 2）', short: '1/2 倍' },
+    { val: 1 / 3, label: '1/3 倍（÷ 3）', short: '1/3 倍' },
+    { val: 1 / 4, label: '1/4 倍（÷ 4）', short: '1/4 倍' },
+    { val: 1 / 5, label: '1/5 倍（÷ 5）', short: '1/5 倍' },
+    { val: 2 / 3, label: '2/3 倍', short: '2/3 倍' },
+    { val: 3 / 4, label: '3/4 倍', short: '3/4 倍' }
+  ];
+  for (const f of commonFracs) {
+    if (Math.abs(ratio - f.val) < 0.015) {
+      return { text: f.label, cls: 'ratio-down', short: f.short };
+    }
+  }
+  const numStr = fmtRelNum(ratio);
+  return {
+    text: `× ${numStr} 倍`,
+    cls: ratio > 1 ? 'ratio-up' : 'ratio-down',
+    short: `${numStr} 倍`
+  };
+}
+
+function getDefaultDriverForLock(lockVar) {
+  if (lockVar === 'speed') return 'distance';
+  if (lockVar === 'time') return 'speed';
+  return 'speed';
+}
+
+function getLinkedVar(lockVar, driverVar) {
+  const vars = ['distance', 'time', 'speed'];
+  return vars.find(v => v !== lockVar && v !== driverVar) || 'time';
+}
+
+function openRelationLabShortcut() {
+  playSound('click');
+  renderStage(2);
+  setTimeout(() => {
+    const el = document.getElementById('speedRelationLab');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+}
+
+function initRelationLab() {
+  updateRelationUI();
+}
+
+function setRelationLock(lockVar) {
+  playSound('click');
+  relState.locked = lockVar;
+  relState.driver = getDefaultDriverForLock(lockVar);
+  relState.base = {
+    distance: relState.curr.distance,
+    time: relState.curr.time,
+    speed: relState.curr.speed
+  };
+  updateRelationUI();
+}
+
+function solveRelationFrom(changedVar, newVal, shouldLog = false) {
+  const val = parseFloat(newVal);
+  if (isNaN(val) || val <= 0) return;
+
+  if (changedVar === relState.locked) {
+    // 允許直接修改被鎖定的固定基準值，並以目前 driver 保持不變重算連動變數
+    relState.curr[changedVar] = val;
+    const keepVar = relState.driver;
+    const targetVar = getLinkedVar(changedVar, keepVar);
+    if (targetVar === 'distance') {
+      relState.curr.distance = relState.curr.speed * relState.curr.time;
+    } else if (targetVar === 'time') {
+      relState.curr.time = relState.curr.distance / relState.curr.speed;
+    } else {
+      relState.curr.speed = relState.curr.distance / relState.curr.time;
+    }
+    relState.base = { ...relState.curr };
+    updateRelationUI();
+    return;
+  }
+
+  relState.driver = changedVar;
+  relState.curr[changedVar] = val;
+
+  if (relState.locked === 'speed') {
+    if (changedVar === 'distance') {
+      relState.curr.time = relState.curr.distance / relState.curr.speed;
+    } else {
+      relState.curr.distance = relState.curr.speed * relState.curr.time;
+    }
+  } else if (relState.locked === 'time') {
+    if (changedVar === 'speed') {
+      relState.curr.distance = relState.curr.speed * relState.curr.time;
+    } else {
+      relState.curr.speed = relState.curr.distance / relState.curr.time;
+    }
+  } else {
+    // locked === 'distance'
+    if (changedVar === 'speed') {
+      relState.curr.time = relState.curr.distance / relState.curr.speed;
+    } else {
+      relState.curr.speed = relState.curr.distance / relState.curr.time;
+    }
+  }
+
+  if (shouldLog) {
+    pushRelationLog();
+  }
+  updateRelationUI();
+}
+
+function onRelationInput(varName) {
+  const input = document.getElementById(`relInput_${varName}`);
+  if (!input) return;
+  solveRelationFrom(varName, input.value, false);
+}
+
+function onRelationSlider(varName) {
+  const slider = document.getElementById(`relSlider_${varName}`);
+  if (!slider) return;
+  solveRelationFrom(varName, slider.value, false);
+}
+
+function applyRelationMultiplier(mult) {
+  playSound('click');
+  const drv = relState.driver === relState.locked ? getDefaultDriverForLock(relState.locked) : relState.driver;
+  const nextVal = relState.base[drv] * mult;
+  solveRelationFrom(drv, nextVal, true);
+}
+
+function resetRelationToBase() {
+  playSound('click');
+  relState.curr = { ...relState.base };
+  updateRelationUI();
+}
+
+function saveCurrentAsBase() {
+  playSound('correct');
+  relState.base = { ...relState.curr };
+  updateRelationUI();
+}
+
+function pushRelationLog() {
+  const lk = relState.locked;
+  const drv = relState.driver;
+  const lnk = getLinkedVar(lk, drv);
+  const drvRatio = fmtRatioBadge(relState.curr[drv] / relState.base[drv]).short;
+  const lnkRatio = fmtRatioBadge(relState.curr[lnk] / relState.base[lnk]).short;
+  const entry = `🔒 ${REL_VAR_META[lk].name} ${fmtRelNum(relState.curr[lk])}｜${REL_VAR_META[drv].name} ${fmtRelNum(relState.base[drv])}→${fmtRelNum(relState.curr[drv])} (${drvRatio})｜${REL_VAR_META[lnk].name} ${fmtRelNum(relState.base[lnk])}→${fmtRelNum(relState.curr[lnk])} (${lnkRatio})`;
+  relState.logs.unshift(entry);
+  if (relState.logs.length > 4) relState.logs.pop();
+}
+
+function updateRelationUI() {
+  if (!document.getElementById('speedRelationLab')) return;
+
+  const lk = relState.locked;
+  const drv = relState.driver === lk ? getDefaultDriverForLock(lk) : relState.driver;
+  const lnk = getLinkedVar(lk, drv);
+
+  ['speed', 'time', 'distance'].forEach(v => {
+    const lockBtn = document.getElementById(`lockBtn_${v}`);
+    if (lockBtn) lockBtn.classList.toggle('active', v === lk);
+
+    const card = document.getElementById(`varCard_${v}`);
+    const roleEl = document.getElementById(`varRole_${v}`);
+    if (card && roleEl) {
+      card.classList.remove('is-locked', 'is-driver', 'is-result');
+      roleEl.classList.remove('role-locked', 'role-driver', 'role-result');
+      if (v === lk) {
+        card.classList.add('is-locked');
+        roleEl.classList.add('role-locked');
+        roleEl.textContent = '🔒 固定不變';
+      } else if (v === drv) {
+        card.classList.add('is-driver');
+        roleEl.classList.add('role-driver');
+        roleEl.textContent = '🎛️ 主動調整';
+      } else {
+        card.classList.add('is-result');
+        roleEl.classList.add('role-result');
+        roleEl.textContent = '✨ 自動連動';
+      }
+    }
+
+    const inputEl = document.getElementById(`relInput_${v}`);
+    if (inputEl && document.activeElement !== inputEl) {
+      inputEl.value = fmtRelNum(relState.curr[v]);
+    }
+
+    const sliderEl = document.getElementById(`relSlider_${v}`);
+    if (sliderEl) {
+      const min = parseFloat(sliderEl.min);
+      const max = parseFloat(sliderEl.max);
+      sliderEl.value = Math.min(max, Math.max(min, relState.curr[v]));
+    }
+
+    const baseEl = document.getElementById(`relBase_${v}`);
+    if (baseEl) baseEl.textContent = fmtRelNum(relState.base[v]);
+
+    const ratioEl = document.getElementById(`relRatio_${v}`);
+    if (ratioEl) {
+      ratioEl.className = '';
+      if (v === lk) {
+        ratioEl.textContent = '🔒 固定';
+        ratioEl.classList.add('ratio-same');
+      } else {
+        const info = fmtRatioBadge(relState.curr[v] / relState.base[v]);
+        ratioEl.textContent = info.text;
+        ratioEl.classList.add(info.cls);
+      }
+    }
+  });
+
+  const quickLabel = document.getElementById('quickMultLabel');
+  if (quickLabel) {
+    quickLabel.textContent = `⚡ 一鍵測試「${REL_VAR_META[drv].name}」倍率：`;
+  }
+
+  const formulaEl = document.getElementById('relFormulaLive');
+  if (formulaEl) {
+    formulaEl.textContent = `速率 ${fmtRelNum(relState.curr.speed)} km/h ＝ 距離 ${fmtRelNum(relState.curr.distance)} km ÷ 時間 ${fmtRelNum(relState.curr.time)} 小時`;
+  }
+
+  // 更新視覺對照長條圖
+  const maxD = Math.max(relState.base.distance, relState.curr.distance, 1);
+  const maxT = Math.max(relState.base.time, relState.curr.time, 0.1);
+  const maxV = Math.max(relState.base.speed, relState.curr.speed, 1);
+
+  const setBar = (id, textId, val, maxVal, unit) => {
+    const b = document.getElementById(id);
+    const t = document.getElementById(textId);
+    if (b) b.style.width = `${Math.max(10, Math.min(100, (val / maxVal) * 100))}%`;
+    if (t) t.textContent = `${fmtRelNum(val)} ${unit}`;
+  };
+
+  setBar('barBaseDist', 'barBaseDistText', relState.base.distance, maxD, 'km');
+  setBar('barBaseTime', 'barBaseTimeText', relState.base.time, maxT, '小時');
+  setBar('barBaseSpeed', 'barBaseSpeedText', relState.base.speed, maxV, 'km/h');
+
+  setBar('barNewDist', 'barNewDistText', relState.curr.distance, maxD, 'km');
+  setBar('barNewTime', 'barNewTimeText', relState.curr.time, maxT, '小時');
+  setBar('barNewSpeed', 'barNewSpeedText', relState.curr.speed, maxV, 'km/h');
+
+  // 更新可愛雙軌賽道對比
+  const baseTrackFill = document.getElementById('trackBaseFill');
+  const newTrackFill = document.getElementById('trackNewFill');
+  const baseTrackMeta = document.getElementById('trackBaseMeta');
+  const newTrackMeta = document.getElementById('trackNewMeta');
+  if (baseTrackFill && newTrackFill) {
+    const basePct = Math.max(18, Math.min(100, (relState.base.distance / maxD) * 100));
+    const newPct = Math.max(18, Math.min(100, (relState.curr.distance / maxD) * 100));
+    baseTrackFill.style.width = `${basePct}%`;
+    newTrackFill.style.width = `${newPct}%`;
+    const speedRatio = relState.curr.speed / Math.max(relState.base.speed, 0.001);
+    const vehicleIcon = speedRatio > 1.05 ? '🚀⚡' : speedRatio < 0.95 ? '🐢🚃' : '🚄💨';
+    newTrackFill.textContent = vehicleIcon;
+  }
+  if (baseTrackMeta) {
+    baseTrackMeta.textContent = `${fmtRelNum(relState.base.distance)}km｜${fmtRelNum(relState.base.time)}時`;
+  }
+  if (newTrackMeta) {
+    newTrackMeta.textContent = `${fmtRelNum(relState.curr.distance)}km｜${fmtRelNum(relState.curr.time)}時`;
+  }
+
+  // 更新實驗室小鐵車長導覽員表情與泡泡
+  const guideAvatar = document.getElementById('labGuideAvatar');
+  const guideSpeech = document.getElementById('labGuideSpeech');
+  const drvRatioForGuide = relState.curr[drv] / relState.base[drv];
+  const lnkRatioForGuide = relState.curr[lnk] / relState.base[lnk];
+  if (guideAvatar) {
+    guideAvatar.innerHTML = renderTrainMascotSvg(Math.abs(drvRatioForGuide - 1) > 0.005 ? 'cheer' : 'happy');
+  }
+  if (guideSpeech) {
+    if (Math.abs(drvRatioForGuide - 1) < 0.005) {
+      if (lk === 'speed') {
+        guideSpeech.innerHTML = `🚄 <strong>小鐵車長說：</strong>現在【速率】被鎖住了！按按看「× 2 倍」，看看距離和時間是不是像雙胞胎一樣同步變 2 倍！`;
+      } else if (lk === 'time') {
+        guideSpeech.innerHTML = `🚀 <strong>小鐵車長說：</strong>現在【時間】被鎖住了！開得越快，同樣時間內就能飛越遠喔（正比關係）！`;
+      } else {
+        guideSpeech.innerHTML = `⚖️ <strong>小鐵車長說：</strong>現在【距離】被鎖住了！把速率變 2 倍，時間會像翹翹板一樣縮成一半喔（反比關係）！`;
+      }
+    } else {
+      const drvShort = fmtRatioBadge(drvRatioForGuide).short;
+      const lnkShort = fmtRatioBadge(lnkRatioForGuide).short;
+      guideSpeech.innerHTML = lk === 'distance'
+        ? `⚡ <strong>小鐵車長驚呼：</strong>太神奇了！距離固定不變，${REL_VAR_META[drv].name}變成 <strong>${drvShort}</strong>，${REL_VAR_META[lnk].name}就反過來變成 <strong>${lnkShort}</strong>，這就是「反比翹翹板」！`
+        : `🎉 <strong>小鐵車長拍手：</strong>你看你看！${REL_VAR_META[lk].name}固定時，${REL_VAR_META[drv].name}變成 <strong>${drvShort}</strong>，${REL_VAR_META[lnk].name}也乖乖變成 <strong>${lnkShort}</strong>，這就是「正比雙胞胎」！`;
+    }
+  }
+
+  // 更新即時結論卡
+  const banner = document.getElementById('relConclusionBanner');
+  if (banner) {
+    const isInverse = lk === 'distance';
+    banner.className = `rel-conclusion-banner ${isInverse ? 'inverse' : 'direct'}`;
+    const drvRatio = relState.curr[drv] / relState.base[drv];
+    const lnkRatio = relState.curr[lnk] / relState.base[lnk];
+    const drvInfo = fmtRatioBadge(drvRatio);
+    const lnkInfo = fmtRatioBadge(lnkRatio);
+
+    if (Math.abs(drvRatio - 1) < 0.005) {
+      if (lk === 'speed') {
+        banner.innerHTML = `🔒 <strong>速率固定 (${fmtRelNum(relState.curr.speed)} km/h)</strong>：距離與時間成【<strong>正比</strong>】。試試按「× 2 倍」或把距離改成 ${fmtRelNum(relState.base.distance * 2)} 公里看看！`;
+      } else if (lk === 'time') {
+        banner.innerHTML = `🔒 <strong>時間固定 (${fmtRelNum(relState.curr.time)} 小時)</strong>：距離與速率成【<strong>正比</strong>】。試試按「× 2 倍」看看速率與距離如何同步變大！`;
+      } else {
+        banner.innerHTML = `🔒 <strong>距離固定 (${fmtRelNum(relState.curr.distance)} km)</strong>：速率與時間成【<strong>反比</strong>】。試試按「× 2 倍」，看看速率變 2 倍時，時間會變成幾倍！`;
+      }
+    } else {
+      const relationName = isInverse ? '反比（一增一減，方向相反）' : '正比（同增同減，倍數相同）';
+      banner.innerHTML = `✅ <strong>實驗發現（${relationName}）：</strong><br>
+        當【${REL_VAR_META[lk].name}固定為 ${fmtRelNum(relState.curr[lk])} ${REL_VAR_META[lk].shortUnit}】時，
+        <strong>${REL_VAR_META[drv].name}</strong> 變為原來的 <strong>${drvInfo.short}</strong>（${fmtRelNum(relState.base[drv])} → ${fmtRelNum(relState.curr[drv])}），
+        <strong>${REL_VAR_META[lnk].name}</strong> 就會變為原來的 <strong>${lnkInfo.short}</strong>（${fmtRelNum(relState.base[lnk])} → ${fmtRelNum(relState.curr[lnk])}）！`;
+    }
+  }
+
+  const logList = document.getElementById('relLogList');
+  if (logList) {
+    logList.innerHTML = relState.logs
+      .map(item => `<span class="rel-log-chip">📝 ${item}</span>`)
+      .join('');
+  }
+}
+
+// --- 🎮 互動確認小遊戲：三變數正反比實戰挑戰賽 ---
+const relGameState = {
+  mode: 'mixed',
+  correct: 0,
+  total: 0,
+  streak: 0,
+  mastery: { speed: 0, time: 0, distance: 0 },
+  masteryAnnounced: false,
+  currentQ: null,
+  answered: false
+};
+
+function updateGameCoach(msg, mood = 'happy') {
+  const avatar = document.getElementById('gameCoachAvatar');
+  const bubble = document.getElementById('gameCoachBubble');
+  if (avatar) {
+    avatar.innerHTML = renderAlpacaCoachSvg(mood);
+  }
+  if (bubble) {
+    bubble.innerHTML = msg;
+  }
+}
+
+function initRelationGame() {
+  updateRelGameScoreUI();
+  updateGameCoach('🦙 嗨！我是秘魯羊駝小教練！先看清楚題目裡【哪一個變數被固定】，就能秒判斷正比還是反比喔！', 'happy');
+  nextRelGameQuestion();
+}
+
+function setRelGameMode(mode) {
+  playSound('click');
+  relGameState.mode = mode;
+  ['mixed', 'input', 'choice'].forEach(m => {
+    const btn = document.getElementById(`relModeBtn_${m}`);
+    if (btn) btn.classList.toggle('active', m === mode);
+  });
+  nextRelGameQuestion();
+}
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function generateRelQuestion() {
+  // 優先挑選尚未達標（< 2 題）的關係類型
+  const allTypes = ['speed', 'time', 'distance'];
+  const needTypes = allTypes.filter(t => relGameState.mastery[t] < 2);
+  const lockType = needTypes.length > 0 ? pickRandom(needTypes) : pickRandom(allTypes);
+
+  let qFormat = relGameState.mode;
+  if (qFormat === 'mixed') {
+    qFormat = Math.random() < 0.55 ? 'input' : 'choice';
+  }
+
+  if (qFormat === 'choice') {
+    const multChoices = [
+      { mult: 2, label: '2 倍', inv: '1/2 倍', decoys: ['4 倍', '不變'] },
+      { mult: 3, label: '3 倍', inv: '1/3 倍', decoys: ['6 倍', '不變'] },
+      { mult: 4, label: '4 倍', inv: '1/4 倍', decoys: ['2 倍', '不變'] },
+      { mult: 0.5, label: '1/2 倍', inv: '2 倍', decoys: ['1/4 倍', '不變'] },
+      { mult: 1 / 3, label: '1/3 倍', inv: '3 倍', decoys: ['1/6 倍', '不變'] }
+    ];
+    const m = pickRandom(multChoices);
+
+    if (lockType === 'speed') {
+      const askTime = Math.random() < 0.5;
+      const givenVar = askTime ? '距離' : '時間';
+      const targetVar = askTime ? '時間' : '距離';
+      return {
+        lockType,
+        format: 'choice',
+        badge: '🔒 速率固定・倍率觀念（正比）',
+        prompt: `當【速率固定不變】時，如果「${givenVar}」變成原來的 ${m.label}，那麼「${targetVar}」會變成原來的幾倍？`,
+        options: shuffleArray([m.label, m.inv, ...m.decoys]),
+        ans: m.label,
+        explain: `速率固定時，距離與時間成【正比】！${givenVar}變成原來的 ${m.label}，${targetVar}也會同方向變成原來的 ${m.label}。`
+      };
+    }
+
+    if (lockType === 'time') {
+      const askDist = Math.random() < 0.5;
+      const givenVar = askDist ? '速率' : '距離';
+      const targetVar = askDist ? '距離' : '速率';
+      return {
+        lockType,
+        format: 'choice',
+        badge: '🔒 時間固定・倍率觀念（正比）',
+        prompt: `當【時間固定不變】時，如果「${givenVar}」變成原來的 ${m.label}，那麼「${targetVar}」會變成原來的幾倍？`,
+        options: shuffleArray([m.label, m.inv, ...m.decoys]),
+        ans: m.label,
+        explain: `時間固定時，距離與速率成【正比】！${givenVar}變成原來的 ${m.label}，${targetVar}也會同方向變成原來的 ${m.label}。`
+      };
+    }
+
+    // lockType === 'distance'
+    const askTime = Math.random() < 0.5;
+    const givenVar = askTime ? '速率' : '時間';
+    const targetVar = askTime ? '時間' : '速率';
+    return {
+      lockType,
+      format: 'choice',
+      badge: '🔒 距離固定・倍率觀念（反比）',
+      prompt: `當【距離固定不變】時，如果「${givenVar}」變成原來的 ${m.label}，那麼「${targetVar}」會變成原來的幾倍？`,
+      options: shuffleArray([m.inv, m.label, ...m.decoys]),
+      ans: m.inv,
+      explain: `距離固定時，速率與時間成【反比】！${givenVar}變成原來的 ${m.label}，${targetVar}要反方向變成原來的 ${m.inv}。`
+    };
+  }
+
+  // 數字填空實戰題（確保算出的答案皆為整數或 .5 乾淨數字）
+  if (lockType === 'speed') {
+    const v = pickRandom([30, 40, 50, 60, 80, 90]);
+    const t = pickRandom([2, 3, 4, 6]);
+    const d = v * t;
+    const mult = pickRandom(t % 2 === 0 ? [2, 3, 0.5] : [2, 3]);
+    const newD = d * mult;
+    const newT = t * mult;
+    const multLabel = mult === 0.5 ? '1/2 倍（÷ 2）' : `${mult} 倍`;
+    return {
+      lockType,
+      format: 'input',
+      badge: '🔒 速率固定・數字填空（正比）',
+      prompt: `列車維持【固定時速 ${v} 公里/時】。原本行駛 ${d} 公里需要 ${t} 小時；現在距離變成 ${fmtRelNum(newD)} 公里（原來的 ${multLabel}），請問需要幾小時？`,
+      unit: '小時',
+      ansNum: newT,
+      explain: `速率固定 ➔ 距離與時間成【正比】。距離變為原來的 ${multLabel}，時間也同步變為 ${t} × ${fmtRelNum(mult)} ＝ ${fmtRelNum(newT)} 小時（驗證：${fmtRelNum(newD)} ÷ ${v} ＝ ${fmtRelNum(newT)}）。`
+    };
+  }
+
+  if (lockType === 'time') {
+    const t = pickRandom([2, 3, 4, 5]);
+    const v = pickRandom([20, 30, 40, 50, 60]);
+    const d = v * t;
+    const mult = pickRandom([2, 3, 0.5]);
+    const newV = v * mult;
+    const newD = d * mult;
+    const multLabel = mult === 0.5 ? '1/2 倍（÷ 2）' : `${mult} 倍`;
+    return {
+      lockType,
+      format: 'input',
+      badge: '🔒 時間固定・數字填空（正比）',
+      prompt: `行駛【時間固定為 ${t} 小時】。原本以時速 ${v} 公里可走 ${d} 公里；如果把速率調整成時速 ${fmtRelNum(newV)} 公里（原來的 ${multLabel}），相同時間內可走幾公里？`,
+      unit: '公里',
+      ansNum: newD,
+      explain: `時間固定 ➔ 距離與速率成【正比】。速率變為原來的 ${multLabel}，距離也變為 ${d} × ${fmtRelNum(mult)} ＝ ${fmtRelNum(newD)} 公里（驗證：${fmtRelNum(newV)} × ${t} ＝ ${fmtRelNum(newD)}）。`
+    };
+  }
+
+  // lockType === 'distance'
+  const inversePairs = [
+    { d: 120, v: 60, t: 2, mult: 2, newV: 120, newT: 1, multLabel: '2 倍', invOp: '÷ 2' },
+    { d: 120, v: 40, t: 3, mult: 3, newV: 120, newT: 1, multLabel: '3 倍', invOp: '÷ 3' },
+    { d: 180, v: 60, t: 3, mult: 0.5, newV: 30, newT: 6, multLabel: '1/2 倍（÷ 2）', invOp: '× 2' },
+    { d: 240, v: 60, t: 4, mult: 2, newV: 120, newT: 2, multLabel: '2 倍', invOp: '÷ 2' },
+    { d: 240, v: 80, t: 3, mult: 0.5, newV: 40, newT: 6, multLabel: '1/2 倍（÷ 2）', invOp: '× 2' },
+    { d: 360, v: 60, t: 6, mult: 3, newV: 180, newT: 2, multLabel: '3 倍', invOp: '÷ 3' },
+    { d: 300, v: 50, t: 6, mult: 2, newV: 100, newT: 3, multLabel: '2 倍', invOp: '÷ 2' }
+  ];
+  const p = pickRandom(inversePairs);
+  return {
+    lockType,
+    format: 'input',
+    badge: '🔒 距離固定・數字填空（反比）',
+    prompt: `從甲地到乙地【距離固定為 ${p.d} 公里】。原本以時速 ${p.v} 公里開車要花 ${p.t} 小時；現在速率改成時速 ${p.newV} 公里（原來的 ${p.multLabel}），請問只需要幾小時？`,
+    unit: '小時',
+    ansNum: p.newT,
+    explain: `距離固定 ➔ 速率與時間成【反比】。速率變為原來的 ${p.multLabel}，時間要反過來 ${p.invOp}：${p.t} ${p.invOp} ＝ ${p.newT} 小時（驗證：${p.d} ÷ ${p.newV} ＝ ${p.newT}）。`
+  };
+}
+
+function nextRelGameQuestion() {
+  const badgeEl = document.getElementById('relGameBadge');
+  const promptEl = document.getElementById('relGamePrompt');
+  const areaEl = document.getElementById('relGameInteractArea');
+  const fbEl = document.getElementById('relGameFeedback');
+  if (!badgeEl || !promptEl || !areaEl || !fbEl) return;
+
+  const q = generateRelQuestion();
+  relGameState.currentQ = q;
+  relGameState.answered = false;
+
+  badgeEl.textContent = q.badge;
+  promptEl.textContent = q.prompt;
+  fbEl.className = 'rel-game-feedback';
+  fbEl.innerHTML = '';
+
+  const coachTips = {
+    speed: '🦙 <strong>羊駝小教練提示：</strong>這題【速率固定】喔！想想看，距離和時間是同方向的「正比雙胞胎」～',
+    time: '🦙 <strong>羊駝小教練提示：</strong>這題【時間固定】喔！跑得越快，相同時間就能跑得越遠（正比關係）！',
+    distance: '🦙 <strong>羊駝小教練提示：</strong>這題【距離固定】喔！小心反比翹翹板：速率越快，時間越短！'
+  };
+  updateGameCoach(coachTips[q.lockType] || '🦙 加油！細心讀題一定能答對！', 'happy');
+
+  if (q.format === 'input') {
+    areaEl.innerHTML = `
+      <div class="rel-input-answer-row">
+        <input type="number" step="any" class="rel-answer-input" id="relGameNumInput" placeholder="輸入數字" onkeydown="if(event.key==='Enter') submitRelGameInput()">
+        <span style="font-size:1.05rem; font-weight:800; color:#E2E8F0;">${q.unit}</span>
+        <button type="button" class="rel-submit-btn" id="relGameSubmitBtn" onclick="submitRelGameInput()">✅ 送出檢查</button>
+      </div>
+    `;
+  } else {
+    areaEl.innerHTML = `
+      <div class="rel-choice-grid">
+        ${q.options.map(opt => `
+          <button type="button" class="rel-choice-btn" onclick="submitRelGameChoice(this, '${encodeURIComponent(opt)}')">
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+function finishRelGameAnswer(isCorrect, q) {
+  relGameState.answered = true;
+  relGameState.total++;
+  const fbEl = document.getElementById('relGameFeedback');
+
+  if (isCorrect) {
+    relGameState.correct++;
+    relGameState.streak++;
+    relGameState.mastery[q.lockType] = Math.min(2, relGameState.mastery[q.lockType] + 1);
+    playSound('correct');
+    addScore(15);
+    fbEl.className = 'rel-game-feedback ok';
+    fbEl.innerHTML = `🎉 <strong>完全正確！</strong> ${q.explain}`;
+    updateGameCoach(`🌟 <strong>羊駝小教練歡呼：</strong>太厲害啦！已連續答對 ${relGameState.streak} 題，繼續保持這股極速氣勢！`, 'cheer');
+  } else {
+    relGameState.streak = 0;
+    playSound('wrong');
+    resetCombo();
+    const ansDisplay = q.format === 'input' ? `${fmtRelNum(q.ansNum)} ${q.unit}` : q.ans;
+    fbEl.className = 'rel-game-feedback ng';
+    fbEl.innerHTML = `💡 <strong>差一點點！正確答案是「${ansDisplay}」</strong><br>${q.explain}`;
+    updateGameCoach('💪 <strong>羊駝小教練打氣：</strong>沒關係！看完下面的小解析，下一題馬上就能答對喔！', 'encourage');
+  }
+
+  updateRelGameScoreUI();
+
+  if (
+    !relGameState.masteryAnnounced &&
+    relGameState.mastery.speed >= 2 &&
+    relGameState.mastery.time >= 2 &&
+    relGameState.mastery.distance >= 2
+  ) {
+    relGameState.masteryAnnounced = true;
+    playSound('level_clear');
+    if (typeof confetti === 'function') {
+      confetti({ particleCount: 90, spread: 80, origin: { y: 0.65 } });
+    }
+    updateMascot('🏆 恭喜解鎖「正反比大師認證」！三種變數關係你全都學會了！', 'crown');
+    updateGameCoach('👑 <strong>羊駝小教練頒獎：</strong>太神啦！三大正反比關係全數達標，你正式成為「正反比大師」！', 'crown');
+    fbEl.innerHTML += `<br><strong style="color:#FDE047;">🏆 恭喜！三大正反比關係全數達標，你已經完全學會「速率＝距離÷時間」的變數關係！</strong>`;
+  }
+}
+
+function submitRelGameInput() {
+  if (relGameState.answered || !relGameState.currentQ) return;
+  const input = document.getElementById('relGameNumInput');
+  const submitBtn = document.getElementById('relGameSubmitBtn');
+  if (!input) return;
+
+  const val = parseFloat(input.value);
+  if (isNaN(val)) {
+    const fbEl = document.getElementById('relGameFeedback');
+    if (fbEl) {
+      fbEl.className = 'rel-game-feedback ng';
+      fbEl.innerHTML = '⚠️ 請先輸入一個數字再送出檢查！';
+    }
+    return;
+  }
+
+  input.disabled = true;
+  if (submitBtn) submitBtn.disabled = true;
+  const isCorrect = Math.abs(val - relGameState.currentQ.ansNum) < 0.01;
+  finishRelGameAnswer(isCorrect, relGameState.currentQ);
+}
+
+function submitRelGameChoice(btnEl, encodedOpt) {
+  if (relGameState.answered || !relGameState.currentQ) return;
+  const chosen = decodeURIComponent(encodedOpt);
+  const q = relGameState.currentQ;
+  const allBtns = document.querySelectorAll('#relGameInteractArea .rel-choice-btn');
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b.textContent.trim() === q.ans) {
+      b.classList.add('correct');
+    }
+  });
+  const isCorrect = chosen === q.ans;
+  if (!isCorrect) btnEl.classList.add('wrong');
+  finishRelGameAnswer(isCorrect, q);
+}
+
+function updateRelGameScoreUI() {
+  const cEl = document.getElementById('relGameCorrect');
+  const tEl = document.getElementById('relGameTotal');
+  const sEl = document.getElementById('relGameStreak');
+  if (cEl) cEl.textContent = relGameState.correct;
+  if (tEl) tEl.textContent = relGameState.total;
+  if (sEl) sEl.textContent = relGameState.streak;
+
+  ['speed', 'time', 'distance'].forEach(k => {
+    const cnt = relGameState.mastery[k];
+    const txt = document.getElementById(`masteryText_${k}`);
+    const fill = document.getElementById(`masteryFill_${k}`);
+    const card = document.getElementById(`masteryCard_${k}`);
+    if (txt) txt.textContent = cnt >= 2 ? '✅ 已學會' : `${cnt} / 2`;
+    if (fill) fill.style.width = `${(cnt / 2) * 100}%`;
+    if (card) card.classList.toggle('done', cnt >= 2);
+  });
+}
+
 function checkAnswer(stageIdx, qIdx, btn, encodedSelected, encodedCorrect) {
   const selected = decodeURIComponent(encodedSelected);
   const correct = decodeURIComponent(encodedCorrect);
@@ -1252,13 +3116,13 @@ function checkAnswer(stageIdx, qIdx, btn, encodedSelected, encodedCorrect) {
     card.classList.add('correct-item');
     playSound('correct');
     addScore(10);
-    updateMascot('🎯 太神速了！觀念掌握完全到位！');
+    updateMascot('🎯 太神速了！觀念掌握完全到位！', 'cheer');
   } else {
     btn.classList.add('wrong-opt');
     card.classList.add('wrong-item');
     playSound('wrong');
     resetCombo();
-    updateMascot('⚡ 差一點點，看看解題算式，馬上學會！');
+    updateMascot('⚡ 差一點點，看看小博士解題筆記，馬上學會！', 'encourage');
   }
 
   explain.style.display = 'block';
@@ -1423,9 +3287,10 @@ function getNextSpeedMission() {
   }
     
   document.addEventListener('DOMContentLoaded', () => {
+    updateMascot('歡迎搭乘速率魔法特快車！我是小鐵車長，準備啟程了嗎？', 'happy');
     nextSpeedRound();
-  renderStage(0);
-});
+    renderStage(0);
+  });
 </script>
 </body>
 </html>
