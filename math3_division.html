@@ -1262,6 +1262,8 @@
         let currentMonsterAns = 0;
         let monsterHp = 100;
 
+        let recentDivisionQuestions = [];
+
         function spawnNextMonster() {
             const avatarEl = document.getElementById('monsterAvatar');
             const mathEl = document.getElementById('monsterMathBubble');
@@ -1274,43 +1276,45 @@
             monsterHp = 100;
             hpFill.style.width = '100%';
 
-            // 題庫隨機產生：十十乘法範圍除法或有餘數除法
-            const isRemainder = Math.random() > 0.6;
+            // 題庫隨機產生：十十乘法範圍除法或有餘數除法（避開最近 20 題重複）
             let qText = "";
             let correctVal = "";
             let distractors = [];
 
-            if (!isRemainder) {
-                // 整除題
-                const divisor = Math.floor(Math.random() * 8) + 2; // 2 ~ 9
-                const quotient = Math.floor(Math.random() * 8) + 2; // 2 ~ 9
-                const dividend = divisor * quotient;
-                qText = `${dividend} ÷ ${divisor} ＝ ？`;
-                correctVal = `${quotient}`;
-                currentMonsterAns = correctVal;
-
-                distractors = [
-                    `${quotient + 1}`,
-                    `${Math.max(1, quotient - 1)}`,
-                    `${quotient + 2}`
-                ];
-            } else {
-                // 有餘數題
-                const divisor = Math.floor(Math.random() * 6) + 3; // 3 ~ 8
-                const quotient = Math.floor(Math.random() * 6) + 2; // 2 ~ 7
-                const remainder = Math.floor(Math.random() * (divisor - 1)) + 1; // 1 ~ (divisor-1)
-                const dividend = (divisor * quotient) + remainder;
-                qText = `${dividend} ÷ ${divisor} ＝ ？`;
-                correctVal = `${quotient} 餘 ${remainder}`;
-                currentMonsterAns = correctVal;
-
-                distractors = [
-                    `${quotient + 1} 餘 ${remainder}`,
-                    `${quotient} 餘 ${Math.max(1, remainder - 1)}`,
-                    `${Math.max(1, quotient - 1)} 餘 ${remainder}`
-                ];
+            for (let attempt = 0; attempt < 25; attempt++) {
+                const isRemainder = Math.random() > 0.6;
+                if (!isRemainder) {
+                    const divisor = Math.floor(Math.random() * 8) + 2; // 2 ~ 9
+                    const quotient = Math.floor(Math.random() * 8) + 2; // 2 ~ 9
+                    const dividend = divisor * quotient;
+                    qText = `${dividend} ÷ ${divisor} ＝ ？`;
+                    correctVal = `${quotient}`;
+                    const cand = new Set([`${quotient + 1}`, `${Math.max(1, quotient - 1)}`, `${quotient + 2}`, `${quotient + 3}`]);
+                    cand.delete(correctVal);
+                    distractors = Array.from(cand).slice(0, 3);
+                } else {
+                    const divisor = Math.floor(Math.random() * 6) + 3; // 3 ~ 8
+                    const quotient = Math.floor(Math.random() * 6) + 2; // 2 ~ 7
+                    const remainder = Math.floor(Math.random() * (divisor - 1)) + 1; // 1 ~ (divisor-1)
+                    const dividend = (divisor * quotient) + remainder;
+                    qText = `${dividend} ÷ ${divisor} ＝ ？`;
+                    correctVal = `${quotient} 餘 ${remainder}`;
+                    const altRem = remainder > 1 ? remainder - 1 : remainder + 1;
+                    const cand = new Set([
+                        `${quotient + 1} 餘 ${remainder}`,
+                        `${quotient} 餘 ${altRem}`,
+                        `${Math.max(1, quotient - 1)} 餘 ${remainder}`,
+                        `${quotient + 2} 餘 ${remainder}`
+                    ]);
+                    cand.delete(correctVal);
+                    distractors = Array.from(cand).slice(0, 3);
+                }
+                if (!recentDivisionQuestions.includes(qText)) break;
             }
 
+            recentDivisionQuestions.push(qText);
+            if (recentDivisionQuestions.length > 20) recentDivisionQuestions.shift();
+            currentMonsterAns = correctVal;
             mathEl.textContent = qText;
 
             // 混淆選項並隨機打亂

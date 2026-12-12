@@ -364,20 +364,23 @@
 
         function generateMathQuestion() {
             let valid = false, questionText = "", answer = 0;
-            while (!valid) {
+            let tries = 0;
+            while (!valid && tries < 80) {
+                tries++;
                 let n1 = getRandomInt(2, 20), n2 = getRandomInt(2, 20), n3 = getRandomInt(2, 20);
                 let ops = ['+', '-', '*', '/'];
                 let op1 = ops[Math.floor(Math.random() * 4)], op2 = ops[Math.floor(Math.random() * 4)];
                 let type = Math.floor(Math.random() * 3);
                 let step1, step2;
+                let candValid = false, candText = "", candAns = 0;
 
                 if (type === 1) { // (A op B) op C
                     step1 = calculateStep(n1, op1, n2);
                     if (step1 !== null) {
                         step2 = calculateStep(step1, op2, n3);
                         if (step2 !== null && step2 < 500) {
-                            valid = true; answer = step2;
-                            questionText = `(${n1} ${toSymbol(op1)} ${n2}) ${toSymbol(op2)} ${n3} = ?`;
+                            candValid = true; candAns = step2;
+                            candText = `(${n1} ${toSymbol(op1)} ${n2}) ${toSymbol(op2)} ${n3} = ?`;
                         }
                     }
                 } else if (type === 2) { // A op (B op C)
@@ -385,8 +388,8 @@
                     if (step1 !== null) {
                         step2 = calculateStep(n1, op1, step1);
                         if (step2 !== null && step2 < 500) {
-                            valid = true; answer = step2;
-                            questionText = `${n1} ${toSymbol(op1)} (${n2} ${toSymbol(op2)} ${n3}) = ?`;
+                            candValid = true; candAns = step2;
+                            candText = `${n1} ${toSymbol(op1)} (${n2} ${toSymbol(op2)} ${n3}) = ?`;
                         }
                     }
                 } else { // A op B op C
@@ -397,8 +400,8 @@
                         if (step1 !== null) {
                             step2 = calculateStep(n1, op1, step1);
                             if (step2 !== null && step2 < 500) {
-                                valid = true; answer = step2;
-                                questionText = `${n1} ${toSymbol(op1)} ${n2} ${toSymbol(op2)} ${n3} = ?`;
+                                candValid = true; candAns = step2;
+                                candText = `${n1} ${toSymbol(op1)} ${n2} ${toSymbol(op2)} ${n3} = ?`;
                             }
                         }
                     } else { // 先算前
@@ -406,18 +409,39 @@
                         if (step1 !== null) {
                             step2 = calculateStep(step1, op2, n3);
                             if (step2 !== null && step2 < 500) {
-                                valid = true; answer = step2;
-                                questionText = `${n1} ${toSymbol(op1)} ${n2} ${toSymbol(op2)} ${n3} = ?`;
+                                candValid = true; candAns = step2;
+                                candText = `${n1} ${toSymbol(op1)} ${n2} ${toSymbol(op2)} ${n3} = ?`;
                             }
                         }
                     }
                 }
+                if (candValid && !recentMathQuestions.includes(candText)) {
+                    valid = true; questionText = candText; answer = candAns;
+                }
             }
+            recentMathQuestions.push(questionText);
+            if (recentMathQuestions.length > 20) recentMathQuestions.shift();
             renderUI(questionText, answer);
         }
 
+        let storyDeck = [];
+        let lastStoryQ = "";
+        let recentMathQuestions = [];
+
         function generateStoryQuestion() {
-            const qData = storyQuestions[Math.floor(Math.random() * storyQuestions.length)];
+            if (storyDeck.length === 0) {
+                storyDeck = [...storyQuestions];
+                for (let i = storyDeck.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [storyDeck[i], storyDeck[j]] = [storyDeck[j], storyDeck[i]];
+                }
+                if (lastStoryQ && storyDeck.length > 1 && storyDeck[storyDeck.length - 1].q === lastStoryQ) {
+                    const swapIdx = Math.floor(Math.random() * (storyDeck.length - 1));
+                    [storyDeck[storyDeck.length - 1], storyDeck[swapIdx]] = [storyDeck[swapIdx], storyDeck[storyDeck.length - 1]];
+                }
+            }
+            const qData = storyDeck.pop();
+            lastStoryQ = qData.q;
             renderUI(qData.q, qData.a);
         }
 
