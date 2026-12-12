@@ -1400,11 +1400,25 @@ function openGlossary() {
     { q: "⚔️ 一個完整圓的圓心角是多少度？", a: "360°", wrongs: ["180°", "270°", "720°"] },
     { q: "⚔️ 半徑 10 公分、圓心角 180° 的扇形面積是整圓的幾倍？", a: "1/2 倍", wrongs: ["1/4 倍", "2 倍", "1/3 倍"] },
     { q: "⚔️ 扇形是由哪三條邊界圍成的封閉圖形？", a: "2 條半徑與 1 段弧", wrongs: ["1 條直徑與 1 段弧", "3 條半徑", "2 條直徑"] },
-    { q: "⚔️ 同樣半徑下，圓心角越大，扇形的弧長和面積會？", a: "越大", wrongs: ["越小", "不變", "不一定"] }
-];
+    { q: "⚔️ 同樣半徑下，圓心角越大，扇形的弧長和面積會？", a: "越大", wrongs: ["越小", "不變", "不一定"] },
+    { q: "⚔️ 圓心角 36° 的扇形是幾分之幾圓？", a: "1/10 圓", wrongs: ["1/8 圓", "1/6 圓", "1/12 圓"] },
+    { q: "⚔️ 圓心角 30° 的扇形是幾分之幾圓？", a: "1/12 圓", wrongs: ["1/10 圓", "1/6 圓", "1/8 圓"] },
+    { q: "⚔️ 圓心角 240° 的扇形是幾分之幾圓？", a: "2/3 圓", wrongs: ["3/4 圓", "5/6 圓", "1/3 圓"] },
+    { q: "⚔️ 圓心角 300° 的扇形是幾分之幾圓？", a: "5/6 圓", wrongs: ["3/4 圓", "2/3 圓", "4/5 圓"] },
+    { q: "⚔️ 把一個圓平分成 8 個相同的扇形，每個扇形的圓心角是幾度？", a: "45°", wrongs: ["40°", "60°", "36°"] },
+    { q: "⚔️ 把一個圓平分成 9 個相同的扇形，每個扇形的圓心角是幾度？", a: "40°", wrongs: ["45°", "36°", "30°"] },
+    { q: "⚔️ 一個 1/4 圓扇形，半徑 10 公分，面積大約是幾平方公分？(π=3.14)", a: "78.5 平方公分", wrongs: ["314 平方公分", "157 平方公分", "31.4 平方公分"] },
+    { q: "⚔️ 一個半圓扇形，半徑 10 公分，弧長大約是幾公分？(π=3.14)", a: "31.4 公分", wrongs: ["62.8 公分", "15.7 公分", "51.4 公分"] },
+    { q: "⚔️ 一個半圓扇形，半徑 10 公分，周長（弧長＋2條半徑）大約是幾公分？(π=3.14)", a: "51.4 公分", wrongs: ["31.4 公分", "41.4 公分", "62.8 公分"] },
+    { q: "⚔️ 圓心角 144° 的扇形是幾分之幾圓？", a: "2/5 圓", wrongs: ["1/3 圓", "3/8 圓", "3/5 圓"] },
+    { q: "⚔️ 圓心角 135° 的扇形是幾分之幾圓？", a: "3/8 圓", wrongs: ["1/3 圓", "2/5 圓", "1/4 圓"] },
+    { q: "⚔️ 圓心角 150° 的扇形是幾分之幾圓？", a: "5/12 圓", wrongs: ["1/3 圓", "1/2 圓", "2/5 圓"] },
+    { q: "⚔️ 時鐘從 12 點走到 4 點，時針轉過的圓心角是多少度？", a: "120° (1/3 圓)", wrongs: ["90°", "150°", "60°"] },
+    { q: "⚔️ 同圓心角下，半徑變成原來的 2 倍，扇形面積會變成原來的幾倍？", a: "4 倍", wrongs: ["2 倍", "8 倍", "1/2 倍"] }
+  ];
 
 let sectorDeck = [];
-let lastSectorQuestion = "";
+let sectorRecent = [];
 
 function getNextSectorMission() {
     if (sectorDeck.length === 0) {
@@ -1413,13 +1427,12 @@ function getNextSectorMission() {
             const j = Math.floor(Math.random() * (i + 1));
             [sectorDeck[i], sectorDeck[j]] = [sectorDeck[j], sectorDeck[i]];
         }
-        if (lastSectorQuestion && sectorDeck[sectorDeck.length - 1].q === lastSectorQuestion && sectorDeck.length > 1) {
-            const swapIdx = Math.floor(Math.random() * (sectorDeck.length - 1));
-            [sectorDeck[sectorDeck.length - 1], sectorDeck[swapIdx]] = [sectorDeck[swapIdx], sectorDeck[sectorDeck.length - 1]];
-        }
+        const recentSet = new Set(sectorRecent.slice(-8));
+        sectorDeck.sort((a, b) => (recentSet.has(a.q) ? 0 : 1) - (recentSet.has(b.q) ? 0 : 1));
     }
     const m = sectorDeck.pop();
-    lastSectorQuestion = m.q;
+    sectorRecent.push(m.q);
+    if (sectorRecent.length > 16) sectorRecent.shift();
     return m;
 }
 

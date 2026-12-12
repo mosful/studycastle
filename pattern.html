@@ -1341,11 +1341,25 @@ function openGlossary() {
     { q: "🧩 爬樓梯規律：從 1 樓到 4 樓走 48 階，每層樓梯階數相同，1 到 6 樓需幾階？", a: "80 階", wrongs: ["72 階", "96 階", "60 階"] },
     { q: "🧩 剪繩規律：把一條繩子剪 4 刀，會剪成幾段？", a: "5 段", wrongs: ["4 段", "3 段", "6 段"] },
     { q: "🧩 火柴棒排正方形：排 1 個用 4 根，每多排 1 個共用 1 邊，排 10 個用幾根？", a: "31 根 (3n+1)", wrongs: ["40 根", "30 根", "28 根"] },
-    { q: "🧩 規律數列：【 100, 95, 90, 85, ？ 】，下一個數字是？", a: "80", wrongs: ["75", "82", "70"] }
-];
+    { q: "🧩 規律數列：【 100, 95, 90, 85, ？ 】，下一個數字是？", a: "80", wrongs: ["75", "82", "70"] },
+    { q: "🧩 週期規律：彩燈按「紅、藍、黃」重複亮，第 20 盞燈是什麼顏色？", a: "藍色（20÷3 餘 2）", wrongs: ["紅色", "黃色", "綠色"] },
+    { q: "🧩 植樹規律：兩端都不種樹，全長 60 公尺，每 10 公尺種 1 棵，共種幾棵？", a: "5 棵", wrongs: ["6 棵", "7 棵", "4 棵"] },
+    { q: "🧩 植樹規律：一端種、一端不種，全長 80 公尺，每 8 公尺種 1 棵，共種幾棵？", a: "10 棵", wrongs: ["11 棵", "9 棵", "12 棵"] },
+    { q: "🧩 鋸木頭規律：把一根木頭鋸成 6 段，每鋸 1 次花 3 分鐘，共需幾分鐘？", a: "15 分鐘（鋸 5 次）", wrongs: ["18 分鐘", "12 分鐘", "21 分鐘"] },
+    { q: "🧩 火柴棒排三角形：排 1 個用 3 根，每多排 1 個共用 1 邊，排 8 個用幾根？", a: "17 根 (2n+1)", wrongs: ["24 根", "16 根", "18 根"] },
+    { q: "🧩 費氏數列密碼：【 1, 1, 2, 3, 5, 8, ？ 】，下一個數字是？", a: "13", wrongs: ["11", "12", "14"] },
+    { q: "🧩 搭配原理：3 件上衣配 4 件褲子，共有幾種不同的穿搭方法？", a: "12 種", wrongs: ["7 種", "9 種", "16 種"] },
+    { q: "🧩 三角形數列：【 1, 3, 6, 10, 15, ？ 】，下一個數字是？", a: "21", wrongs: ["18", "20", "25"] },
+    { q: "🧩 星期推算：今天是星期三，再過 15 天是星期幾？", a: "星期四（15÷7 餘 1）", wrongs: ["星期三", "星期五", "星期二"] },
+    { q: "🧩 年齡差不變：姊姊今年 15 歲、弟弟 9 歲，10 年後姊姊比弟弟大幾歲？", a: "6 歲", wrongs: ["16 歲", "10 歲", "4 歲"] },
+    { q: "🧩 和差規律：甲乙兩數和是 30、差是 6，較大的甲數是多少？", a: "18", wrongs: ["12", "24", "15"] },
+    { q: "🧩 數列密碼：【 5, 10, 20, 40, ？ 】，下一個數字是？", a: "80", wrongs: ["60", "70", "100"] },
+    { q: "🧩 隊伍人數：小明從前面數第 5 個，從後面數第 8 個，這排共有幾人？", a: "12 人", wrongs: ["13 人", "11 人", "14 人"] },
+    { q: "🧩 握手問題：5 位同學兩兩互相握手一次，一共握了幾次手？", a: "10 次", wrongs: ["20 次", "5 次", "15 次"] }
+  ];
 
 let patternDeck = [];
-let lastPatternQuestion = "";
+let patternRecent = [];
 
 function getNextPatternMission() {
     if (patternDeck.length === 0) {
@@ -1354,13 +1368,12 @@ function getNextPatternMission() {
             const j = Math.floor(Math.random() * (i + 1));
             [patternDeck[i], patternDeck[j]] = [patternDeck[j], patternDeck[i]];
         }
-        if (lastPatternQuestion && patternDeck[patternDeck.length - 1].q === lastPatternQuestion && patternDeck.length > 1) {
-            const swapIdx = Math.floor(Math.random() * (patternDeck.length - 1));
-            [patternDeck[patternDeck.length - 1], patternDeck[swapIdx]] = [patternDeck[swapIdx], patternDeck[patternDeck.length - 1]];
-        }
+        const recentSet = new Set(patternRecent.slice(-8));
+        patternDeck.sort((a, b) => (recentSet.has(a.q) ? 0 : 1) - (recentSet.has(b.q) ? 0 : 1));
     }
     const m = patternDeck.pop();
-    lastPatternQuestion = m.q;
+    patternRecent.push(m.q);
+    if (patternRecent.length > 16) patternRecent.shift();
     return m;
 }
 
