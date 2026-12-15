@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>3上社會 115上翰林全冊學習城堡 (第1~4單元) | 學習城堡</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="description" content="115上國小翰林社會三年級上學期全冊互動城堡！完整涵蓋升上三年級的新學習、校園規範和班級自治、我的校園和家庭生活、健康成長的快樂童年4大單元10主題、4座生活互動實驗台、32題快答街機與60題作業簿及校卷真題！">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="study-castle-ui.css">
+<script src="study-castle-ui.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+<style>
+  :root {
+    --primary: #D97706;
+    --primary-light: #FBBF24;
+    --primary-dark: #B45309;
+    --secondary: #0284C7;
+    --bg-gradient: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 50%, #F0F9FF 100%);
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --border-color: #FDE68A;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --shadow-card: 0 12px 28px -6px rgba(217, 119, 6, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+
+  .top-navbar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-left, .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .back-btn {
+    text-decoration: none;
+    background: #F1F5F9;
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.92rem;
+    border: 1.5px solid #CBD5E1;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .back-btn:hover { background: #E2E8F0; transform: translateX(-2px); }
+  .nav-brand {
+    font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-tag {
+    background: #FEF3C7;
+    color: var(--primary-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    border: 1px solid #FCD34D;
+  }
+  .stat-pill {
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    color: #92400E;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-icon {
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+
+  .hero-banner {
+    margin: 20px auto 16px;
+    background: linear-gradient(135deg, #B45309 0%, #D97706 55%, #EA580C 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 28px 26px;
+    box-shadow: 0 14px 32px rgba(217, 119, 6, 0.24);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content { max-width: 630px; }
+  .hero-content h1 { font-size: clamp(1.55rem, 3.8vw, 2.15rem); font-weight: 900; margin-bottom: 8px; }
+  .hero-content p { font-size: 1rem; color: #FEF3C7; line-height: 1.6; }
+  .hero-mascot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    padding: 12px 16px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    max-width: 340px;
+  }
+  .mascot-svg { width: 66px; height: 66px; flex-shrink: 0; animation: floatMascot 3s ease-in-out infinite; }
+  @keyframes floatMascot { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+  .mascot-bubble { font-size: 0.9rem; font-weight: 700; color: #FFFFFF; line-height: 1.45; }
+
+  /* 街機快答區塊 */
+  .arcade-box {
+    margin: 16px auto 20px;
+    background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+    border: 3px solid #FBBF24;
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    color: #FFFFFF;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.25);
+  }
+  .arcade-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .arcade-title { font-size: 1.25rem; font-weight: 900; color: #FDE047; display: flex; align-items: center; gap: 8px; }
+  .arcade-stage {
+    background: rgba(15, 23, 42, 0.65);
+    border: 2px dashed #FBBF24;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+  }
+  .arcade-q { font-size: 1.12rem; font-weight: 800; color: #FEF08A; margin-bottom: 14px; line-height: 1.55; }
+  .arcade-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .btn-arcade {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border: 2px solid rgba(253, 224, 71, 0.5);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: inherit;
+  }
+  .btn-arcade:hover { background: rgba(251, 191, 36, 0.25); transform: translateY(-2px); }
+
+  /* 單元導覽頁籤 */
+  .unit-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .unit-tab {
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 11px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .unit-tab:hover { border-color: var(--primary-light); transform: translateY(-2px); }
+  .unit-tab.active {
+    background: #FFFBEB;
+    border-color: var(--primary);
+    box-shadow: 0 5px 14px rgba(217, 119, 6, 0.18);
+  }
+  .unit-tab-num { display: block; font-size: 0.74rem; font-weight: 800; color: var(--primary-dark); }
+  .unit-tab-title { display: block; font-size: 0.88rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
+
+  .section-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 22px;
+    animation: fadeIn 0.28s ease;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #FEF3C7;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .card-title { font-size: 1.38rem; font-weight: 900; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
+
+  .topic-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
+  .topic-card {
+    background: #FFFDF7;
+    border: 1.5px solid #FDE68A;
+    border-left: 6px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .topic-card h3 { font-size: 1.1rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; }
+  .topic-summary { font-size: 0.96rem; color: #334155; margin-bottom: 10px; }
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .kp-list li {
+    background: #FFFFFF;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    color: #1E293B;
+  }
+
+  /* 互動實驗／生活情境台 */
+  .lab-box {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+    border: 2px dashed #F59E0B;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .lab-title { font-size: 1.18rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .lab-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px; }
+  .lab-btn-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .lab-btn {
+    background: #FFFFFF;
+    border: 2px solid #FCD34D;
+    color: #92400E;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.16s;
+    font-family: inherit;
+  }
+  .lab-btn:hover, .lab-btn.active { background: #D97706; color: #FFFFFF; border-color: #B45309; }
+  .lab-stage {
+    background: #FFFFFF;
+    border: 1.5px solid #FDE68A;
+    border-radius: 14px;
+    padding: 16px;
+    line-height: 1.7;
+  }
+
+  /* 名詞卡 */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin: 14px 0 22px;
+  }
+  .vocab-card {
+    background: #F0F9FF;
+    border: 1.5px solid #BAE6FD;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .vocab-word { font-weight: 900; color: #0369A1; font-size: 1rem; margin-bottom: 4px; }
+  .vocab-meaning { font-size: 0.9rem; color: #334155; }
+
+  /* 測驗題目 */
+  .quiz-list { display: flex; flex-direction: column; gap: 14px; }
+  .quiz-item {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px;
+    transition: all 0.2s;
+  }
+  .quiz-item.correct-item { border-color: #10B981; background: #F0FDF4; }
+  .quiz-item.wrong-item { border-color: #F87171; background: #FEF2F2; }
+  .quiz-header { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .quiz-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #FEF3C7;
+    border: 1.5px solid #FCD34D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+  .quiz-qnum { background: #E2E8F0; color: #334155; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 800; }
+  .quiz-text { font-size: 1.02rem; font-weight: 800; color: #0F172A; margin-top: 5px; }
+  .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .quiz-opt-btn {
+    background: #F8FAFC;
+    border: 2px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 11px 13px;
+    text-align: left;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.16s;
+    font-family: inherit;
+  }
+  .quiz-opt-btn:hover:not(:disabled) { background: #FFFBEB; border-color: var(--primary-light); }
+  .quiz-opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #FEF3C7;
+    color: #92400E;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .quiz-opt-btn.correct-opt { background: #10B981 !important; border-color: #059669 !important; color: #FFFFFF !important; }
+  .quiz-opt-btn.wrong-opt { background: #EF4444 !important; border-color: #DC2626 !important; color: #FFFFFF !important; }
+  .quiz-opt-btn.correct-opt .quiz-opt-letter, .quiz-opt-btn.wrong-opt .quiz-opt-letter { background: rgba(255, 255, 255, 0.3); color: #FFFFFF; }
+  .quiz-explain {
+    display: none;
+    margin-top: 12px;
+    background: #EFF6FF;
+    border-left: 4px solid #3B82F6;
+    border-radius: 0 10px 10px 0;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    color: #1E3A8A;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #D97706, #B45309);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+
+  @media (max-width: 768px) {
+    .unit-nav { grid-template-columns: repeat(2, 1fr); }
+    .arcade-opts, .quiz-options { grid-template-columns: 1fr; }
+    .section-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-navbar">
+  <div class="nav-left">
+    <a href="portal.html" class="back-btn">🏰 返回學習城堡</a>
+    <div class="nav-brand">
+      <span>🧭 3上社會生活學習城堡</span>
+      <span class="badge-tag">115上翰林全冊</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="stat-pill">⭐ 得分：<span id="scoreText">0</span></div>
+    <div class="stat-pill" style="background:#ECFDF5; border-color:#A7F3D0; color:#065F46;">🔥 連擊：<span id="comboText">0</span></div>
+    <button type="button" class="btn-icon" id="soundBtn" onclick="toggleSound()" title="切換音效">🔊</button>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero-banner">
+    <div class="hero-content">
+      <h1>115上 翰林社會 3上全冊學習城堡</h1>
+      <p>完整彙整翰林作業簿與 8K 學習評量單！涵蓋【升上三年級的新學習】、【校園規範和班級自治】、【我的校園和家庭生活】、【健康成長的快樂童年】4 大單元、10 主題、4 座生活互動台與 60 題素養真題！</p>
+    </div>
+    <div class="hero-mascot">
+      <div class="mascot-svg" id="heroMascotSvg" aria-hidden="true"></div>
+      <div class="mascot-bubble" id="mascotMsg">嗨！我是小暖熊班長 🐻 一起學民主班會、護隱私、反霸凌拿滿分吧！</div>
+    </div>
+  </section>
+
+  <!-- 全冊快答街機 -->
+  <section class="arcade-box">
+    <div class="arcade-header">
+      <div class="arcade-title"><span>⚡</span><span>小小公民・生活情境快答（32 題洗牌不重複）</span></div>
+      <div style="display:flex; gap:10px; font-weight:800; font-size:0.92rem;">
+        <span style="background:rgba(255,255,255,0.14); padding:4px 12px; border-radius:999px;">過關：<span id="arcadeHits" style="color:#34D399;">0</span> 題</span>
+        <span style="background:rgba(255,255,255,0.14); padding:4px 12px; border-radius:999px;">能量：<span id="arcadeScore" style="color:#FBBF24;">0</span></span>
+      </div>
+    </div>
+    <div class="arcade-stage">
+      <div class="arcade-q" id="arcadeQuestion">載入公民任務中...</div>
+      <div class="arcade-opts" id="arcadeOptions"></div>
+    </div>
+  </section>
+
+  <!-- 5 大分頁導覽 -->
+  <nav class="unit-nav" id="unitTabs">
+    <button type="button" class="unit-tab active" onclick="switchTab(0)">
+      <span class="unit-tab-num">第一單元</span>
+      <span class="unit-tab-title">🎒 三年級新學習</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(1)">
+      <span class="unit-tab-num">第二單元</span>
+      <span class="unit-tab-title">⚖️ 規範與班級自治</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(2)">
+      <span class="unit-tab-num">第三單元</span>
+      <span class="unit-tab-title">🏡 校園與家庭生活</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(3)">
+      <span class="unit-tab-num">第四單元</span>
+      <span class="unit-tab-title">🛡️ 安全隱私反霸凌</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(4)">
+      <span class="unit-tab-num">段考模擬</span>
+      <span class="unit-tab-title">🏆 期中／期末考</span>
+    </button>
+  </nav>
+
+  <main id="mainStage"></main>
+</div>
+
+<script>
+const INLINE_CURRICULUM = [{"id": "u1", "title": "第一單元 升上三年級的新學習", "icon": "🎒", "subtitle": "認識三年級新生活、與同學公平分工溝通，掌握「學習前中後」方法與學習計畫規劃！", "labType": "study_plan", "topics": [{"name": "一・1 和同學一起成長", "summary": "升上三年級大部分學校會重新編班，透過自我介紹認識新同學，學習欣賞他人優點、冷靜溝通，並依照「公平」原則分工合作完成班級事務。", "key_points": ["自我介紹禮儀：事先想好內容、面帶微笑發言、結束感謝同學聆聽；分享個性、興趣與家庭成員人數即可，但「家裡私事、炫富或說不需要朋友」皆不適合分享。", "聆聽與尊重：同學上臺自我介紹時應認真聆聽，發現同學優點時向他學習，意見不同時冷靜溝通並了解對方感受。", "公平分工合作：打掃、教室布置、打菜等都需要分工（吃午餐不用分工）；依照能力及分量適當安排符合「公平」原則，兩人想做同一工作可用抽籤、討論或猜拳解決（不依成績高低分配）。"]}, {"name": "一・2 培養有效的學習", "summary": "升上三年級多了「社會課」與「自然課」，課程變多更豐富、放學時間變晚、課後時間變少，更需要掌握「學習前、學習中、學習後」的有效學習方法。", "key_points": ["三年級的變化：多了社會課與自然課、學習內容更豐富、放學變晚導致課後複習時間變少，需妥善規劃時間。", "學習前（預習）：先閱讀課文內容，在不懂的地方做上記號，再查資料或請教身邊大人（不可跳過不理會）。", "學習中（上課）：專心聽講、記錄重點、踴躍參與小組討論；有疑問時舉手發問（不要假裝聽懂或因預習過就趴下睡覺）。", "學習後（複習延伸）：認真思考完成作業（絕不抄襲同學或解答）、整理筆記與複習重點、到圖書館或上網查資料延伸學習。"]}, {"name": "一・3 善用資源來規劃學習", "summary": "除了課堂，網路查資料、圖書館、博物館、請教專長老師與戶外學習都是多元學習資源；訂定學習計畫需依序規劃與適時調整，並兼顧適當休閒與休息。", "key_points": ["學習計畫四步驟：① 尋找想完成的事 ➔ ② 依時間排列目標順序並找出合適方法與資源 ➔ ③ 執行學習計畫 ➔ ④ 達成目標。", "遇到困難怎麼辦：請教老師、調整學習方式或調整時間安排（不可輕言放棄，也不要熬夜讀書傷害健康）。", "戶外學習守則：行前先規劃分工與查資料，活動時仔細觀察記錄並注意安全（不可帶走展示品），結束後整理資料並分享心得。", "健康休閒與多元探索：登山健走、參觀美術館、學游泳、請教長輩採收高麗菜皆屬良好活動；到網咖玩遊戲則較不適當。"]}], "vocab": [{"word": "公平分工原則", "meaning": "分配班級工作時，依照同學的能力與工作分量適當安排，並可透過討論、抽籤或猜拳協調。"}, {"word": "學習前・中・後", "meaning": "學習前「預習做記號」、學習中「專心聽講記重點」、學習後「完成作業、整理筆記與延伸查資料」。"}, {"word": "多元學習資源", "meaning": "包含圖書館、博物館、網路查資料、訪問長輩、請教專長老師與實地戶外踏查等。"}, {"word": "學習計畫四步驟", "meaning": "尋找想完成的事 ➔ 排順序找資源 ➔ 執行計畫 ➔ 達成目標；遇困難應彈性調整。"}], "quiz": [{"q": "升上三年級後，學校生活和二年級相比有很多變化，下列哪一項敘述「正確」？", "ans": "多了社會課與自然課，課程更豐富", "options": ["多了社會課與自然課，課程更豐富", "回家作業變得比以前更少", "放學時間變早，可以盡情玩樂", "課後複習的時間變多了"], "steps": "升上三年級多了社會與自然兩門新科目，放學時間變晚、課後時間變少，更要做好時間規劃。"}, {"q": "班上分配打掃工作時，小聰和小真都想擦窗戶，他們可以透過什麼方式解決最恰當？", "ans": "猜拳、抽籤或一起討論", "options": ["打架決定誰擦", "猜拳、抽籤或一起討論", "兩個人都不做", "大聲吵架"], "steps": "工作分配發生重複意願時，可透過討論、抽籤或猜拳等方式公平協調，不可吵架或逃避。"}, {"q": "分配班級工作時，依照同學的能力及分量適當安排，是符合下列哪一種原則？", "ans": "公平", "options": ["自由", "炫耀", "公平", "誠實"], "steps": "考量每個人能力與工作分量來合理分配班級事務，就是「公平」原則（不可依考試成績高低分配）。"}, {"q": "剛到新班級自我介紹時，下列哪一種內容「不適合」在臺上分享？", "ans": "炫耀家裡很有錢或揭露家裡的私事", "options": ["分享家裡有幾位成員", "介紹自己喜歡唱歌跳舞的興趣", "分享自己的名字與開朗個性", "炫耀家裡很有錢或揭露家裡的私事"], "steps": "自我介紹應大方分享興趣、專長或個性，家裡的私事與炫富皆不適合在自我介紹中分享。"}, {"q": "下列哪一件事「不需要」和班上同學分工合作來完成？", "ans": "吃午餐", "options": ["吃午餐", "教室布置", "幫大家打菜", "教室打掃"], "steps": "打掃、教室布置與打菜都屬於班級共同事務需分工合作；吃午餐則是個人用餐行為。"}, {"q": "對於老師上課講解的內容有疑問時，怎麼做比較恰當？", "ans": "舉手向老師發問", "options": ["假裝自己都聽懂了", "舉手向老師發問", "大聲聊天問鄰座同學", "怕被嘲笑所以永遠不問"], "steps": "上課有不懂的地方應勇敢舉手發問，才能即時解決疑問提升學習效果。"}, {"q": "上課前先閱讀課文，如果遇到不懂的地方，下列哪個做法「不恰當」？", "ans": "直接跳過不理會", "options": ["先查詢相關資料", "做上記號再查資料", "直接跳過不理會", "請教身邊的大人"], "steps": "課前預習遇到疑問應做記號、查資料或請教師長，不可直接跳過不理會。"}, {"q": "「整理上課筆記並複習重點」以及「上網查閱資料延伸學習」，屬於哪一個階段的學習方法？", "ans": "學習後", "options": ["學習前", "學習中", "放暑假時", "學習後"], "steps": "「先讀課文做記號」是學習前；「專心聽講記重點」是學習中；「完成作業、整理筆記與延伸查資料」是學習後。"}, {"q": "下列哪一個「不是」讓學習效果更好的方法？", "ans": "作業不會寫就抄襲同學或解答", "options": ["作業不會寫就抄襲同學或解答", "設定清楚的學習目標", "養成良好學習習慣", "上課中專心聽講"], "steps": "抄襲解答無法真正學會知識，遇到不會的作業應該認真思考或請教師長。"}, {"q": "翰翰的夢想是成為羽球國手，他可以如何有效增強自己的羽球能力？", "ans": "請教有羽球專長的體育老師並規律練習", "options": ["每天熬夜不睡覺練習", "請教有羽球專長的體育老師並規律練習", "只買最昂貴的羽球拍", "去參加舞蹈社團"], "steps": "善用身邊具專長的師長資源並規律練習，才能有效又健康地提升能力。"}, {"q": "在執行學習計畫時，如果遇到困難，下列哪種方式對解決問題「沒有幫助」？", "ans": "立刻放棄學習", "options": ["調整學習方式", "調整時間安排", "立刻放棄學習", "請教老師建議"], "steps": "執行計畫遇阻時應檢視原因、請教師長並調整方法或時間，切勿直接放棄。"}, {"q": "安排學習計畫時，正確的先後順序應該是哪一個？", "ans": "尋找想完成的事 ➔ 排列順序找方法與資源 ➔ 執行計畫 ➔ 達成目標", "options": ["排列順序 ➔ 達成目標 ➔ 尋找想完成的事", "達成目標 ➔ 尋找資源 ➔ 執行計畫", "執行計畫 ➔ 尋找想完成的事 ➔ 達成目標", "尋找想完成的事 ➔ 排列順序找方法與資源 ➔ 執行計畫 ➔ 達成目標"], "steps": "先確定想完成的事，再依時間排序並找出合適的方法與資源，接著執行計畫就能一步步達成目標。"}, {"q": "參加科學博物館戶外學習活動時，下列哪一個行為「不正確」？", "ans": "把喜歡的展示品偷偷帶回家", "options": ["把喜歡的展示品偷偷帶回家", "用心觀察並做紀錄", "行前先做好規劃", "注意自身與團隊安全"], "steps": "參觀博物館必須愛護公物，絕對不可以把展示品帶回家。"}, {"q": "下列哪一項活動「不是」戶外學習的方式？", "ans": "在教室裡閱讀繪本", "options": ["實地觀察古蹟建築特色", "在教室裡閱讀繪本", "到步道聞一聞大自然的氣味", "品嘗地方傳統小吃"], "steps": "戶外學習是指走出教室實地踏查、觀察體驗；在教室閱讀繪本屬於室內學習。"}, {"q": "不當的休閒可能影響健康與學習，下列哪一個休閒活動對小學生「較不適當」？", "ans": "和同學到網咖玩遊戲", "options": ["參觀美術館欣賞畫作", "向爺爺學習採收高麗菜", "和同學到網咖玩遊戲", "與好朋友一起學游泳"], "steps": "小學生出入網咖玩遊戲容易影響作息與身心安全，應選擇運動、參觀展館或親子健走等健康休閒。"}]}, {"id": "u2", "title": "第二單元 校園規範和班級自治", "icon": "⚖️", "subtitle": "學會訂定具體公平的班級公約、理解校規變遷，並實際演練民主班會 5 大流程！", "labType": "class_meeting", "topics": [{"name": "二・1 遵守團隊規範", "summary": "學校訂定「校規」（師生都須遵守），班級則由全班同學一起討論訂定「班級公約」。好的規範應具體、明確、公平、人人做得到，且會隨時代演進而修正。", "key_points": ["班級公約特色：由全班同學一起討論訂定，符合「具體、明確、公平、每個人都做得到、不違反法律與校規」原則（例如：教室不奔跑、發言先舉手、上課鐘響坐好）。", "不適合當班級公約的提議：強迫全班參加同一社團、不准聊天同學考期末考（剝奪受教權）、私自把下課延長成 30 分鐘（違反校規作息）。", "校規與校園安全標示：校規由學校訂定且「老師和學生都須遵守」；遊樂器材限制年齡、維修工地標示「危險區域禁止進入」都是為了維護安全。", "校規的變遷：早期限制髮型長度（髮禁）與規定穿白襪，現代改為自由選擇髮型與彈性穿搭，顯示規範會因應時代改變而修正；對班規有意見應向老師建議並與全班討論修正。"]}, {"name": "二・2 班級自治活動", "summary": "透過開班會與選舉熱心服務的班級幹部，學習民主程序。班會須遵守「舉手經主席同意再發言」、「附議」、「充分討論再表決」及「服從多數、尊重少數」。", "key_points": ["班會流程 5 步驟：① 主席宣布開會 ➔ ② 主席與幹部報告 ➔ ③ 提案討論 ➔ ④ 臨時動議（突然有新提議時提出）➔ ⑤ 散會，請老師指導。", "班會三角色：主席（主持會議）、司儀（宣布會議程序）、紀錄（記錄會議內容）。", "民主表決原則：「附議」是贊同討論這個提議；表決前需先「充分討論」，先提議的事先表決；結果出爐後須「服從多數、尊重少數」，就算投反對票也要遵守決議！", "班級幹部職責與特質：應具備熱心助人、有責任感（是服務同學，不是做自己想做的事）。例如：班長（喊口令、服務全班）、排長（收作業）、體育股長（帶做體操）、路隊長（帶領放學路隊）。"]}], "vocab": [{"word": "班級公約", "meaning": "由全班同學共同討論訂定的班級規範，需符合具體、明確、公平且人人都能做到的原則。"}, {"word": "校規的變遷", "meaning": "早期規範可能不符現代需求（如髮禁、白襪規定），人們會因應時代改變而檢討與修正規範。"}, {"word": "附議與臨時動議", "meaning": "「附議」代表贊同討論該提議；開會時突然想到新提議，應在「臨時動議」階段提出。"}, {"word": "服從多數、尊重少數", "meaning": "民主表決的核心精神：充分討論後投票，不論贊成或反對，所有人都要遵守表決結果並尊重不同意見。"}, {"word": "班會三角色", "meaning": "主席負責主持會議、司儀負責宣布會議程序、紀錄負責記錄會議討論與決議內容。"}], "quiz": [{"q": "「班級公約」應該由什麼人來共同討論訂定？", "ans": "由全班同學一起討論訂定", "options": ["校長單獨決定", "家長決定", "班長一個人決定", "由全班同學一起討論訂定"], "steps": "班級公約屬於班級自治規範，應由全班同學一起討論訂定（校規才是由學校訂定）。"}, {"q": "下列哪一項是好的「班級公約」應該具備的特色？", "ans": "具體、明確、公平且每個人都做得到", "options": ["具體、明確、公平且每個人都做得到", "規則越模糊越好", "可以違反國家法律", "班長可以不用遵守"], "steps": "班級公約必須具體明確、公平合理、全班人人皆能做到且不可牴觸校規與法律。"}, {"q": "下列哪一位同學的提議「適合」作為班級公約的規範？", "ans": "在教室裡不可以奔跑或丟球", "options": ["將下課時間改成 30 分鐘", "在教室裡不可以奔跑或丟球", "全班同學都必須參加籃球社", "上課聊天的人不能參加期末考"], "steps": "「在教室裡不奔跑或丟球」具體明確且維護安全；其餘三項不是強迫他人就是違反校規或剝奪考試權。"}, {"q": "關於「校規」的敘述，下列哪一項是「正確」的？", "ans": "全校的老師和學生都必須遵守校規", "options": ["校規只規定學生，老師不用遵守", "早期訂定的校規永遠都不能修改", "全校的老師和學生都必須遵守校規", "校規是由三年級學生自行訂定的"], "steps": "校規是全校師生共同遵守的規範，且會隨著時代變遷而檢討修正。"}, {"q": "「危險區域，禁止學生進入」的標示最有可能出現在學校的哪裡？", "ans": "維修工地", "options": ["籃球場", "操場跑道", "校門口", "維修工地"], "steps": "校園內正在施工或維修的工地潛藏危險，會設立禁止進入標示保障師生安全。"}, {"q": "小明覺得班級公約有需要修正的地方，他應該怎麼做比較恰當？", "ans": "向老師提出建議，並與全班同學一同討論修正", "options": ["向老師提出建議，並與全班同學一同討論修正", "私下到處向同學抱怨", "上網發洩情緒罵同學", "帶頭故意違反班級公約"], "steps": "對公約有意見應透過正當管道向老師建議，並在班會中與全班討論修正。"}, {"q": "早期學校限制髮型與規定穿白襪，現代改為可自由選擇髮型與彈性穿搭，這說明了什麼？", "ans": "為了因應時代改變，人們會修改早期的規範", "options": ["現在的學校已經沒有任何校規", "為了因應時代改變，人們會修改早期的規範", "以前的人都不遵守規定", "所有規範一旦訂定都無法改變"], "steps": "早期規範到了現代可能不符合新情況，因此會因應時代變遷檢討與修訂。"}, {"q": "開班會時，「附議」是什麼意思？", "ans": "贊同大家一起討論這個提議", "options": ["代替主席主持會議", "宣布直接散會", "贊同大家一起討論這個提議", "反對這個提議"], "steps": "會議中有人提出提案，其他同學表示「附議」代表贊同將此提議納入討論。"}, {"q": "開班會時，小華突然有新的提議想要提出來討論，他應該在哪個階段提出？", "ans": "臨時動議時", "options": ["已經散會之後", "幹部報告時", "主席宣布開會時", "臨時動議時"], "steps": "班會流程中，原本議程之外臨時想到的新提議，應在「臨時動議」階段提出。"}, {"q": "開班會的正確流程順序應該是下列哪一個？", "ans": "主席宣布開會 ➔ 主席與幹部報告 ➔ 提案討論 ➔ 臨時動議 ➔ 散會請老師指導", "options": ["主席宣布開會 ➔ 主席與幹部報告 ➔ 提案討論 ➔ 臨時動議 ➔ 散會請老師指導", "散會 ➔ 幹部報告 ➔ 提案討論 ➔ 臨時動議", "臨時動議 ➔ 幹部報告 ➔ 提案討論 ➔ 宣布開會", "提案討論 ➔ 主席宣布開會 ➔ 臨時動議 ➔ 散會"], "steps": "標準班會五步驟：宣布開會 ➔ 主席與幹部報告 ➔ 提案討論 ➔ 臨時動議 ➔ 散會並請老師指導。"}, {"q": "班會進行中，負責「宣布會議程序」的是哪一個角色？", "ans": "司儀", "options": ["路隊長", "司儀", "主席", "紀錄"], "steps": "主席負責「主持會議」、司儀負責「宣布會議程序」、紀錄負責「記錄會議內容」。"}, {"q": "在班會中進行「表決」之前，應該先做什麼事？", "ans": "充分討論表決的內容", "options": ["請班長直接指定結果", "立刻宣布散會", "充分討論表決的內容", "大家都不說話直接猜拳"], "steps": "民主會議必須在充分討論、了解各方意見後，再進行舉手表決。"}, {"q": "提案經過全班投票表決通過後，若自己原本是投反對票，應該怎麼做？", "ans": "服從多數、尊重少數，一起遵守表決結果", "options": ["排擠投贊成票的同學", "因為我投反對票所以可以不遵守", "要求重新投票直到我贏", "服從多數、尊重少數，一起遵守表決結果"], "steps": "民主素養的核心是「服從多數、尊重少數」，表決通過後每個人都應遵守結果。"}, {"q": "下列哪一項「適合」在班會時討論與表決？", "ans": "選舉班級幹部與推選模範生", "options": ["選舉班級幹部與推選模範生", "修改每週體育課的上課節數", "決定星期一全班要不要上學", "決定老師不可以出回家作業"], "steps": "選舉幹部、推選模範生與訂定班級公約屬班級自治範圍；上學時間、課表節數與作業屬學校與教師權責。"}, {"q": "擔任班級幹部（如班長、排長、體育股長、路隊長）應該具備哪一種特質？", "ans": "熱心助人、有責任感並服務同學", "options": ["可以只做自己想做的事", "熱心助人、有責任感並服務同學", "愛打小報告", "經常遲到且忘東忘西"], "steps": "班級幹部的職責是熱心服務全班同學，而不是享有特權。"}]}, {"id": "u3", "title": "第三單元 我的校園和家庭生活", "icon": "🏡", "subtitle": "積極參與校園社團與良性競爭、感謝服務人員，並珍惜家庭生活、學會分擔與求助！", "labType": "campus_family", "topics": [{"name": "三・1 參與校園活動", "summary": "學校舉辦運動會、母親節感恩活動（做康乃馨與感恩卡）、才藝表演與多元社團，參與時應遵守規定、發揮專長、主動收拾器材、良性競爭，並感謝為我們服務的師長與志工。", "key_points": ["選擇社團與參與比賽：依個人興趣專長（例如跑得快、耐力好可加入田徑隊）或師長建議選擇；比賽成績不如預期時要「從中學習」並觀摩優秀作品，不可逃避或責怪他人。", "良性競爭 vs 惡性競爭：努力練習爭取好成績是「良性競爭」（適度的良性競爭對學習有幫助！）；破壞得獎作品、嘲笑或討厭成績好的同學皆不當。", "團隊合作與收拾：活動結束要主動協助收拾器材（不能全留給老師整理），組隊時大家討論分工、不挑輕鬆的工作做。", "感謝校園服務人員：交通導護志工（維護上下學交通安全）、工友（整理維護校園環境）、圖書館志工（書籍借還與諮詢）、新生服務隊（協助新生認識環境）。"]}, {"name": "三・2 我的家庭生活", "summary": "「家庭」是我們最早接觸的團體，每個家庭成員組成與生活習慣不盡相同。我們在家庭扮演不同角色，應感謝家人照顧、分工合作分擔家事，遇家庭暴力務必勇於求助。", "key_points": ["最早接觸的團體：是「家庭」（不是班級！）；依親人關係使用不同稱呼，並尊重每個家庭不同的成員組成與習慣。", "角色與角色衝突：在家庭中可能是爸爸媽媽的兒女、爺爺的孫子、弟弟的哥哥（「老師的學生」是學校角色）。遇到角色衝突時可樂觀面對、調整時間運用與積極溝通。", "分擔家事與感恩：家人照顧我們不是理所當然，要心存感謝；幫忙洗碗、倒垃圾、整理房間、準備晚餐、一起拖地皆是好幫手（但不可獨自爬高櫃拿物或請假去餐廳打工，也不可幫妹妹寫作業）。", "家暴求助專線：若有人以暴力傷害我們或家人，絕不可默默忍耐！應立即撥打「113 保護專線」、向親人或師長求助。"]}], "vocab": [{"word": "良性競爭", "meaning": "透過努力練習爭取好成績、觀摩他人優點互相進步；適度的良性競爭對學習很有幫助。"}, {"word": "校園服務人員", "meaning": "交通導護志工、工友、圖書館志工、新生服務隊與師長等，接受服務時要心存感激並表達謝意。"}, {"word": "家庭（最早接觸的團體）", "meaning": "每個人最早接觸的團體是家庭，家人之間應互相體諒、分擔家事並遵守家庭約定。"}, {"word": "角色衝突", "meaning": "同時扮演多種角色（如學生、隊員、家人）而時間或期待衝突時，可透過溝通與調整時間來解決。"}, {"word": "113 保護專線", "meaning": "當自己或家人遭遇暴力傷害時，24 小時皆可撥打 113 保護專線尋求專業協助與保護。"}], "quiz": [{"q": "參加學校比賽時，如果成績不如預期，應該抱持什麼態度較適當？", "ans": "從經驗中學習並觀摩得獎作品", "options": ["從此逃避不再參加", "責怪其他同學害的", "從經驗中學習並觀摩得獎作品", "消極放棄練習"], "steps": "比賽結果不如預期時，應正向面對、從中檢討學習並觀摩他人優點，讓自己更進步。"}, {"q": "下列哪一項參與團體活動的表現屬於「良性競爭」？", "ans": "努力練習以爭取更好的成績", "options": ["討厭並排擠成績好的同學", "嘲笑成績不理想的同學", "偷偷破壞得獎同學的作品", "努力練習以爭取更好的成績"], "steps": "適度的良性競爭（努力練習、互相學習）有助於進步；破壞或嘲笑他人是不當行為。"}, {"q": "小芸跑步很快且耐力很好，想持續鍛鍊體能，最適合鼓勵她加入哪一個社團？", "ans": "田徑隊", "options": ["田徑隊", "書法社", "合唱團", "管樂社"], "steps": "依據自己的興趣與專長選擇社團，擅長跑步與耐力的同學非常適合加入田徑隊。"}, {"q": "學校在五月舉辦活動，同學們用紙做康乃馨並寫感恩小卡，這最可能是什麼活動？", "ans": "母親節感恩活動", "options": ["萬聖節遊行", "母親節感恩活動", "秋季運動會", "英語朗讀比賽"], "steps": "五月製作康乃馨與感恩卡片是典型的「母親節」感恩學習活動。"}, {"q": "校園裡維護學童上、放學交通安全的是哪一組熱心服務人員？", "ans": "交通導護志工", "options": ["工友叔叔", "圖書館志工", "交通導護志工", "新生服務隊"], "steps": "交通導護志工協助維護上下學路口安全；工友維護環境；圖書館志工負責借還書；新生服務隊帶新生認識環境。"}, {"q": "籃球社團活動結束後，最正確的表現應該是？", "ans": "主動協助收拾球具與器材，並向老師道謝", "options": ["只叫一年級同學幫忙收", "把球踢到草叢裡不理會", "趕快跑回教室休息，器材全部留給老師收", "主動協助收拾球具與器材，並向老師道謝"], "steps": "參與社團活動結束後應主動收拾器材並向指導老師道謝。"}, {"q": "下列哪一個團體是我們每個人「最早接觸的團體」？", "ans": "家庭", "options": ["家庭", "籃球社團", "學校班級", "補習班"], "steps": "從出生開始，「家庭」就是我們最早接觸並陪伴我們成長的團體。"}, {"q": "小毅在生活中扮演許多角色，下列哪一個「不是」他在家庭中的角色？", "ans": "老師的學生", "options": ["弟弟的哥哥", "老師的學生", "爺爺的孫子", "媽媽的兒子"], "steps": "「老師的學生」是學校裡的角色，並非家庭成員角色。"}, {"q": "當我們同時要準備考試又要參加家庭聚餐而遇到「角色衝突」時，可以怎麼做？", "ans": "樂觀面對、調整時間運用並與家人積極溝通", "options": ["責怪家人安排聚餐", "直接發脾氣不跟大家說話", "樂觀面對、調整時間運用並與家人積極溝通", "放棄考試也不去聚餐"], "steps": "遇到角色衝突時，樂觀面對、提前安排調整時間並積極溝通，能找出雙贏的解決方法。"}, {"q": "關於「參與家庭活動」，下列哪一種做法最恰當？", "ans": "全家人一起討論規劃，並遵守約定", "options": ["全部推給媽媽一個人安排就好", "全部交給爸爸安排就好", "都不遵守活動的注意事項", "全家人一起討論規劃，並遵守約定"], "steps": "家庭活動應由全家人共同討論並遵守約定，讓彼此感情更融洽。"}, {"q": "和兄弟姊妹意見不同時，應該怎麼做比較恰當？", "ans": "耐心溝通，傾聽彼此想法", "options": ["耐心溝通，傾聽彼此想法", "永遠不理會對方", "動手推打對方", "強迫對方完全聽自己的"], "steps": "家人意見分歧時應耐心溝通、互相尊重，才能維持家庭和諧。"}, {"q": "下列哪一個行為「不能」安全地當媽媽的小幫手？", "ans": "自己爬上高高的櫃子拿東西", "options": ["和爺爺一起倒垃圾", "自己爬上高高的櫃子拿東西", "幫忙照顧生病的弟弟", "吃完飯後主動幫忙洗碗"], "steps": "爬上高櫃子容易摔落受傷，既危險又讓家人擔心；分擔家事應做能力所及且安全的事。"}, {"q": "下列哪一種分擔家事或幫助家人的方式「不適當」？", "ans": "請假不去上學去餐廳幫忙，或幫妹妹直接把作業寫完", "options": ["維持自己房間的整潔", "假日時和弟弟一起拖地", "請假不去上學去餐廳幫忙，或幫妹妹直接把作業寫完", "和爸爸一起準備晚餐"], "steps": "學生應以受教育學習為主，不可請假打工，且幫妹妹直接寫作業答案無法讓妹妹學會。"}, {"q": "當有人以暴力傷害我們或家人時，下列哪一個行為「無法」讓我們獲得保護？", "ans": "害怕而默默忍耐不說", "options": ["向信任的親人求助", "撥打 113 保護專線", "請師長協助通報", "害怕而默默忍耐不說"], "steps": "遭遇家庭暴力絕不可默默忍耐，應立即撥打 113 保護專線或向親人、師長求助。"}, {"q": "關於家庭與家人的敘述，下列哪一項「正確」？", "ans": "每個家庭的成員組成與生活習慣不一定相同，應互相尊重", "options": ["每個家庭的成員組成與生活習慣不一定相同，應互相尊重", "每個家庭的成員組成都一模一樣", "家人照顧我們是應該的，不用說謝謝", "只有爸爸媽媽才有責任做家事"], "steps": "家庭組成多元（核心家庭、大家庭、單親家庭等），生活習慣各有不同，且應感謝家人的照顧。"}]}, {"id": "u4", "title": "第四單元 健康成長的快樂童年", "icon": "🛡️", "subtitle": "守護居家與外出安全、尊重與保護個人隱私，並認識四大霸凌類型、與同學和諧相處！", "labType": "safety_privacy", "topics": [{"name": "四・1 守護健康和安全", "summary": "每個人都有生存與健康成長的權利。家裡也可能發生意外，須注意居家與交通安全；學校定期健檢與疫苗接種；外出遇陌生人跟蹤要向「愛心服務站」求助。", "key_points": ["居家安全守則：家裡也可能發生意外！窗戶加裝防墜設備、使用瓦斯熱水器務必「打開窗戶讓空氣流通」、小心使用熱水壺防燙傷、遠離欄杆、不在潮溼地板奔跑。", "學校與醫療健康保障：學校提供乾淨飲用水、營養午餐、定期量身高體重、安排醫師健康檢查與疫苗接種（注意：專業醫療照顧與施打預防針是由「醫師與護理師」提供，不是家人或老師）。", "外出安全：搭機車戴安全帽、坐汽車繫安全帶、過馬路留意來車、上學不邊走邊玩、去公園玩一定要告知父母；遇陌生人跟蹤立刻向有「愛心服務站」標誌的商家求助（不要躲進廁所或單獨質問）。"]}, {"name": "四・2 保護和尊重隱私", "summary": "不想被別人隨便看到或知道的個人事務與資料都是「隱私」。我們要保護自己的隱私（不隨便留個資、拒絕陌生人用禮物換電話），也要尊重他人隱私。", "key_points": ["哪些屬於個人隱私：日記、聯絡簿上的心情漫畫、個人考試成績、與朋友的悄悄話、家人電話號碼、住家地址、私密身體部位（制服、外貌長相、書包水壺樣式、課堂公開討論則非隱私）。", "尊重他人隱私：進他人房間先敲門、不任意翻閱同學聯絡簿或書包、不偷聽談話、不將同學的體重或家務事告訴全班、不告訴陌生人同學家電話。", "保護自己與私密空間：游泳池更衣室、廁所、試衣間皆為私密空間（圖書館不是）；發現可疑人士偷看要立刻向店長或老師反映；網路註冊前先確認網站安全性，切勿因「填問卷送好禮」隨意填個資。"]}, {"name": "四・3 和同學和諧相處", "summary": "每個人都有平等權利，應尊重同學不同習慣、專長與家庭背景（如左手寫字、新住民家庭）。長期以語言、文字、圖畫或肢體欺負他人就是「霸凌」（跨班也算！）。", "key_points": ["四大霸凌類型：① 肢體霸凌（毆打弱小同學、勒索零用錢）；② 言語霸凌（取笑愛吃鬼、亂取綽號）；③ 關係霸凌（約好排擠孤立、警告大家不准和某人打球）；④ 網路霸凌（未經同意上傳醜照取笑、網路發起最討厭的人票選）。", "校園霸凌迷思破解：就算是「不同班級」的同學，只要在放學後或校內長期欺負、騷擾他人，依然構成校園霸凌！", "遇到霸凌怎麼辦：立刻離開現場、勇敢拒絕告訴對方不可以這樣、向老師／父母求助、向學校申訴（絕不可默默隱瞞、加入霸凌或在網路回罵）。", "和諧相處之道：耐心指導學習較慢的同學（不是幫他寫功課）、尊重他人飲食與運動喜好、避免令人不舒服的言語舉動。"]}], "vocab": [{"word": "愛心服務站", "meaning": "外出上放學遇陌生人跟蹤或緊急狀況時，可立刻進入貼有「愛心服務站」標誌的商家尋求協助。"}, {"word": "個人隱私", "meaning": "不願被他人隨意觀看或得知的私密空間、資料與心事（如日記、成績、電話、住址、悄悄話）。"}, {"word": "肢體與言語霸凌", "meaning": "肢體霸凌如毆打推擠、強索金錢；言語霸凌如取笑、辱罵或惡意亂取綽號。"}, {"word": "關係與網路霸凌", "meaning": "關係霸凌如故意孤立排擠不讓加入遊戲；網路霸凌如偷拍醜照上傳網路嘲笑或發起惡意票選。"}], "quiz": [{"q": "小維在上學路上發現有陌生人跟蹤自己，他應該怎麼做才正確？", "ans": "向具有「愛心服務站」標誌的商家求助", "options": ["躲進沒人的公園廁所裡", "向具有「愛心服務站」標誌的商家求助", "大聲責罵陌生人", "轉身詢問他為什麼跟蹤自己"], "steps": "遇到陌生人跟蹤應迅速前往人多安全處或有「愛心服務站」標誌的商店求助，切勿躲進偏僻廁所或單獨對峙。"}, {"q": "下列哪一項居家行為「符合」健康與安全原則？", "ans": "使用瓦斯熱水器時將窗戶打開，讓空氣流通", "options": ["覺得家裡很熟悉絕對不會發生意外", "為了不受傷永遠不做任何運動", "使用瓦斯熱水器時將窗戶打開，讓空氣流通", "在潮溼的浴室地板上奔跑"], "steps": "使用瓦斯熱水器務必保持通風以防一氧化碳中毒；家中也可能發生跌倒、燙傷等意外，須隨時注意安全。"}, {"q": "下列哪一個角色的人可以為我們提供專業醫療照顧與施打預防針？", "ans": "醫師與護理師", "options": ["班長", "交通服務隊", "學校工友", "醫師與護理師"], "steps": "家人會關心照顧我們，但「專業醫療照顧」與施打預防針是由醫師與護理師提供。"}, {"q": "為了保障學生的健康，學校「會」做哪些事情？", "ans": "提供乾淨飲用水、營養午餐、定期量身高體重與健康檢查", "options": ["提供乾淨飲用水、營養午餐、定期量身高體重與健康檢查", "假日強制帶全校去打一整天電動", "禁止學生喝水", "叫學生只吃自己喜歡吃的食物"], "steps": "學校透過營養午餐、乾淨飲水、定期身高體重測量、健康檢查與疫苗接種守護學生健康。"}, {"q": "外出時應該怎麼做才安全？下列哪一項做法「不正確」？", "ans": "想跟同學去公園玩，為了怕父母反對所以偷偷去不說", "options": ["穿越馬路留意來往車輛", "想跟同學去公園玩，為了怕父母反對所以偷偷去不說", "乘坐機車戴好安全帽", "搭乘汽車繫上安全帶"], "steps": "外出遊玩務必事先告知父母去向與回家時間，確保自身安全。"}, {"q": "在校園生活中，下列哪一個行為屬於「侵犯同學隱私」？", "ans": "未經同意任意翻閱同學的聯絡簿或書包", "options": ["幫老師發作業簿", "在黑板登記值日生座號", "未經同意任意翻閱同學的聯絡簿或書包", "掃地時間到廁所打掃"], "steps": "聯絡簿與書包裡常有同學的個人心事與物品，未經同意不可任意翻閱。"}, {"q": "下列哪一個地方「不是」保障隱私的私密空間？", "ans": "圖書館", "options": ["游泳池的更衣室", "服裝店的試衣間", "學校的廁所", "圖書館"], "steps": "圖書館是大家共享的公共閱讀空間；更衣室、廁所與試衣間屬於私密空間。"}, {"q": "下列哪一項屬於「個人隱私」，未經同意不可以隨意公開或洩漏？", "ans": "日記內容、考試成績、家人的電話號碼與住家地址", "options": ["日記內容、考試成績、家人的電話號碼與住家地址", "水壺的顏色", "上學穿的學校制服樣式", "課堂上公開討論的意見"], "steps": "日記、聯絡簿心情漫畫、成績、悄悄話、電話與住址皆屬於個人隱私。"}, {"q": "如果遇到陌生人想用禮物交換家裡的電話號碼，應該怎麼做最恰當？", "ans": "勇敢拒絕他，並立刻告訴師長", "options": ["告訴他好朋友家的電話就好", "勇敢拒絕他，並立刻告訴師長", "直接把家裡住址也告訴他", "先收下禮物再告訴他電話"], "steps": "切勿因小禮物而洩漏自己或他人的個資，應勇敢拒絕並通知師長。"}, {"q": "發現有可疑的人在服裝店更衣室外偷看時，應該怎麼做比較恰當？", "ans": "立刻向店長或大人反映求助", "options": ["自己上前毆打對方", "只上網發文不告訴現場大人", "立刻向店長或大人反映求助", "假裝沒看到默默走開"], "steps": "發現偷窺等侵犯隱私的可疑行為，應立刻向現場店長、保全或師長反映處理。"}, {"q": "小家因為不喜歡小萍，警告班上同學都不可以跟小萍一起打球，這是屬於哪一種霸凌？", "ans": "關係霸凌", "options": ["網路霸凌", "言語霸凌", "肢體霸凌", "關係霸凌"], "steps": "故意孤立、排擠他人，拉攏大家不跟對方玩，屬於「關係霸凌」。"}, {"q": "小偉一直取笑同學是「愛吃鬼」，還到處亂幫別人取難聽的綽號，這是屬於哪一種霸凌？", "ans": "言語霸凌", "options": ["言語霸凌", "網路霸凌", "肢體霸凌", "關係霸凌"], "steps": "長期以嘲笑、辱罵、惡意取綽號等方式傷害同學，屬於「言語霸凌」。"}, {"q": "小咪未經小飛同意就把他扮醜的照片上傳網路，還跟網友一起取笑他，這屬於哪一種霸凌？", "ans": "網路霸凌", "options": ["這不算霸凌只是開玩笑", "網路霸凌", "關係霸凌", "肢體霸凌"], "steps": "透過網路張貼他人醜照、散播謠言或發起惡意票選來傷害他人，屬於「網路霸凌」。"}, {"q": "隔壁班的大明每天放學後都欺負小華，因為「不同班」，這樣算校園霸凌嗎？", "ans": "算！只要長期以言語、肢體等方式欺負騷擾他人就是校園霸凌", "options": ["不算，不同班就不算霸凌", "只要沒流血就不算", "算！只要長期以言語、肢體等方式欺負騷擾他人就是校園霸凌", "不算，放學後就不算校園霸凌"], "steps": "不論是否同班、在校內或放學途中，只要長期欺負或騷擾同學，就屬於校園霸凌。"}, {"q": "當自己或同學被霸凌（例如被勒索零用錢）時，應該怎麼做才正確？", "ans": "馬上離開現場，並向老師、父母求助或向學校申訴", "options": ["怕父母擔心所以絕對不能說", "上網罵回去報復對方", "乖乖交出零用錢息事寧人", "馬上離開現場，並向老師、父母求助或向學校申訴"], "steps": "面對霸凌應優先保護自己離開現場，勇敢拒絕並立即向老師、父母求助或向學校申訴。"}]}];
+
+let audioCtx = null;
+let soundEnabled = true;
+let userScore = 0;
+let userCombo = 0;
+let activeTab = 0;
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.34);
+      osc.start(now); osc.stop(now + 0.34);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.setValueAtTime(185, now + 0.12);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now); osc.stop(now + 0.3);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+      osc.start(now); osc.stop(now + 0.07);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+function shuffleArr(arr) {
+  const res = [...arr];
+  for (let i = res.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [res[i], res[j]] = [res[j], res[i]];
+  }
+  return res;
+}
+
+function renderBearMascot(mood = 'happy') {
+  const eyes = mood === 'cheer'
+    ? `<path d="M23 37 Q27 32 31 37" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+       <path d="M41 37 Q45 32 49 37" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="27" cy="37" r="3" fill="#1E293B"/><circle cx="28" cy="36" r="1" fill="#FFF"/>
+       <circle cx="45" cy="37" r="3" fill="#1E293B"/><circle cx="46" cy="36" r="1" fill="#FFF"/>`;
+  const mouth = mood === 'cheer'
+    ? `<path d="M30 46 Q36 52 42 46 Z" fill="#EF4444"/>`
+    : mood === 'encourage'
+      ? `<path d="M32 48 Q36 45 40 48" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+      : `<path d="M31 46 Q36 50 41 46" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return `
+    <svg viewBox="0 0 72 72" width="100%" height="100%" role="img" aria-label="小暖熊班長">
+      <circle cx="20" cy="21" r="8.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="20" cy="21" r="4.5" fill="#FDE68A"/>
+      <circle cx="52" cy="21" r="8.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="52" cy="21" r="4.5" fill="#FDE68A"/>
+      <circle cx="36" cy="40" r="24" fill="#D97706" stroke="#FFFFFF" stroke-width="3"/>
+      <ellipse cx="36" cy="45" rx="12" ry="9" fill="#FEF3C7"/>
+      <ellipse cx="36" cy="41.5" rx="4.2" ry="3" fill="#1E293B"/>
+      ${eyes}
+      <ellipse cx="21" cy="43" rx="3.4" ry="2" fill="#FDA4AF" opacity="0.85"/>
+      <ellipse cx="51" cy="43" rx="3.4" ry="2" fill="#FDA4AF" opacity="0.85"/>
+      ${mouth}
+    </svg>
+  `;
+}
+
+function updateMascot(msg, mood = 'happy') {
+  const m = document.getElementById('mascotMsg');
+  const s = document.getElementById('heroMascotSvg');
+  if (m) m.textContent = msg;
+  if (s) s.innerHTML = renderBearMascot(mood);
+}
+
+function addScore(pts = 10) {
+  userCombo++;
+  userScore += pts;
+  document.getElementById('scoreText').textContent = userScore;
+  document.getElementById('comboText').textContent = userCombo;
+}
+
+function resetCombo() {
+  userCombo = 0;
+  document.getElementById('comboText').textContent = 0;
+}
+
+// --- ⚡ 全冊 32 題公民情境快答街機（洗牌不重複牌庫） ---
+const SOCIAL_ARCADE_BANK = [
+  { q: "🎒 升上三年級多了哪兩門全新的課程？", a: "社會課與自然課", wrongs: ["只有體育課", "只有美勞課", "沒有新課程"] },
+  { q: "🎒 分配班級打掃工作時，依能力與分量適當安排符合哪種原則？", a: "公平原則", wrongs: ["成績優先", "炫富原則", "隨便原則"] },
+  { q: "🎒 「先讀課文並在不懂處做記號」屬於哪一階段的學習方法？", a: "學習前（預習）", wrongs: ["學習中", "學習後", "放假後"] },
+  { q: "🎒 「整理上課筆記與上網查延伸資料」屬於哪一階段？", a: "學習後（複習延伸）", wrongs: ["學習前", "學習中", "開學前"] },
+  { q: "🎒 自我介紹時，哪一項內容「不適合」分享？", a: "家裡的私事與炫富", wrongs: ["自己的姓名與個性", "喜歡的運動與興趣", "家裡有幾個人"] },
+  { q: "🎒 執行學習計畫遇困難時，哪個做法最有幫助？", a: "請教老師並調整方法與時間", wrongs: ["直接放棄學習", "熬夜不睡覺", "抄襲同學解答"] },
+  { q: "🎒 參觀博物館戶外學習時，哪個行為「不可以」做？", a: "把喜歡的展示品帶回家", wrongs: ["仔細觀察並紀錄", "遵守安全規定", "行前先查資料"] },
+  { q: "🎒 學習計畫四步驟的第一步是什麼？", a: "尋找想完成的事", wrongs: ["直接放棄", "宣布達成目標", "隨便亂排"] },
+  { q: "⚖️ 「班級公約」應該由誰一起討論訂定？", a: "全班同學一起討論", wrongs: ["班長一人決定", "校長單獨決定", "家長決定"] },
+  { q: "⚖️ 關於「校規」，誰需要遵守？", a: "全校的老師和學生都要遵守", wrongs: ["只有學生要遵守", "只有一年級要遵守", "班長不用遵守"] },
+  { q: "⚖️ 現代校規不再限制髮型與穿白襪，這代表規範會？", a: "因應時代改變而修正", wrongs: ["永遠不能改變", "從此沒有規範", "大家都不守規矩"] },
+  { q: "⚖️ 開班會時，「附議」是什麼意思？", a: "贊同討論這個提議", wrongs: ["反對這個提議", "立刻散會", "舉手離開"] },
+  { q: "⚖️ 開班會時突然想到新提議，應該在哪一個階段提出？", a: "臨時動議時", wrongs: ["宣布開會時", "散會之後", "幹部報告時"] },
+  { q: "⚖️ 班會中負責「主持會議」的是哪個角色？", a: "主席", wrongs: ["司儀", "紀錄", "路隊長"] },
+  { q: "⚖️ 班會中負責「宣布會議程序」的是哪個角色？", a: "司儀", wrongs: ["主席", "紀錄", "排長"] },
+  { q: "⚖️ 班會表決通過後，即使自己投反對票，也要遵守哪項民主原則？", a: "服從多數、尊重少數", wrongs: ["不用遵守結果", "排擠多數同學", "大吵大鬧重投"] },
+  { q: "🏡 我們每個人「最早接觸的團體」是哪一個？", a: "家庭", wrongs: ["班級", "社團", "補習班"] },
+  { q: "🏡 努力練習爭取好成績、觀摩得獎作品，這屬於什麼競爭？", a: "良性競爭", wrongs: ["惡性競爭", "破壞比賽", "消極逃避"] },
+  { q: "🏡 維護學童上、放學路口交通安全的是哪組服務人員？", a: "交通導護志工", wrongs: ["圖書館志工", "工友", "新生服務隊"] },
+  { q: "🏡 整理與維護校園環境整潔的是哪一位服務人員？", a: "工友", wrongs: ["交通導護", "新生服務隊", "圖書館志工"] },
+  { q: "🏡 遭遇家庭暴力傷害時，應該立即撥打哪一支保護專線？", a: "113 保護專線", wrongs: ["默默忍耐不說", "117 報時台", "104 查號台"] },
+  { q: "🏡 遇到角色衝突（如考試與聚餐撞期）時，最適當的做法是？", a: "調整時間運用並積極溝通", wrongs: ["生氣不說話", "兩邊都放棄", "責怪家人"] },
+  { q: "🏡 哪一種分擔家事的方式既安全又適當？", a: "飯後主動洗碗或和家人拖地", wrongs: ["自己爬高櫃子拿物", "幫妹妹直接寫作業", "請假去餐廳打工"] },
+  { q: "🏡 五月學校舉辦做康乃馨與寫感恩卡，最可能是什麼活動？", a: "母親節感恩活動", wrongs: ["端午節划龍舟", "中秋烤肉", "萬聖節遊行"] },
+  { q: "🛡️ 使用瓦斯熱水器時，為了安全一定要怎麼做？", a: "打開窗戶保持空氣流通", wrongs: ["緊閉門窗", "在濕地板奔跑", "把窗戶封死"] },
+  { q: "🛡️ 上學路上發現有陌生人跟蹤，應該立刻向哪裡求助？", a: "貼有「愛心服務站」的商家", wrongs: ["躲進無人的廁所", "轉頭質問陌生人", "繼續走到偏僻巷子"] },
+  { q: "🛡️ 誰能為我們提供「專業的醫療照顧」與施打預防針？", a: "醫師與護理師", wrongs: ["班長", "工友", "交通導護"] },
+  { q: "🛡️ 下列哪一項屬於「個人隱私」，未經同意不可隨意公開？", a: "日記、考試成績與住家地址", wrongs: ["學校制服樣式", "水壺顏色", "課堂公開意見"] },
+  { q: "🛡️ 下列哪一個空間「不是」私密空間？", a: "圖書館", wrongs: ["游泳池更衣室", "服裝店試衣間", "學校廁所"] },
+  { q: "🛡️ 警告大家不准和某位同學一起打球或孤立他，是哪種霸凌？", a: "關係霸凌", wrongs: ["肢體霸凌", "網路霸凌", "不算霸凌"] },
+  { q: "🛡️ 一直嘲笑同學是「愛吃鬼」或亂取難聽綽號，是哪種霸凌？", a: "言語霸凌", wrongs: ["肢體霸凌", "關係霸凌", "良性競爭"] },
+  { q: "🛡️ 偷拍同學醜照上傳網路和網友一起取笑，屬於哪種霸凌？", a: "網路霸凌", wrongs: ["肢體霸凌", "關係霸凌", "開玩笑不算霸凌"] }
+];
+
+let arcadeDeck = [];
+let arcadeRecent = [];
+let arcadeHits = 0;
+let arcadeScore = 0;
+let arcadeLocked = false;
+let currentArcadeAns = '';
+
+function nextArcadeRound() {
+  arcadeLocked = false;
+  if (arcadeDeck.length === 0) {
+    arcadeDeck = shuffleArr(SOCIAL_ARCADE_BANK);
+    const recentSet = new Set(arcadeRecent.slice(-10));
+    arcadeDeck.sort((a, b) => (recentSet.has(a.q) ? 0 : 1) - (recentSet.has(b.q) ? 0 : 1));
+  }
+  const m = arcadeDeck.pop();
+  arcadeRecent.push(m.q);
+  if (arcadeRecent.length > 20) arcadeRecent.shift();
+  currentArcadeAns = m.a;
+
+  document.getElementById('arcadeQuestion').textContent = m.q;
+  const opts = shuffleArr([m.a, ...m.wrongs]);
+  const box = document.getElementById('arcadeOptions');
+  box.innerHTML = '';
+  opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-arcade';
+    btn.textContent = `${['A', 'B', 'C', 'D'][idx]}. ${opt}`;
+    btn.onclick = () => checkArcade(opt === currentArcadeAns, btn);
+    box.appendChild(btn);
+  });
+}
+
+function checkArcade(isRight, btn) {
+  if (arcadeLocked) return;
+  if (isRight) {
+    arcadeLocked = true;
+    playSound('correct');
+    arcadeHits++;
+    arcadeScore += 100;
+    document.getElementById('arcadeHits').textContent = arcadeHits;
+    document.getElementById('arcadeScore').textContent = arcadeScore;
+    btn.style.background = '#10B981';
+    btn.style.borderColor = '#34D399';
+    updateMascot('🌟 太棒了！你是最棒的小小公民！', 'cheer');
+    setTimeout(() => nextArcadeRound(), 380);
+  } else {
+    playSound('wrong');
+    btn.style.background = '#EF4444';
+    btn.style.borderColor = '#F87171';
+    updateMascot('🐻 再想一下喔，看看題目關鍵字！', 'encourage');
+    setTimeout(() => { btn.style.background = ''; btn.style.borderColor = ''; }, 420);
+  }
+}
+
+// --- 單元互動體驗台 ---
+function getUnitLabHtml(labType) {
+  if (labType === 'study_plan') {
+    return `
+      <div class="lab-box">
+        <div class="lab-title"><span>📋</span><span>互動學習台 1：學習前・中・後 ＆ 學習計畫四步驟</span></div>
+        <div class="lab-desc">點選下方階段按鈕，快速掌握三年級最高效的學習方法與規劃順序！</div>
+        <div class="lab-btn-grid">
+          <button type="button" class="lab-btn active" onclick="showSocialLab('study_before', this)">📖 學習前（預習）</button>
+          <button type="button" class="lab-btn" onclick="showSocialLab('study_during', this)">✏️ 學習中（上課）</button>
+          <button type="button" class="lab-btn" onclick="showSocialLab('study_after', this)">💡 學習後（複習延伸）</button>
+          <button type="button" class="lab-btn" onclick="showSocialLab('study_steps', this)">🎯 學習計畫 4 步驟</button>
+        </div>
+        <div class="lab-stage" id="socialLabOutput"></div>
+      </div>
+    `;
+  }
+  if (labType === 'class_meeting') {
+    return `
+      <div class="lab-box">
+        <div class="lab-title"><span>🗳️</span><span>互動學習台 2：民主班會 5 大流程與幹部職責</span></div>
+        <div class="lab-desc">點選班會步驟或角色卡片，模擬一場標準的民主班會！</div>
+        <div class="lab-btn-grid">
+          <button type="button" class="lab-btn active" onclick="showSocialLab('cm_flow', this)">📜 班會 5 步驟順序</button>
+          <button type="button" class="lab-btn" onclick="showSocialLab('cm_roles', this)">🎤 主席／司儀／紀錄</button>
+          <button type="button" class="lab-btn" onclick="showSocialLab('cm_officers', this)">🏅 班長／排長／股長</button>
+          <button type="button" class="lab-btn" onclick="showSocialLab('cm_vote', this)">⚖️ 附議與表決原則</button>
+        </div>
+        <div class="lab-stage" id="socialLabOutput"></div>
+      </div>
+    `;
+  }
+  if (labType === 'campus_family') {
+    return `
+      <div class="lab-box">
+        <div class="lab-title"><span>🤝</span><span>互動學習台 3：校園感恩服務隊 ＆ 溫暖家庭小幫手</span></div>
+        <div class="lab-desc">點擊卡片認識校園熱心服務人員與家庭分工、求助管道！</div>
+        <div class="lab-btn-grid">
+          <button type="button" class="lab-btn active" onclick="showSocialLab('cf_helpers', this)">🏫 校園四大服務人員</button>
+          <button type="button" class="lab-btn" onclick="showSocialLab('cf_compete', this)">🏆 良性競爭秘訣</button>
+          <button type="button" class="lab-btn" onclick="showSocialLab('cf_family', this)">🏡 家庭角色與家事</button>
+          <button type="button" class="lab-btn" onclick="showSocialLab('cf_113', this)">📞 113 保護專線</button>
+        </div>
+        <div class="lab-stage" id="socialLabOutput"></div>
+      </div>
+    `;
+  }
+  return `
+    <div class="lab-box">
+      <div class="lab-title"><span>🛡️</span><span>互動學習台 4：安全・隱私・四大霸凌分辨判官</span></div>
+      <div class="lab-desc">點選各個主題，立刻學會辨識四大霸凌、保護個人隱私與居家外出安全！</div>
+      <div class="lab-btn-grid">
+        <button type="button" class="lab-btn active" onclick="showSocialLab('sp_bully', this)">🚫 四大霸凌類型分辨</button>
+        <button type="button" class="lab-btn" onclick="showSocialLab('sp_privacy', this)">🔒 隱私紅綠燈</button>
+        <button type="button" class="lab-btn" onclick="showSocialLab('sp_safety', this)">🏠 居家與外出安全</button>
+        <button type="button" class="lab-btn" onclick="showSocialLab('sp_action', this)">🆘 遇霸凌／跟蹤怎麼辦</button>
+      </div>
+      <div class="lab-stage" id="socialLabOutput"></div>
+    </div>
+  `;
+}
+
+function showSocialLab(key, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.lab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const map = {
+    study_before: '<strong>📖 學習前（預習準備）：</strong><br>• 先閱讀課文內容，在不懂的地方「做上記號」，再查資料或請教身邊大人。<br>• 切記：不可以跳過不理會，也不要以為預習過上課就可以趴下睡覺！',
+    study_during: '<strong>✏️ 學習中（課堂專注）：</strong><br>• 專心聽講、記錄重點，踴躍參與小組討論並提出看法。<br>• 有疑問時「舉手向老師發問」，不要假裝聽懂。',
+    study_after: '<strong>💡 學習後（複習與延伸）：</strong><br>• 認真思考並自己完成作業（絕不抄襲同學或解答）。<br>• 整理上課筆記、複習重點，並到圖書館或上網查資料延伸學習。',
+    study_steps: '<strong>🎯 學習計畫四步驟（必考排序！）：</strong><br>① <strong>尋找想完成的事</strong> ➔ ② <strong>依時間排列目標順序，並找出合適方法與資源</strong> ➔ ③ <strong>執行學習計畫</strong> ➔ ④ <strong>達成目標</strong>。<br>• 遇困難時：請教老師、調整方法或調整時間，不輕言放棄！',
+    cm_flow: '<strong>📜 民主班會 5 大流程（必考順序！）：</strong><br>① <strong>主席宣布開會</strong> ➔ ② <strong>主席與幹部報告</strong> ➔ ③ <strong>提案討論</strong> ➔ ④ <strong>臨時動議</strong> ➔ ⑤ <strong>散會，請老師指導</strong>。',
+    cm_roles: '<strong>🎤 班會三核心角色：</strong><br>• <strong>主席</strong>：負責主持會議、維持發言秩序（同學舉手經主席同意再發言）。<br>• <strong>司儀</strong>：負責宣布會議程序。<br>• <strong>紀錄</strong>：負責記錄會議討論與表決結果。',
+    cm_officers: '<strong>🏅 班級幹部職責（熱心服務同學）：</strong><br>• <strong>班長</strong>：喊「起立、敬禮、坐下」口令並服務全班。<br>• <strong>排長</strong>：有責任心幫忙收發作業。<br>• <strong>體育股長</strong>：帶領大家做體操與協助體育課。<br>• <strong>路隊長</strong>：熟悉放學路線，帶領大家排好放學路隊。',
+    cm_vote: '<strong>⚖️ 民主表決與附議原則：</strong><br>• <strong>附議</strong>＝贊同大家一起討論這個提議。<br>• 表決前要先<strong>充分討論</strong>，先提議的事先表決。<br>• 通過後務必<strong>服從多數、尊重少數</strong>，即使投反對票也要遵守結果！',
+    cf_helpers: '<strong>🏫 感謝校園四大服務人員：</strong><br>• <strong>交通導護志工</strong>：維護學童上、放學交通安全。<br>• <strong>工友</strong>：整理及維護校園環境。<br>• <strong>圖書館志工</strong>：書籍借還服務及諮詢。<br>• <strong>新生服務隊</strong>：協助新生認識校園環境。',
+    cf_compete: '<strong>🏆 什麼是良性競爭？</strong><br>• 努力練習爭取好成績、觀摩得獎作品學習別人優點，適度的良性競爭對學習很有幫助！<br>• 破壞作品、嘲笑同學或討厭成績好的同學皆為不當行為。',
+    cf_family: '<strong>🏡 家庭是最早接觸的團體：</strong><br>• 每個家庭組成與習慣不同，應互相體諒與尊重。<br>• 好幫手行為：飯後洗碗、倒垃圾、整理房間、一起拖地；不可自己爬高櫃拿物、不可請假打工、不可幫弟妹直接寫作業。',
+    cf_113: '<strong>📞 遇到暴力傷害別忍耐！</strong><br>• 當有人以暴力傷害自己或家人時，絕不可以默默忍耐！<br>• 立刻撥打 <strong>113 保護專線</strong>、向信任的親人或師長求助。',
+    sp_bully: '<strong>🚫 四大校園霸凌類型（跨班長期欺負也算霸凌！）：</strong><br>• <strong>肢體霸凌</strong>：毆打推擠弱小同學、勒索零用錢。<br>• <strong>言語霸凌</strong>：長期取笑「愛吃鬼」、亂取難聽綽號。<br>• <strong>關係霸凌</strong>：警告大家不准和某同學打球、故意排擠孤立。<br>• <strong>網路霸凌</strong>：偷拍醜照上傳網路取笑、發起「最討厭的人」網路票選。',
+    sp_privacy: '<strong>🔒 隱私紅綠燈：</strong><br>• <strong>🔴 屬於隱私（不可任意窺探洩漏）</strong>：日記、聯絡簿心情漫畫、考試成績、悄悄話、家人電話、住家地址；更衣室／廁所／試衣間屬私密空間。<br>• <strong>🟢 非隱私（公開外觀）</strong>：學校制服、外貌長相、書包水壺樣式、課堂公開討論意見、圖書館公共空間。',
+    sp_safety: '<strong>🏠 居家與外出安全守則：</strong><br>• <strong>居家</strong>：窗戶加裝防墜、瓦斯熱水器「開窗通風」、小心熱水壺、遠離欄杆、不在濕地板奔跑。<br>• <strong>外出</strong>：騎機車戴安全帽、搭汽車繫安全帶、過馬路看來車、去公園先告知父母。',
+    sp_action: '<strong>🆘 遇到危險或霸凌的正確應對：</strong><br>• <strong>遇陌生人跟蹤</strong>：立刻向有「<strong>愛心服務站</strong>」標誌的商家求助（勿躲廁所或單獨質問）。<br>• <strong>遇更衣室偷看</strong>：立刻向店長或大人反映。<br>• <strong>遇霸凌</strong>：馬上離開現場、拒絕對方，並向老師、父母求助或向學校申訴！'
+  };
+  const out = document.getElementById('socialLabOutput');
+  if (out) out.innerHTML = map[key] || '';
+}
+
+// --- 單元與段考渲染 ---
+let mockState = { questions: [], index: 0, score: 0, correct: 0, answered: false, label: '期中評量（第1~2單元）' };
+
+function switchTab(idx) {
+  playSound('click');
+  activeTab = idx;
+  document.querySelectorAll('.unit-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  if (idx < 4) {
+    renderUnit(idx);
+  } else {
+    startMockExam('midterm');
+  }
+}
+
+function renderUnit(uIdx) {
+  const unit = INLINE_CURRICULUM[uIdx];
+  const stage = document.getElementById('mainStage');
+  const letters = ['A', 'B', 'C', 'D'];
+
+  let html = `
+    <div class="section-card">
+      <div class="card-header">
+        <h2 class="card-title"><span>${unit.icon}</span><span>${unit.title}</span></h2>
+        <span class="badge-tag">${unit.topics.length} 大主題重點 ＋ 互動學習台 ＋ ${unit.quiz.length} 題真題</span>
+      </div>
+      <p style="color:var(--text-muted); margin-bottom:16px; font-size:0.98rem;">${unit.subtitle}</p>
+
+      <div class="topic-grid">
+        ${unit.topics.map(t => `
+          <div class="topic-card">
+            <h3>📘 ${t.name}</h3>
+            <p class="topic-summary">${t.summary}</p>
+            <ul class="kp-list">
+              ${t.key_points.map(kp => `<li>✅ ${kp}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
+
+      ${getUnitLabHtml(unit.labType)}
+
+      <h3 style="margin:18px 0 8px; color:var(--primary-dark); font-size:1.15rem;">🗂️ 核心社會名詞速查卡</h3>
+      <div class="vocab-grid">
+        ${unit.vocab.map(v => `
+          <div class="vocab-card">
+            <div class="vocab-word">📌 ${v.word}</div>
+            <div class="vocab-meaning">${v.meaning}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3 style="margin:22px 0 12px; color:var(--text-main); font-size:1.18rem;">✏️ 翰林作業簿與 8K 評量單真題闖關（選項自動隨機化）</h3>
+      <div class="quiz-list">
+        ${unit.quiz.map((q, qIdx) => {
+          const opts = shuffleArr(q.options);
+          return `
+            <div class="quiz-item" id="uQuiz_${uIdx}_${qIdx}">
+              <div class="quiz-header">
+                <div class="quiz-badge">${unit.icon}</div>
+                <div style="flex:1;">
+                  <span class="quiz-qnum">第 ${qIdx + 1} 題</span>
+                  <div class="quiz-text">${q.q}</div>
+                </div>
+              </div>
+              <div class="quiz-options">
+                ${opts.map((opt, oIdx) => `
+                  <button type="button" class="quiz-opt-btn" data-opt="${encodeURIComponent(opt)}" onclick="checkUnitQuiz(${uIdx}, ${qIdx}, this, '${encodeURIComponent(opt)}', '${encodeURIComponent(q.ans)}')">
+                    <span class="quiz-opt-letter">${letters[oIdx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="quiz-explain" id="uExp_${uIdx}_${qIdx}">
+                <strong>🐻 小暖熊解析：</strong>${q.steps}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  stage.innerHTML = html;
+  const defaultKeys = { study_plan: 'study_before', class_meeting: 'cm_flow', campus_family: 'cf_helpers', safety_privacy: 'sp_bully' };
+  showSocialLab(defaultKeys[unit.labType]);
+}
+
+function checkUnitQuiz(uIdx, qIdx, btn, encSel, encAns) {
+  const sel = decodeURIComponent(encSel);
+  const ans = decodeURIComponent(encAns);
+  const card = document.getElementById(`uQuiz_${uIdx}_${qIdx}`);
+  const exp = document.getElementById(`uExp_${uIdx}_${qIdx}`);
+  card.querySelectorAll('.quiz-opt-btn').forEach(b => {
+    b.disabled = true;
+    if (decodeURIComponent(b.dataset.opt) === ans) b.classList.add('correct-opt');
+  });
+  if (sel === ans) {
+    card.classList.add('correct-item');
+    playSound('correct');
+    addScore(10);
+    updateMascot('🎯 太棒了！這個社會觀念你完全答對囉！', 'cheer');
+  } else {
+    btn.classList.add('wrong-opt');
+    card.classList.add('wrong-item');
+    playSound('wrong');
+    resetCombo();
+    updateMascot('🐻 沒關係，看看小暖熊解析，下次一定答對！', 'encourage');
+  }
+  exp.style.display = 'block';
+}
+
+function startMockExam(scope) {
+  let pool = [];
+  if (scope === 'midterm') {
+    pool = [...INLINE_CURRICULUM[0].quiz, ...INLINE_CURRICULUM[1].quiz];
+    mockState.label = '期中成績考查模擬（第 1～2 單元）';
+  } else if (scope === 'final') {
+    pool = [...INLINE_CURRICULUM[2].quiz, ...INLINE_CURRICULUM[3].quiz];
+    mockState.label = '期末成績考查模擬（第 3～4 單元）';
+  } else {
+    pool = INLINE_CURRICULUM.flatMap(u => u.quiz);
+    mockState.label = '3上社會全冊總挑戰（第 1～4 單元）';
+  }
+  const count = scope === 'all' ? 20 : 15;
+  mockState.questions = shuffleArr(pool).slice(0, count);
+  mockState.index = 0;
+  mockState.score = 0;
+  mockState.correct = 0;
+  mockState.answered = false;
+  renderMockQuestion();
+}
+
+function renderMockQuestion() {
+  const stage = document.getElementById('mainStage');
+  const q = mockState.questions[mockState.index];
+  const letters = ['A', 'B', 'C', 'D'];
+  const opts = shuffleArr(q.options);
+
+  stage.innerHTML = `
+    <div class="section-card">
+      <div class="card-header">
+        <h2 class="card-title"><span>🏆</span><span>${mockState.label}</span></h2>
+        <span class="badge-tag">第 ${mockState.index + 1} / ${mockState.questions.length} 題</span>
+      </div>
+      <div class="lab-btn-grid" style="margin-bottom:16px;">
+        <button type="button" class="lab-btn" onclick="startMockExam('midterm')">📘 期中評量（1~2單元 15題）</button>
+        <button type="button" class="lab-btn" onclick="startMockExam('final')">📗 期末評量（3~4單元 15題）</button>
+        <button type="button" class="lab-btn" onclick="startMockExam('all')">🏆 全冊總挑戰（1~4單元 20題）</button>
+      </div>
+      <div class="quiz-item" id="mockCard">
+        <div class="quiz-header">
+          <div class="quiz-badge">📝</div>
+          <div style="flex:1;">
+            <span class="quiz-qnum">段考模擬第 ${mockState.index + 1} 題</span>
+            <div class="quiz-text">${q.q}</div>
+          </div>
+        </div>
+        <div class="quiz-options">
+          ${opts.map((opt, idx) => `
+            <button type="button" class="quiz-opt-btn" data-opt="${encodeURIComponent(opt)}" onclick="checkMockAns(this, '${encodeURIComponent(opt)}', '${encodeURIComponent(q.ans)}')">
+              <span class="quiz-opt-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-explain" id="mockExp"><strong>🐻 小暖熊解析：</strong>${q.steps}</div>
+      </div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-primary" id="mockNextBtn" style="display:none;" onclick="nextMockQuestion()">
+          ${mockState.index === mockState.questions.length - 1 ? '查看模擬考成績 🏆 (Enter)' : '下一題 ➡️ (Enter)'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function checkMockAns(btn, encSel, encAns) {
+  if (mockState.answered) return;
+  mockState.answered = true;
+  const sel = decodeURIComponent(encSel);
+  const ans = decodeURIComponent(encAns);
+  const card = document.getElementById('mockCard');
+  card.querySelectorAll('.quiz-opt-btn').forEach(b => {
+    b.disabled = true;
+    if (decodeURIComponent(b.dataset.opt) === ans) b.classList.add('correct-opt');
+  });
+  if (sel === ans) {
+    card.classList.add('correct-item');
+    mockState.correct++;
+    mockState.score += Math.round(100 / mockState.questions.length);
+    playSound('correct');
+    addScore(10);
+  } else {
+    btn.classList.add('wrong-opt');
+    card.classList.add('wrong-item');
+    playSound('wrong');
+    resetCombo();
+  }
+  document.getElementById('mockExp').style.display = 'block';
+  document.getElementById('mockNextBtn').style.display = 'inline-block';
+}
+
+function nextMockQuestion() {
+  mockState.index++;
+  mockState.answered = false;
+  if (mockState.index >= mockState.questions.length) {
+    const pct = Math.round((mockState.correct / mockState.questions.length) * 100);
+    if (pct >= 80 && typeof confetti === 'function') {
+      confetti({ particleCount: 110, spread: 80, origin: { y: 0.6 } });
+    }
+    document.getElementById('mainStage').innerHTML = `
+      <div class="section-card" style="text-align:center; padding:32px 20px;">
+        <div style="font-size:4.2rem; margin-bottom:10px;">${pct >= 80 ? '🏆' : '🐻'}</div>
+        <h2 style="font-size:1.8rem; font-weight:900; color:var(--primary-dark); margin-bottom:8px;">${mockState.label} 完成！</h2>
+        <div style="font-size:2.8rem; font-weight:900; color:#D97706; margin:12px 0;">${pct} 分</div>
+        <p style="color:var(--text-muted); margin-bottom:20px;">共答對 ${mockState.correct} / ${mockState.questions.length} 題</p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="startMockExam('midterm')">📘 重考期中評量</button>
+          <button type="button" class="btn-primary" onclick="startMockExam('final')">📗 重考期末評量</button>
+          <button type="button" class="btn-primary" onclick="startMockExam('all')">🏆 挑戰全冊 20 題</button>
+        </div>
+      </div>
+    `;
+  } else {
+    renderMockQuestion();
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.isComposing) return;
+  if (activeTab === 4 && e.key === 'Enter' && mockState.answered) {
+    e.preventDefault();
+    nextMockQuestion();
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateMascot('嗨！我是小暖熊班長 🐻 一起學民主班會、護隱私、反霸凌拿滿分吧！', 'happy');
+  nextArcadeRound();
+  renderUnit(0);
+});
+</script>
+</body>
+</html>
