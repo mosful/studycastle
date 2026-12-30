@@ -1,979 +1,1001 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>6上社會自修 全冊互動學習城堡 (第1~6單元) | 學習城堡</title>
-    <!-- Favicon 網站圖示 -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bgGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233B82F6%22%20/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236366F1%22%20/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238B5CF6%22%20/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22goldGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FDE047%22%20/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23EAB308%22%20/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22wallGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFFFFF%22%20/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23E2E8F0%22%20/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22glow%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%224%22%20stdDeviation%3D%224%22%20flood-color%3D%22%23000000%22%20flood-opacity%3D%220.25%22/%3E%0A%20%20%20%20%3C/filter%3E%0A%20%20%3C/defs%3E%0A%0A%20%20%3C%21--%20%E5%9C%93%E8%A7%92%E6%BC%B8%E5%B1%A4%E8%83%8C%E6%99%AF%E5%BA%95%E5%9C%96%20--%3E%0A%20%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2236%22%20fill%3D%22url%28%23bgGrad%29%22%20/%3E%0A%0A%20%20%3C%21--%20%E5%85%A7%E9%83%A8%E8%A3%9D%E9%A3%BE%E5%A4%96%E6%A1%86%20--%3E%0A%20%20%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%22118%22%20height%3D%22118%22%20rx%3D%2231%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.5%22%20stroke-opacity%3D%220.3%22%20/%3E%0A%0A%20%20%3C%21--%20%E5%9F%8E%E5%A0%A1%E5%89%AA%E5%BD%B1%E4%B8%BB%E9%AB%94%20%28%E7%B2%BE%E7%B7%BB%E5%B9%BE%E4%BD%95%E5%90%91%E9%87%8F%E8%A8%AD%E8%A8%88%29%20--%3E%0A%20%20%3Cg%20filter%3D%22url%28%23glow%29%22%3E%0A%20%20%20%20%3C%21--%20%E5%9F%8E%E5%A0%A1%E5%BA%95%E5%BA%A7%E8%88%87%E4%B8%BB%E7%89%86%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%2028%20102%20L%20100%20102%20L%20100%2064%20L%2086%2064%20L%2086%2072%20L%2076%2072%20L%2076%2064%20L%2052%2064%20L%2052%2072%20L%2042%2072%20L%2042%2064%20L%2028%2064%20Z%22%20fill%3D%22url%28%23wallGrad%29%22%20/%3E%0A%0A%20%20%20%20%3C%21--%20%E5%9F%8E%E5%9E%9B%E9%BD%92%20%28Battlement%29%20--%3E%0A%20%20%20%20%3Crect%20x%3D%2228%22%20y%3D%2256%22%20width%3D%2210%22%20height%3D%228%22%20fill%3D%22url%28%23wallGrad%29%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2256%22%20width%3D%2210%22%20height%3D%228%22%20fill%3D%22url%28%23wallGrad%29%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2274%22%20y%3D%2256%22%20width%3D%2210%22%20height%3D%228%22%20fill%3D%22url%28%23wallGrad%29%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2290%22%20y%3D%2256%22%20width%3D%2210%22%20height%3D%228%22%20fill%3D%22url%28%23wallGrad%29%22%20/%3E%0A%0A%20%20%20%20%3C%21--%20%E4%B8%AD%E5%A4%AE%E9%AB%98%E5%A1%94%E5%A1%94%E8%BA%AB%20--%3E%0A%20%20%20%20%3Crect%20x%3D%2248%22%20y%3D%2244%22%20width%3D%2232%22%20height%3D%2228%22%20fill%3D%22url%28%23wallGrad%29%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%228%22%20height%3D%226%22%20fill%3D%22url%28%23wallGrad%29%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2260%22%20y%3D%2238%22%20width%3D%228%22%20height%3D%226%22%20fill%3D%22url%28%23wallGrad%29%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2272%22%20y%3D%2238%22%20width%3D%228%22%20height%3D%226%22%20fill%3D%22url%28%23wallGrad%29%22%20/%3E%0A%0A%20%20%20%20%3C%21--%20%E4%B8%AD%E5%A4%AE%E5%A1%94%E9%A0%82%E5%B1%8B%E9%A0%82%20%28%E9%8C%90%E5%BD%A2%E9%87%91%E9%BB%83%E5%B0%96%E9%A0%82%29%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%2264%2C18%2044%2C38%2084%2C38%22%20fill%3D%22url%28%23goldGrad%29%22%20/%3E%0A%0A%20%20%20%20%3C%21--%20%E5%B7%A6%E5%8F%B3%E5%A1%94%E5%B0%96%E9%A0%82%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%2233%2C42%2024%2C56%2042%2C56%22%20fill%3D%22url%28%23goldGrad%29%22%20/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%2295%2C42%2086%2C56%20104%2C56%22%20fill%3D%22url%28%23goldGrad%29%22%20/%3E%0A%0A%20%20%20%20%3C%21--%20%E9%A0%82%E7%AB%AF%E6%97%97%E5%B9%9F%20%28%E9%BB%83%E9%87%91%E9%A3%84%E6%8F%9A%E6%97%97%29%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%2064%2018%20L%2064%2010%20L%2076%2014%20L%2064%2018%20Z%22%20fill%3D%22%23FDE047%22%20/%3E%0A%20%20%20%20%3Cline%20x1%3D%2264%22%20y1%3D%2218%22%20x2%3D%2264%22%20y2%3D%228%22%20stroke%3D%22%23FDE047%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20/%3E%0A%0A%20%20%20%20%3C%21--%20%E5%9F%8E%E5%A0%A1%E6%8B%B1%E9%96%80%20%28%E6%9A%97%E8%89%B2%E5%85%A5%E5%8F%A3%29%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%2054%20102%20L%2054%2084%20C%2054%2078%2C%2074%2078%2C%2074%2084%20L%2074%20102%20Z%22%20fill%3D%22%23334155%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%2058%20102%20L%2058%2086%20C%2058%2082%2C%2070%2082%2C%2070%2086%20L%2070%20102%20Z%22%20fill%3D%22%231E293B%22%20/%3E%0A%0A%20%20%20%20%3C%21--%20%E5%A1%94%E6%A8%93%E7%AA%97%E6%88%B6%20--%3E%0A%20%20%20%20%3Crect%20x%3D%2261%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%2364748B%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2234%22%20y%3D%2274%22%20width%3D%225%22%20height%3D%228%22%20rx%3D%222.5%22%20fill%3D%22%2394A3B8%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2289%22%20y%3D%2274%22%20width%3D%225%22%20height%3D%228%22%20rx%3D%222.5%22%20fill%3D%22%2394A3B8%22%20/%3E%0A%0A%20%20%20%20%3C%21--%20%E9%96%83%E4%BA%AE%E6%98%9F%E5%85%89%E8%A3%9D%E9%A3%BE%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%2298%2C22%20100%2C28%20106%2C30%20100%2C32%2098%2C38%2096%2C32%2090%2C30%2096%2C28%22%20fill%3D%22%23FDE047%22%20/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%2226%2C26%2027%2C30%2031%2C31%2027%2C32%2026%2C36%2025%2C32%2021%2C31%2025%2C30%22%20fill%3D%22%23FDE047%22%20opacity%3D%220.85%22%20/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E">
-    <link rel="apple-touch-icon" href="favicon.svg">
-    <!-- 社群分享 Open Graph & Twitter Cards 標籤 -->
-    <meta property="og:type" content="article">
-    <meta property="og:site_name" content="學習城堡 Study Castle">
-    <meta property="og:url" content="https://mosful.github.io/studycastle/social6_curriculum.html">
-    <meta property="og:title" content="6上社會 全冊自修學習城堡 (翰林第1~6單元全課綱精華題庫) | 學習城堡">
-    <meta property="og:description" content="翰林版社會六上全冊自修城堡！深入涵蓋科技生活、投資理財、憲法與人權、地方創生及多元世界文化！">
-    <meta property="og:image" content="https://mosful.github.io/studycastle/favicon.svg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="6上社會 全冊自修學習城堡 (翰林第1~6單元全課綱精華題庫) | 學習城堡">
-    <meta name="twitter:description" content="翰林版社會六上全冊自修城堡！深入涵蓋科技生活、投資理財、憲法與人權、地方創生及多元世界文化！">
-    <meta name="twitter:image" content="https://mosful.github.io/studycastle/favicon.svg">
-    <!-- Favicon 網站圖示 -->
-    
-    
-    <link rel="apple-touch-icon" href="favicon.svg">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
-    <style>
-        :root {
-            --primary: #059669;
-            --primary-dark: #047857;
-            --primary-light: #D1FAE5;
-            --secondary: #0284C7;
-            --accent-amber: #D97706;
-            --bg-color: #F0FDF4;
-            --card-bg: #FFFFFF;
-            --text-main: #1F2937;
-            --text-muted: #4B5563;
-            --border-color: #A7F3D0;
-            --shadow-card: 0 10px 25px -5px rgba(5, 150, 105, 0.15);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>6上社會 115上翰林全冊學習城堡 (第1~4單元) | 學習城堡</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="description" content="115上國小翰林社會六年級上學期全冊互動城堡！完整彙整作業簿、8K評量單與小無敵學習卷：涵蓋消費理財、戰後經濟轉型與十大建設、資訊／能源／生物科技挑戰、憲法與民主運作4大單元10課、4座互動台、36題快答街機與60題真題！">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="study-castle-ui.css">
+<script src="study-castle-ui.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+<style>
+  :root {
+    --primary: #0F766E;
+    --primary-light: #14B8A6;
+    --primary-dark: #115E59;
+    --secondary: #0369A1;
+    --accent: #D97706;
+    --bg-gradient: linear-gradient(135deg, #F0FDFA 0%, #F0F9FF 55%, #FFFBEB 100%);
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --border-color: #99F6E4;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --shadow-card: 0 12px 28px -6px rgba(15, 118, 110, 0.14);
+  }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans TC', sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
 
-        body {
-            background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(5, 150, 105, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(2, 132, 199, 0.08) 0%, transparent 40%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 16px 12px 60px;
-            color: var(--text-main);
-            user-select: none;
-        }
+  .top-navbar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-left, .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .back-btn {
+    text-decoration: none;
+    background: #F1F5F9;
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.92rem;
+    border: 1.5px solid #CBD5E1;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .back-btn:hover { background: #E2E8F0; transform: translateX(-2px); }
+  .nav-brand {
+    font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-tag {
+    background: #CCFBF1;
+    color: var(--primary-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    border: 1px solid #5EEAD4;
+  }
+  .stat-pill {
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    color: #92400E;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-icon {
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
 
-        .app-container {
-            width: 100%;
-            max-width: 800px;
-            display: flex;
-            flex-direction: column;
-        }
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
 
-        /* 頂部導航列 */
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            gap: 8px;
-        }
-        .nav-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            background: #FFF;
-            border: 2px solid var(--primary);
-            border-radius: 20px;
-            color: var(--primary-dark);
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            cursor: pointer;
-            box-shadow: 0 3px 0 #047857;
-            transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease, visibility 0.15s ease;
-        }
-        .nav-btn:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: 0 5px 0 #047857; }
-        .nav-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #047857; }
-        .unit-badge {
-            font-size: 0.85rem;
-            font-weight: 800;
-            padding: 6px 14px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #FFF;
-            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
-        }
+  .hero-banner {
+    margin: 20px auto 16px;
+    background: linear-gradient(135deg, #115E59 0%, #0F766E 55%, #0369A1 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 28px 26px;
+    box-shadow: 0 14px 32px rgba(15, 118, 110, 0.25);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .hero-content { max-width: 630px; }
+  .hero-content h1 { font-size: clamp(1.55rem, 3.8vw, 2.15rem); font-weight: 900; margin-bottom: 8px; }
+  .hero-content p { font-size: 1rem; color: #CCFBF1; line-height: 1.6; }
+  .hero-mascot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    padding: 12px 16px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    max-width: 340px;
+  }
+  .mascot-svg { width: 66px; height: 66px; flex-shrink: 0; animation: floatMascot 3s ease-in-out infinite; }
+  @keyframes floatMascot { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+  .mascot-bubble { font-size: 0.9rem; font-weight: 700; color: #FFFFFF; line-height: 1.45; }
 
-        /* 英雄區塊 */
-        .hero-banner {
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 24px 20px;
-            text-align: center;
-            border: 3px solid var(--primary);
-            box-shadow: var(--shadow-card);
-            margin-bottom: 18px;
-            position: relative;
-        }
-        .hero-icon { font-size: 3.5rem; margin-bottom: 6px; display: inline-block; animation: floatIcon 3s ease-in-out infinite; }
-        @keyframes floatIcon { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+  /* 街機快答區塊 */
+  .arcade-box {
+    margin: 16px auto 20px;
+    background: linear-gradient(135deg, #0F172A 0%, #134E4A 100%);
+    border: 3px solid #2DD4BF;
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    color: #FFFFFF;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
+  }
+  .arcade-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .arcade-title { font-size: 1.25rem; font-weight: 900; color: #5EEAD4; display: flex; align-items: center; gap: 8px; }
+  .arcade-stage {
+    background: rgba(15, 23, 42, 0.65);
+    border: 2px dashed #2DD4BF;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+  }
+  .arcade-q { font-size: 1.12rem; font-weight: 800; color: #FEF08A; margin-bottom: 14px; line-height: 1.55; }
+  .arcade-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .btn-arcade {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border: 2px solid rgba(94, 234, 212, 0.5);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: inherit;
+  }
+  .btn-arcade:hover { background: rgba(45, 212, 191, 0.25); transform: translateY(-2px); }
 
-        h1 {
-            font-family: 'Noto Serif TC', serif;
-            font-size: clamp(1.6rem, 4vw, 2.2rem);
-            color: var(--primary-dark);
-            font-weight: 900;
-            margin-bottom: 6px;
-        }
-        .sub-title { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+  /* 單元導覽頁籤 */
+  .unit-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .unit-tab {
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 11px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .unit-tab:hover { border-color: var(--primary-light); transform: translateY(-2px); }
+  .unit-tab.active {
+    background: #F0FDFA;
+    border-color: var(--primary);
+    box-shadow: 0 5px 14px rgba(15, 118, 110, 0.18);
+  }
+  .unit-tab-num { display: block; font-size: 0.74rem; font-weight: 800; color: var(--primary-dark); }
+  .unit-tab-title { display: block; font-size: 0.88rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
 
-        /* 頁籤切換 */
-        .tab-bar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-        }
-        .tab-btn {
-            flex: 1;
-            min-width: 110px;
-            padding: 10px 8px;
-            background: #FFF;
-            border: 2px solid var(--border-color);
-            border-radius: 16px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s, visibility 0.2s;
-            text-align: center;
-            white-space: nowrap;
-        }
-        .tab-btn.active {
-            background: var(--primary-dark);
-            border-color: var(--primary-dark);
-            color: #FFF;
-            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
-            transform: translateY(-2px);
-        }
+  .section-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 22px;
+    animation: fadeIn 0.28s ease;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
 
-        /* 內容卡片 */
-        .content-card {
-            background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 20px;
-            padding: 22px 18px;
-            box-shadow: var(--shadow-card);
-            margin-bottom: 16px;
-        }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #CCFBF1;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .card-title { font-size: 1.38rem; font-weight: 900; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
 
-        /* 單元卡片網格 */
-        .lesson-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 12px;
-            margin-top: 10px;
-        }
-        .lesson-item-card {
-            background: #FFF;
-            border: 2px solid var(--border-color);
-            border-radius: 16px;
-            padding: 16px;
-            cursor: pointer;
-            transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s, visibility 0.2s;
-            text-align: left;
-        }
-        .lesson-item-card:hover {
-            border-color: var(--primary);
-            background: var(--primary-light);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(5, 150, 105, 0.15);
-        }
-        .lesson-item-card.active-lesson {
-            border-color: var(--primary-dark);
-            background: var(--primary-light);
-            border-width: 3px;
-        }
-        .lesson-tag { font-size: 0.75rem; font-weight: 800; color: var(--primary-dark); background: #A7F3D0; padding: 3px 8px; border-radius: 8px; display: inline-block; margin-bottom: 6px; }
-        .lesson-name { font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px; font-family: 'Noto Serif TC', serif; }
+  .topic-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
+  .topic-card {
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-left: 6px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .topic-card h3 { font-size: 1.1rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; }
+  .topic-summary { font-size: 0.96rem; color: #334155; margin-bottom: 10px; }
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .kp-list li {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    color: #1E293B;
+  }
 
-        /* 課堂詳情展示面板 */
-        .lesson-detail-panel {
-            background: #F0FDF4;
-            border: 2px solid var(--border-color);
-            border-radius: 18px;
-            padding: 18px;
-            margin-top: 14px;
-            text-align: left;
-        }
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: var(--primary-dark);
-            margin: 14px 0 8px 0;
-            border-bottom: 2px dashed var(--border-color);
-            padding-bottom: 4px;
-        }
-        .section-header:first-child { margin-top: 0; }
+  /* 互動學習台 */
+  .lab-box {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 100%);
+    border: 2px dashed #14B8A6;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .lab-title { font-size: 1.18rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .lab-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px; }
+  .lab-btn-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .lab-btn {
+    background: #FFFFFF;
+    border: 2px solid #5EEAD4;
+    color: #115E59;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.16s;
+    font-family: inherit;
+  }
+  .lab-btn:hover, .lab-btn.active { background: #0F766E; color: #FFFFFF; border-color: #115E59; }
+  .lab-stage {
+    background: #FFFFFF;
+    border: 1.5px solid #99F6E4;
+    border-radius: 14px;
+    padding: 16px;
+    line-height: 1.7;
+  }
 
-        .info-pill-box {
-            background: #FFF;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
+  /* 名詞卡 */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin: 14px 0 22px;
+  }
+  .vocab-card {
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .vocab-word { font-weight: 900; color: #B45309; font-size: 1rem; margin-bottom: 4px; }
+  .vocab-meaning { font-size: 0.9rem; color: #334155; }
 
-        /* 詞彙卡片清單 */
-        .vocab-list-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 10px;
-        }
-        .vocab-mini-card {
-            background: #FFF;
-            border: 1.5px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px;
-            text-align: left;
-        }
-        .v-word { font-weight: 800; font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 4px; }
-        .v-mean { font-size: 0.85rem; color: #4B5563; line-height: 1.5; }
+  /* 測驗題目 */
+  .quiz-list { display: flex; flex-direction: column; gap: 14px; }
+  .quiz-item {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px;
+    transition: all 0.2s;
+  }
+  .quiz-item.correct-item { border-color: #10B981; background: #F0FDF4; }
+  .quiz-item.wrong-item { border-color: #F87171; background: #FEF2F2; }
+  .quiz-header { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .quiz-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #CCFBF1;
+    border: 1.5px solid #5EEAD4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+  .quiz-qnum { background: #E2E8F0; color: #334155; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 800; }
+  .quiz-text { font-size: 1.02rem; font-weight: 800; color: #0F172A; margin-top: 5px; }
+  .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .quiz-opt-btn {
+    background: #F8FAFC;
+    border: 2px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 11px 13px;
+    text-align: left;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.16s;
+    font-family: inherit;
+  }
+  .quiz-opt-btn:hover:not(:disabled) { background: #F0FDFA; border-color: var(--primary-light); }
+  .quiz-opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #CCFBF1;
+    color: #115E59;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .quiz-opt-btn.correct-opt { background: #10B981 !important; border-color: #059669 !important; color: #FFFFFF !important; }
+  .quiz-opt-btn.wrong-opt { background: #EF4444 !important; border-color: #DC2626 !important; color: #FFFFFF !important; }
+  .quiz-opt-btn.correct-opt .quiz-opt-letter, .quiz-opt-btn.wrong-opt .quiz-opt-letter { background: rgba(255, 255, 255, 0.3); color: #FFFFFF; }
+  .quiz-explain {
+    display: none;
+    margin-top: 12px;
+    background: #EFF6FF;
+    border-left: 4px solid #3B82F6;
+    border-radius: 0 10px 10px 0;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    color: #1E3A8A;
+  }
 
-        /* 測驗闖關區 */
-        .quiz-hud {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 2px dashed var(--border-color);
-        }
-        .quiz-hud-stat { font-size: 0.95rem; font-weight: 700; color: var(--text-muted); }
-        .quiz-score-val { color: var(--accent-amber); font-size: 1.3rem; font-weight: 900; font-family: 'Fredoka', sans-serif; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0F766E, #115E59);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
 
-        .question-box {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 16px;
-            line-height: 1.6;
-            text-align: left;
-            background: #F0FDF4;
-            padding: 14px;
-            border-radius: 14px;
-            border-left: 5px solid var(--primary);
-        }
-
-        .options-list { display: flex; flex-direction: column; gap: 10px; }
-        .opt-btn {
-            background: #FFF;
-            border: 2px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px 16px;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text-main);
-            text-align: left;
-            cursor: pointer;
-            transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s;
-            box-shadow: 0 3px 0 rgba(0,0,0,0.04);
-            touch-action: manipulation;
-        }
-        .opt-btn:hover { border-color: var(--primary); background: var(--primary-light); transform: translateY(-2px); }
-        .opt-btn:active { transform: translateY(2px); }
-        .opt-btn.correct { background: #D1FAE5 !important; border-color: #059669 !important; color: #065F46 !important; box-shadow: 0 0 10px rgba(5,150,105,0.3) !important; }
-        .opt-btn.wrong { background: #FEE2E2 !important; border-color: #DC2626 !important; color: #991B1B !important; }
-
-        .explanation-box {
-            display: none;
-            background: #EFF6FF;
-            border: 2px solid #93C5FD;
-            border-radius: 14px;
-            padding: 12px 16px;
-            margin-top: 14px;
-            text-align: left;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #1E3A8A;
-        }
-        .explanation-box.show { display: block; animation: fadeIn 0.3s ease; }
-        @keyframes fadeIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
-
-        .btn-action {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 30px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: #FFF;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            cursor: pointer;
-            box-shadow: 0 4px 0 #064E3B;
-            transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s;
-            margin-top: 14px;
-        }
-        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #064E3B; }
-        .btn-action:active { transform: translateY(2px); box-shadow: 0 1px 0 #064E3B; }
-
-        .hidden { display: none !important; }
-    </style>
-    <meta name="theme-color" content="#F5F7FC">
-    <link rel="stylesheet" href="study-castle-ui.css">
-    <script src="study-castle-ui.js" defer></script>
+  @media (max-width: 768px) {
+    .unit-nav { grid-template-columns: repeat(2, 1fr); }
+    .arcade-opts, .quiz-options { grid-template-columns: 1fr; }
+    .section-card { padding: 16px; }
+  }
+</style>
 </head>
 <body>
 
-<div class="app-container">
-    <!-- 頂部導航列 -->
-    <div class="top-bar">
-        <a href="portal.html" class="nav-btn">
-            <span>🏰</span>
-            <span>返回學習城堡</span>
-        </a>
-        <span class="unit-badge">📖 6上社會自修 (全冊第1~6單元)</span>
+<header class="top-navbar">
+  <div class="nav-left">
+    <a href="portal.html" class="back-btn">🏰 返回學習城堡</a>
+    <div class="nav-brand">
+      <span>🌏 6上社會人文學習城堡</span>
+      <span class="badge-tag">115上翰林全冊</span>
     </div>
+  </div>
+  <div class="nav-right">
+    <div class="stat-pill">⭐ 得分：<span id="scoreText">0</span></div>
+    <div class="stat-pill" style="background:#ECFDF5; border-color:#A7F3D0; color:#065F46;">🔥 連擊：<span id="comboText">0</span></div>
+    <button type="button" class="btn-icon" id="soundBtn" onclick="toggleSound()" title="切換音效">🔊</button>
+  </div>
+</header>
 
-    <!-- 英雄橫幅 -->
-    <div class="hero-banner">
-        <span class="hero-icon">🌏</span>
-        <h1>6上社會自修 全冊學習城堡</h1>
-        <p class="sub-title">完整涵蓋全學期六大單元（現代科技、消費理財、生活規範、地方創生、多元文化與公民探究）<br>提供單元預習、重點概念圖鑑、核心名詞辭典與全真段考題庫闖關！</p>
+<div class="container">
+  <section class="hero-banner">
+    <div class="hero-content">
+      <h1>115上 翰林社會 6上全冊學習城堡</h1>
+      <p>完整彙整翰林作業簿、8K 學習評量單與小無敵學習卷！涵蓋【消費理財】、【戰後經濟轉型與科技島】、【科技發展新挑戰】、【規範與民主運作】4 大單元、10 課、4 座公民互動台與 60 題素養真題！</p>
     </div>
-
-    <!-- 頁籤導航 -->
-    <div class="tab-bar">
-        <button class="tab-btn active" id="tab-overview" onclick="switchTab('overview')">📚 單元核心預習</button>
-        <button class="tab-btn" id="tab-vocab" onclick="switchTab('vocab')">📖 核心名詞辭典</button>
-        <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🎯 段考題庫挑戰</button>
+    <div class="hero-mascot">
+      <div class="mascot-svg" id="heroMascotSvg" aria-hidden="true"></div>
+      <div class="mascot-bubble" id="mascotMsg">嗨！我是地球探險家小翰 🌏 一起精通理財、臺灣科技島與民主憲法吧！</div>
     </div>
+  </section>
 
-    <!-- 1. 單元核心預習區 -->
-    <div class="content-card" id="view-overview">
-        <div style="font-weight:800; font-size:1.1rem; color:var(--primary-dark); margin-bottom:8px;">📌 點擊選擇單元查看完整核心重點：</div>
-        <div class="lesson-grid" id="lesson-cards-grid"></div>
-        <div class="lesson-detail-panel" id="lesson-detail-box"></div>
+  <!-- 全冊快答街機 -->
+  <section class="arcade-box">
+    <div class="arcade-header">
+      <div class="arcade-title"><span>⚡</span><span>社會公民極速快答挑戰（36 題洗牌不重複）</span></div>
+      <div style="display:flex; gap:10px; font-weight:800; font-size:0.92rem;">
+        <span style="background:rgba(255,255,255,0.14); padding:4px 12px; border-radius:999px;">過關：<span id="arcadeHits" style="color:#34D399;">0</span> 題</span>
+        <span style="background:rgba(255,255,255,0.14); padding:4px 12px; border-radius:999px;">能量：<span id="arcadeScore" style="color:#FBBF24;">0</span></span>
+      </div>
     </div>
-
-    <!-- 2. 核心名詞辭典區 -->
-    <div class="content-card hidden" id="view-vocab">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <div style="font-weight:800; font-size:1.1rem; color:var(--primary-dark);">📖 國小 6上社會核心名詞庫</div>
-            <select id="vocab-lesson-filter" onchange="renderVocabList()" style="padding:6px 12px; border-radius:12px; border:1.5px solid var(--primary); font-weight:700; color:var(--primary-dark);">
-                <option value="all">全部單元 (全冊第1~6單元)</option>
-                <option value="u1">第一單元：現代科技新生活</option>
-                <option value="u2">第二單元：聰明消費與理財</option>
-                <option value="u3">第三單元：生活中的各種規範</option>
-                <option value="u4">第四單元：共創地方新風貌</option>
-                <option value="u5">第五單元：世界文化在臺灣</option>
-                <option value="u6">第六單元：四角辯論會與公民探究</option>
-            </select>
-        </div>
-        <div class="vocab-list-grid" id="vocab-grid-container"></div>
+    <div class="arcade-stage">
+      <div class="arcade-q" id="arcadeQuestion">載入社會挑戰中...</div>
+      <div class="arcade-opts" id="arcadeOptions"></div>
     </div>
+  </section>
 
-    <!-- 3. 段考題庫闖關區 -->
-    <div class="content-card hidden" id="view-quiz">
-        <div id="quiz-intro-box">
-            <div style="text-align:center; padding:15px 0;">
-                <span style="font-size:3.5rem;">🎯</span>
-                <h2 style="color:var(--primary-dark); margin:10px 0;">6上社會 全真評量大挑戰</h2>
-                <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:20px;">精選自修全冊評量、生活情境分析與公民思辨題型！</p>
-                <button class="btn-action" onclick="startSocialQuiz()">🚀 開始闖關測驗</button>
-            </div>
-        </div>
+  <!-- 5 大分頁導覽 -->
+  <nav class="unit-nav" id="unitTabs">
+    <button type="button" class="unit-tab active" onclick="switchTab(0)">
+      <span class="unit-tab-num">第一單元</span>
+      <span class="unit-tab-title">💳 消費與理財</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(1)">
+      <span class="unit-tab-num">第二單元</span>
+      <span class="unit-tab-title">🏭 戰後經濟轉型</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(2)">
+      <span class="unit-tab-num">第三單元</span>
+      <span class="unit-tab-title">🤖 科技發展挑戰</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(3)">
+      <span class="unit-tab-num">第四單元</span>
+      <span class="unit-tab-title">🏛️ 規範與民主</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(4)">
+      <span class="unit-tab-num">段考模擬</span>
+      <span class="unit-tab-title">🏆 期中／期末考</span>
+    </button>
+  </nav>
 
-        <div id="quiz-play-box" class="hidden">
-            <div class="quiz-hud">
-                <div class="quiz-hud-stat">題目：<span id="quiz-curr">1</span> / <span id="quiz-total">10</span> 題</div>
-                <div class="quiz-hud-stat">⭐ 累積分數：<span class="quiz-score-val" id="quiz-score">0</span></div>
-            </div>
-
-            <div class="question-box" id="quiz-question-text"></div>
-            <div class="options-list" id="quiz-options-box"></div>
-            <div class="explanation-box" id="quiz-explanation-box"></div>
-            <button class="btn-action hidden" id="btn-next-quiz" onclick="nextQuizQuestion()">下一題 ➜</button>
-        </div>
-
-        <div id="quiz-result-box" class="hidden" style="text-align:center; padding:20px;">
-            <span style="font-size:4rem;" id="quiz-res-icon">🏆</span>
-            <h2 id="quiz-res-title" style="color:var(--primary-dark); margin:10px 0;">測驗圓滿完成！</h2>
-            <p id="quiz-res-desc" style="color:var(--text-muted); margin-bottom:15px;">太棒了！你的社會科公民素養非常優秀！</p>
-            <div style="background:#F0FDF4; border:2px solid var(--border-color); border-radius:18px; padding:20px; margin:16px 0;">
-                <div>本次測驗總得分</div>
-                <div style="font-size:3.5rem; font-weight:900; color:var(--accent-amber); font-family:'Fredoka';" id="quiz-final-score">100</div>
-                <div id="quiz-score-detail" style="color:var(--text-muted); font-size:0.95rem; margin-top:4px;">答對 10 / 10 題</div>
-            </div>
-            <button class="btn-action" onclick="startSocialQuiz()">🔄 再次挑戰題庫</button>
-        </div>
-    </div>
+  <main id="mainStage"></main>
 </div>
 
 <script>
-// 音效合成引擎
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const INLINE_CURRICULUM = [{"id": "u1", "title": "第一單元 消費選擇與理財規劃", "icon": "💳", "subtitle": "掌握多元支付與消費糾紛 1950 專線、綠色消費減廢，並學會記帳、活定存、保險與風險評估！", "labType": "finance", "topics": [{"name": "一・1 消費如何聰明選擇並守護權益？", "summary": "認識現金、電子票證、信用卡與行動支付的差異，出國須兌換當地貨幣；消費前衡量預算並優先選擇友善環境商品，發生消費糾紛可撥打 1950 專線或憑發票保證書維護權益。", "key_points": ["多元支付與陷阱：現金（早餐店硬幣）、電子票證（悠遊卡搭公車，但不可帶去日本搭電車，日本用日圓）、行動支付（沒帶現金用手機付款）。便利支付雖不必帶大量現金，但仍無法完全取代現金，且更容易讓人「一時衝動超支」！", "消費權益與防詐：消費糾紛撥打「1950」專線（165 是反詐騙、113 是保護專線）；網購前先查賣家信用、保護個資，超商取貨遇空箱可到超商「詐騙案件申訴平臺」申請退款，買到問題商品憑發票與保證書要求退費。", "生產者與綠色消費：生產者可採「自動化設備」提升效率、改用天然或再生材料減害；面對快時尚年丟 8.2 萬公噸衣物（含化學染劑掩埋恐汙染土壤），應避免衝動購買並善用二手平臺捐贈。"]}, {"name": "一・2 為什麼要理財規劃與評估風險？", "summary": "理財不只是存錢，更要透過記帳做財務分配、區分「需要」與「想要」，善用活存、定存、保險與股票等工具並評估風險，學生更應優先投資自己增進能力。", "key_points": ["記帳與預算分配：養成記帳習慣並定期檢視；食衣住行育樂中，房租、午餐、通勤屬必要開銷，學費屬「投資自己增進能力」，想多存緊急預備金應優先減少「最新款服飾、每週看電影」等非必要支出。", "小學生儲蓄與理財：小學生雖未成年，但可由「家人陪同到郵局或銀行開立帳戶」累積利息；想存畢業旅行費應減少花用零用錢（不可不吃早餐或買彩券股票）。", "四大理財工具比較：活期存款（隨時存取，適合日常支出）、定期存款（存滿一定時間領較高利息，風險低）、保險（分擔骨折醫療等龐大意外費用）、買賣股票（有機會獲得較高收益，但伴隨虧損風險，沒有穩賺不賠的理財！）。"]}], "vocab": [{"word": "1950 消費者服務專線", "meaning": "發生消費糾紛時可撥打 1950 進行諮詢與申訴（165 為反詐騙專線、113 為婦幼保護專線）。"}, {"word": "多元支付工具", "meaning": "包含現金、電子票證（悠遊卡）、信用卡與行動支付；便利但易衝動超支，仍無法完全取代現金。"}, {"word": "活期存款 vs 定期存款", "meaning": "活存可隨時存取適合日常開銷；定存存滿約定時間可領較高利息，銀行存款承擔風險較低。"}, {"word": "保險與股票", "meaning": "保險用來轉嫁醫療或意外的龐大費用；股票有機會獲得較高收益，但同時存在虧損風險。"}, {"word": "投資自己", "meaning": "學生階段最重要的理財是投資自己（如學習語文、培養專長與知識），累積未來能力。"}], "quiz": [{"q": "發生消費糾紛時，消費者可以撥打下列哪一個專線進行諮詢與申訴？", "ans": "1950", "options": ["1950", "165", "119", "113"], "steps": "「1950」是全國消費者服務專線；165 為反詐騙專線、113 為保護專線、119 為緊急救護火警。"}, {"q": "小欣一家討論去日本旅遊的付款方式，下列哪一個人的說法「有誤」？", "ans": "可以帶臺灣的悠遊卡到日本直接刷卡搭乘電車", "options": ["日本當地使用的貨幣是日圓", "可以帶臺灣的悠遊卡到日本直接刷卡搭乘電車", "出國前需要先兌換當地貨幣", "在日本消費時可以使用國際信用卡"], "steps": "悠遊卡為臺灣電子票證，無法直接用來搭乘日本電車；赴日旅遊須兌換日圓或使用信用卡。"}, {"q": "陳奶奶到便利商店買包子忘記帶現金，只帶了手機出門，她最有可能利用什麼方式付款？", "ans": "行動支付", "options": ["駕照", "支票", "行動支付", "健保卡"], "steps": "透過手機條碼或感應付款稱為「行動支付」，免帶實體現金與卡片。"}, {"q": "關於「多元支付方式」的敘述，下列哪一項是「正確」的？", "ans": "便利的支付方式可能讓人一時衝動購物超支，且目前仍無法完全取代現金", "options": ["使用行動支付後出門就完全不需要帶現金", "50 年前雜貨店就已經全面使用行動支付", "便利的支付方式一定能幫人減少衝動購物", "便利的支付方式可能讓人一時衝動購物超支，且目前仍無法完全取代現金"], "steps": "多元支付雖然方便，但容易讓人對花錢無感而超出預算，且仍有部分場合需使用現金。"}, {"q": "佳佳網路購物選擇超商取貨付款，回家拆開卻發現是空箱子，她可以到超商的哪裡申請退款？", "ans": "詐騙案件申訴平臺", "options": ["詐騙案件申訴平臺", "消防局", "高等法院", "立法院"], "steps": "遇超商取貨付款詐騙空包彈，可保留單據並透過超商「詐騙案件申訴平臺」申請止付退款。"}, {"q": "生產者想要提升工廠的「生產效率」，下列哪一種做法最有直接幫助？", "ans": "採用自動化設備", "options": ["減少員工休息時間", "採用自動化設備", "拒絕改良商品", "只選擇最便宜的劣質原料"], "steps": "導入自動化機械設備能大幅加快產出速度並維持品質，有效提升生產效率。"}, {"q": "臺灣每年丟棄約 8.2 萬公噸廢棄衣物，關於快時尚廢棄衣物的敘述，哪一項「正確」？", "ans": "掩埋含有化學染劑的衣物不但難以分解，還可能汙染土壤", "options": ["在二手平臺捐贈舊衣會讓環境更加惡化", "只要衣服很便宜就應該大量買進快速淘汰", "掩埋含有化學染劑的衣物不但難以分解，還可能汙染土壤", "廢棄衣物掩埋後幾天內就會完全自然分解"], "steps": "快時尚廉價衣物常含化纖與化學染劑，掩埋難分解且恐汙染土壤，應減少浪費並善用二手流通。"}, {"q": "小杰想存錢準備畢業旅行費用，下列哪一種做法最恰當？", "ans": "養成記帳習慣並減少花用零用錢", "options": ["借錢去大量買賣高風險股票", "每天不吃早餐把餐費存起來", "拿零用錢大量購買彩券碰運氣", "養成記帳習慣並減少花用零用錢"], "steps": "記帳檢視支出、減少非必要零用錢花費才是健康又負責任的存錢方式，不可犧牲三餐健康。"}, {"q": "關於小學生「存錢與理財」的敘述，下列哪一項是「正確」的？", "ans": "小學生可在家人陪同下到郵局或銀行開戶存款，也能先投資自己學習知識", "options": ["小學生可在家人陪同下到郵局或銀行開戶存款，也能先投資自己學習知識", "理財就是把所有錢藏在撲滿裡完全不花", "小學生未成年絕對無法在郵局或銀行開戶", "只要常看財經雜誌或網路秘訣就保證穩賺不賠"], "steps": "未成年人在法定代理人陪同下可開立銀行或郵局帳戶；所有理財工具皆有風險，沒有穩賺不賠的方法。"}, {"q": "張先生想多存一點錢當「緊急預備金」，從他的開銷中（房租、午餐、捷運通勤、英文學費、最新款服飾）應優先減少哪一項？", "ans": "最新款服飾（非必要想要開銷）", "options": ["房租", "最新款服飾（非必要想要開銷）", "捷運通勤費", "英文課學費"], "steps": "房租與通勤屬必要生活開銷，英文學費屬投資自己；最新款服飾屬「想要」而非必要，應優先減少。"}, {"q": "「小誠骨折需要龐大的醫療費用，幸好有投保□□，可用給付金分擔部分費用。」請問□□是指什麼？", "ans": "保險", "options": ["股票", "活期存款", "保險", "發票"], "steps": "保險能在意外或疾病發生時提供理賠金，協助家庭分擔突發龐大醫療支出。"}, {"q": "王小姐選擇「買賣股票」來理財，相較於銀行存款，股票最主要的特色是什麼？", "ans": "有機會獲得較高的收益，但也伴隨較高的虧損風險", "options": ["絕對不會有任何虧損風險", "一定能獲得銀行保證的固定高利息", "發生骨折時會理賠醫療保險金", "有機會獲得較高的收益，但也伴隨較高的虧損風險"], "steps": "股票價格隨市場波動，上漲時有機會賣出獲利（高報酬），下跌時也會虧損（高風險）。"}, {"q": "下列哪一種存款方式「存滿約定時間後，通常能領取比活存更高的利息」？", "ans": "定期存款", "options": ["定期存款", "活期存款", "支票存款", "把錢放在抽屜"], "steps": "定期存款約定存放期間不可隨意動用，因此利息通常高於可隨時存取的活期存款。"}, {"q": "下列哪一項「較不可能」是小學生的正常收入來源？", "ans": "退休金", "options": ["零用錢", "退休金", "過年紅包", "獎學金"], "steps": "退休金是成年人工作滿一定年限退休後才領取的收入，小學生收入多為零用錢、獎學金與紅包。"}, {"q": "為了維護自身網路購物的消費安全與權益，下列哪一項做法「不正確」？", "ans": "只挑價格最便宜的，賣家評價不好沒關係", "options": ["買到瑕疵品憑發票與保證書於期限內要求退費", "留心個人資料保護不輕易洩漏", "只挑價格最便宜的，賣家評價不好沒關係", "網購前先查詢賣家的信用評價"], "steps": "網路購物應慎選信譽良好賣家，過度貪小便宜容易買到劣質品或落入詐騙陷阱。"}]}, {"id": "u2", "title": "第二單元 戰後經濟轉型與生活轉變", "icon": "🏭", "subtitle": "見證土地改革與美援、加工出口區與十大建設、新竹科學園區與 AI 科技島的經濟奇蹟！", "labType": "tw_history", "topics": [{"name": "二・1 政府如何穩定戰後的社會發展？", "summary": "第二次世界大戰後物價飛漲、物資缺乏，政府先推動「土地改革」（三七五減租、耕者有其田）安定農村，加上「美國援助」與民國 50 年代設立「高雄加工出口區」，臺灣由農業轉型工商業。", "key_points": ["戰後初期困境與土地改革：二戰後物價飛漲、民生物資缺乏、公共設施毀損。政府先推「三七五減租」降租金，再推「耕者有其田」（向地主收購土地並給予補償金，轉售農民），讓農民生活穩定，部分地主轉投資工商業。", "美援與生活變化：美國提供物資（如結實的麵粉袋製成褲子）、技術與貸款，協助興建「石門水庫」與「西螺大橋」（連接彰化與雲林），也改變臺灣飲食文化、普及乳製品。", "加工出口區與女性地位提升：民國 50 年代於「高雄」設立臺灣第一個加工出口區（鄰近港口利進出口），外商來臺設「家電」等工廠，開啟「Made in Taiwan」起點，大量女性外出就業提升家庭與社會地位，農村人口因工廠需求往都市移動。"]}, {"name": "二・2 公共建設為何會改變生活型態？", "summary": "民國 60 年代能源危機衝擊國際經濟，政府推動「十大建設」改善交通與強化重工業、能源供應，促成高雄重工業聚落與城鄉變遷，也推動後續環保與城市轉型。", "key_points": ["十大建設與交通變革：民國 67 年「中山高速公路」通車可從基隆直達高雄（臺灣南北狹長），周邊農田轉為工業區，但也增加空氣與噪音汙染。「桃園國際機場」、高雄鋼鐵廠與石化廠、核能發電廠（強化能源供應）皆屬十大建設；注意：「高鐵」不是十大建設！", "交通工具與一日生活圈：高鐵、高速公路、火車可完成南北一日遊（「捷運」通行範圍較小無法橫跨南北）；「TPASS 行政院通勤月票」造福大眾運輸通勤族。", "高雄轉型與城鄉差距：高雄憑港口優勢發展鋼鐵與石化重工業，吸引人口移入但也造成河川空汙；後來政府管制空汙廢水、增設公園綠地，並轉型海洋觀光與藝文。建設集中都市則埋下「城鄉差距」隱憂。"]}, {"name": "二・3 臺灣為什麼能成為世界的科技島？", "summary": "民國 69 年設立臺灣第一座「新竹科學園區」（鄰近工研院、清大、陽明交大），奠定高科技產業基礎；如今臺灣資訊電子業與高階晶圓製造領先全球，在 AI 產業鏈扮關鍵角色。", "key_points": ["新竹科學園區（民國 69 年設立，非十大建設！）：鄰近工研院、清華大學、陽明交通大學提供研發與人才；政府鼓勵產學合作、引進技術（轉向高科技與薪資上升、環保意識抬頭、國外低價競爭有關）。", "世界科技島與 AI 關鍵角色：目前臺灣外銷主力是「資訊電子產業」，不僅高階晶圓代工領先全球（應用於電腦、手機、汽車，非傳統乾電池），也具備「設計晶片」能力，在「AI」產業鏈扮演關鍵角色，吸引輝達等跨國企業設據點。", "科技發展的挑戰：目前全臺各地已陸續設立科學園區，雖帶動就業與公共服務，但也造成周邊塞車、通勤拉長、電力與水土地需求上升，未來須兼顧產業升級、區域均衡與環境永續。"]}], "vocab": [{"word": "三七五減租與耕者有其田", "meaning": "戰後土地改革政策：先降低農民租金負擔，再由政府補償收購地主土地轉售自耕農，安定農村並帶動工商業投資。"}, {"word": "高雄加工出口區", "meaning": "民國 50 年代設立的臺灣第一座加工出口區，鄰近港口利於進出口，開啟 MIT 時代並提升女性工作與社會地位。"}, {"word": "十大建設（民國 60 年代）", "meaning": "因應能源危機推動的重大建設，含中山高速公路、桃園國際機場、鋼鐵／石化廠、核電廠等（不含高鐵與竹科）。"}, {"word": "新竹科學園區", "meaning": "民國 69 年設立的臺灣首座科學園區，結合工研院、清大與陽明交大培育人才，奠定臺灣科技島基礎。"}, {"word": "高階晶圓與 AI 產業鏈", "meaning": "臺灣資訊電子業為外銷主力，兼具晶圓製造與晶片設計能力，在全球 AI 產業鏈占關鍵地位。"}], "quiz": [{"q": "為了降低農民的租金負擔、安定戰後農村社會，政府在土地改革中首先推動了什麼政策？", "ans": "三七五減租", "options": ["發行 TPASS 月票", "興建高鐵", "設立科學園區", "三七五減租"], "steps": "戰後政府先推「三七五減租」降低農民租金負擔，後續再推動公地放領與「耕者有其田」。"}, {"q": "林爺爺回憶：「大家領美國人提供的麵粉，結實的麵粉袋還能拿來做褲子。」這是臺灣哪個時期的情景？", "ans": "戰後中華民國（美援）時期", "options": ["戰後中華民國（美援）時期", "清帝國時期", "鄭氏政權時期", "日治時期"], "steps": "二戰後中華民國時期獲得「美援」物資（如麵粉、乳製品）、技術與貸款，協助興建石門水庫等建設。"}, {"q": "臺灣第一個「加工出口區」設立在哪一個縣市？它的設立還帶來什麼重要社會影響？", "ans": "高雄；提供大量女性就業機會，提升女性家庭與社會地位", "options": ["金門；專門建造核能電廠", "高雄；提供大量女性就業機會，提升女性家庭與社會地位", "花蓮；專門種植甘蔗出口", "臺北；讓臺灣轉回農業社會"], "steps": "民國 50 年代於高雄設立首座加工出口區，吸引外資設家電等工廠，開啟 MIT 時代並提升女性經濟與社會地位。"}, {"q": "關於戰後「耕者有其田」土地改革的敘述，下列哪一項是「正確」的？", "ans": "政府收購地主土地並給予補償金，部分地主轉而投入工商業發展", "options": ["政府強制沒收土地且未給地主任何補償金", "戰後臺灣主要產業從工商業轉回農業", "政府收購地主土地並給予補償金，部分地主轉而投入工商業發展", "農民擁有土地後生活變得更加困苦"], "steps": "政府以實物債券與公營企業股票補償地主，既讓農民擁有土地，也促使地主資金流向工商業。"}, {"q": "戰後連接彰化與雲林的重要交通要道、促進人力與貨物流通的橋樑是？", "ans": "西螺大橋", "options": ["澎湖跨海大橋", "淡江大橋", "金門大橋", "西螺大橋"], "steps": "在美援協助下完工的「西螺大橋」橫跨濁水溪，連接彰化與雲林，是南北交通樞紐。"}, {"q": "民國 60 年代因國際發生什麼危機，政府為提升國家競爭力而推動「十大建設」？", "ans": "能源危機", "options": ["能源危機", "第一次世界大戰", "手機缺貨潮", "網際網路泡沫"], "steps": "民國 60 年代國際爆發石油「能源危機」，政府推動十大建設改善交通運輸、強化重工業與能源供應。"}, {"q": "民國 67 年通車、讓人們可以從基隆直達高雄的十大建設交通工程是哪一項？", "ans": "中山高速公路", "options": ["臺北捷運", "中山高速公路", "高速鐵路（高鐵）", "國道 5 號"], "steps": "中山高速公路（國道 1 號）於民國 67 年全線通車；高鐵並非十大建設項目。"}, {"q": "下列哪一座機場屬於「十大建設」之一？", "ans": "桃園國際機場", "options": ["高雄國際機場", "臺中國際機場", "桃園國際機場", "臺北松山機場"], "steps": "十大建設中的國際航空港建設即為今日的「桃園國際機場」（原中正國際機場）。"}, {"q": "下列關於「十大建設與公共建設影響」的敘述，哪一項「不正確」？", "ans": "高鐵是十大建設之一，且建設集中都市縮小了城鄉差距", "options": ["高速公路周邊農田逐漸轉變為工業區，但車輛增加也帶來噪音空汙", "高雄市府為減輕重工業環境影響，推動空汙管制並增設公園綠地", "興建核能發電廠與強化能源供應有關", "高鐵是十大建設之一，且建設集中都市縮小了城鄉差距"], "steps": "高鐵不是十大建設；且基礎建設集中在少數都市反而埋下了「城鄉差距」擴大的隱憂。"}, {"q": "小城想在週末完成「南北一日遊」，下列哪一種交通工具「最不可能」用來橫跨南北城市？", "ans": "捷運", "options": ["捷運", "臺鐵火車", "高速公路客運", "高鐵"], "steps": "捷運主要服務單一都會區通勤，通行範圍較小，無法橫跨臺灣南北各大城市。"}, {"q": "臺灣第一座科學園區（民國 69 年設立）位在哪一個縣市？周邊有哪三所重要學術研發機構支援？", "ans": "新竹；工研院、清華大學、陽明交通大學", "options": ["高雄；加工出口區與造船廠", "新竹；工研院、清華大學、陽明交通大學", "臺東；農業改良場", "臺北；故宮博物院與臺大"], "steps": "新竹科學園區設立於民國 69 年（非十大建設），鄰近工研院、清大與陽明交大提供研發與高科技人才。"}, {"q": "目前臺灣外銷最主要的主力產業是什麼？", "ans": "資訊電子產業", "options": ["蔗糖加工業", "遠洋漁業", "資訊電子產業", "傳統稻米農業"], "steps": "經過戰後經濟轉型，目前臺灣外銷的主力產業為半導體與「資訊電子產業」。"}, {"q": "臺灣能生產全球領先的高階晶圓，因此在現今全球哪一項科技產業鏈中扮演關鍵角色？", "ans": "AI（人工智慧）", "options": ["傳統腳踏車", "石油開採", "鋼鐵造船", "AI（人工智慧）"], "steps": "高階晶圓是電腦、手機、汽車與 AI 伺服器的核心關鍵零件（輝達等跨國企業亦在臺設研發據點）。"}, {"q": "關於臺灣高科技產業與科學園區發展的敘述，下列哪一項「正確」？", "ans": "全臺各地已陸續設立科技園區，且臺灣同時具備晶圓製造與晶片設計能力", "options": ["全臺各地已陸續設立科技園區，且臺灣同時具備晶圓製造與晶片設計能力", "目前臺灣只在北部設立科技園區，中南部完全沒有", "高科技園區進駐不會對周邊交通與水電造成任何影響", "臺灣只會代工製造，完全缺乏晶片設計能力"], "steps": "臺灣北中南皆設有科學園區且兼具設計與製造能力，但同時也面臨塞車、電力與水土地需求增加等挑戰。"}, {"q": "在高雄工業發展歷程中，政府為了處理石油原料而在高雄設置了什麼工廠？", "ans": "石化工廠", "options": ["造紙工廠", "石化工廠", "紡織工廠", "糖果工廠"], "steps": "高雄憑藉優良港口與交通條件，成為十大建設中鋼鐵廠與「石化工廠」等重工業聚落重鎮。"}]}, {"id": "u3", "title": "第三單元 迎向科技發展新挑戰", "icon": "🤖", "subtitle": "防範資訊詐騙與 AI 假訊息、探索能源轉型與再生能源取捨，並理解疫苗、基改與生物複製規範！", "labType": "tech_ethics", "topics": [{"name": "三・1 資訊科技如何改變生活帶來挑戰？", "summary": "資訊科技與 AI 帶來智慧站牌、遠端家電、即時學習等便利（但紙本書未被淘汰，AI 手錶無法提供準確醫療診斷），同時也帶來假訊息、網路詐騙、著作權侵害與孤獨感等挑戰。", "key_points": ["AI 時代的素養與界線：AI 可互動學語言、記錄身體狀況與即時回應問題，但「無法提供準確的醫療診斷」，也不應用 AI 生成作品冒名參賽；面對 AI 假影片與假訊息，轉傳前務必先「查證真偽」！", "資訊安全與防詐守則：不點擊不明連結、不下載來路不明檔案、收到中獎簡訊向「具公信力的單位求證」、不把出生日期當帳號、不在不明網站輸入身分證字號、不與網路陌生人金錢往來。", "尊重智慧財產權：政府制定「著作權法」嚇阻違法，做報告不可隨意下載他人文章、圖片與影音公開使用，應支持正版影音。"]}, {"name": "三・2 能源科技如何兼顧用電與環保？", "summary": "臺灣「工業」用電比例最高，目前主要電力來源仍是「火力發電」（會排碳造成空汙暖化）。政府推動能源轉型，減少火力並發展再生能源，同時謹慎評估各能源對環境的影響。", "key_points": ["再生能源 vs 非再生能源：再生能源包含「太陽能、風力、水力」；「核能」與「天然氣、煤、石油」都不是再生能源！", "各種發電的優缺點與地理條件：火力（臺灣目前主力，會排碳空汙）；核能（優點只需少量原料，但核廢料儲放具爭議）；太陽能（南部日照充足，公車站牌可設，不排廢氣但設山坡地會影響生態景觀且有年限回收問題）；風力（臺灣「西部沿海」風力穩定，不排廢氣但運轉有「噪音」且可能影響生物生存）。", "能源永續行動：推動再生能源、落實節能減碳、選用節能產品、善用新能源科技。"]}, {"name": "三・3 生物科技為什麼需要規範管理？", "summary": "生物科技應用於疫苗研發、基因改造農作物與生物複製技術，帶來提升免疫力與穩定糧食產量等優點，但也衍生副作用、食品安全疑慮與生命倫理爭議，需仰賴政府法規嚴格把關。", "key_points": ["疫苗研發與自主管理：接種疫苗可提升免疫力、降低感染與死亡風險（但「不是唯一的治療方式」，也不能保證完全無副作用，且須依適用年齡與主管機關許可公告施打）。尊重他人施打選擇，並落實「勤洗手、戴口罩、正常作息」。", "基因改造（GMO）食品：基改農作物可抗病蟲害、讓蔬果更香甜、穩定產量並「減少使用化學肥料」（不是增加化肥！），豆腐與玉米罐頭原料可能來自基改。因民眾對健康存有疑慮，政府依法規範業者「清楚標示」，消費者選購前應確認標示。", "生物複製技術爭議：科學家雖嘗試複製瀕臨絕種動物協助保育，但也引發倫理問題：若出現健康問題誰承擔風險？生命會不會變成可被挑選或量產的商品？"]}], "vocab": [{"word": "著作權法", "meaning": "保護創作者文章、圖片與影音權益的法律；做報告或網路分享不可未經授權下載盜用。"}, {"word": "能源轉型", "meaning": "逐步減少會排碳的火力發電比例，積極發展太陽能、風力、水力等再生能源並兼顧生態評估。"}, {"word": "基因改造食品標示", "meaning": "基改作物雖可抗病蟲害、減用化肥並穩定產量，但因健康疑慮，政府依法要求清楚標示以保障消費者。"}, {"word": "疫苗把關與自主管理", "meaning": "疫苗須經長時間試驗審查與主管機關許可才可販售，能降低感染風險，搭配勤洗手與戴口罩更完善。"}, {"word": "生物複製倫理爭議", "meaning": "探討複製生命可能帶來的健康風險責任、生命被挑選與商品化等重大倫理課題。"}], "quiz": [{"q": "面對 AI（人工智慧）時代的來臨，下列哪一個行為最恰當？", "ans": "轉傳網路影片或健康資訊前，先查證內容真偽", "options": ["把網路下載的他人影片放在自己網站公開分享", "把網路上所有健康傳言全都轉傳給長輩", "轉傳網路影片或健康資訊前，先查證內容真偽", "直接用 AI 生成作品假冒自己畫作參加比賽"], "steps": "AI 時代容易充斥假訊息與深偽影片，轉傳前務必先查證真偽，並遵守著作權法與誠信原則。"}, {"q": "下列哪一項關於「人工智慧（AI）與資訊科技」的敘述是「錯誤」的？", "ans": "具有人工智慧的智慧手錶可以提供準確的醫療診斷，完全取代醫師", "options": ["可透過手機 App 與智慧站牌查詢公車到站時間", "AI 可以透過互動協助語言學習與記錄身體數據", "政府需制定法律規範 AI 的研究與應用", "具有人工智慧的智慧手錶可以提供準確的醫療診斷，完全取代醫師"], "steps": "智慧手錶雖能記錄心率步數等身體數據，但「無法提供準確的醫療診斷」，生病仍應就醫。"}, {"q": "小真的手機收到一則「恭喜中獎，請點連結匯款領獎」的簡訊，她應該怎麼做最安全？", "ans": "不點擊不明連結，向具有公信力的單位求證", "options": ["不點擊不明連結，向具有公信力的單位求證", "把連結分享給全班同學一起抽獎", "立刻輸入身分證字號領取獎品", "立刻依簡訊指示匯款領獎"], "steps": "不明中獎簡訊多為詐騙陷阱，切勿點擊連結或匯款，應向官方或 165 反詐騙專線求證。"}, {"q": "做社會報告時，直接從網路下載他人文章、圖片與影片放入作品公開發表，可能會違反哪一項法規？", "ans": "著作權法", "options": ["道路交通管理處罰條例", "著作權法", "消防法", "土地改革條例"], "steps": "未經授權隨意下載使用他人創作會侵犯智慧財產權，違反「著作權法」。"}, {"q": "下列哪一項屬於「臺灣目前主要的電力來源」以及「用電比例最高的產業」？", "ans": "火力發電；工業", "options": ["太陽能發電；漁業", "風力發電；住宅", "火力發電；工業", "核能發電；農業"], "steps": "雖然火力發電會產生空汙與碳排，但目前仍是臺灣最主要的電力來源；而用電比例最高的是工業。"}, {"q": "下列哪一項「不屬於」再生能源？", "ans": "天然氣（與核能、煤、石油）", "options": ["風力", "太陽能", "水力", "天然氣（與核能、煤、石油）"], "steps": "風力、太陽能、水力屬取之不盡的再生能源；天然氣、煤、石油與核能皆非再生能源。"}, {"q": "政府想在社區附近興建風力發電機卻遭當地居民反對，居民反對的最主要原因可能是？", "ans": "風力發電機運轉時會產生持續噪音，影響睡眠與健康", "options": ["風力發電機運轉時會產生持續噪音，影響睡眠與健康", "風力資源馬上會耗竭", "風力發電會產生大量核廢料", "風力發電會排放大量黑煙廢氣"], "steps": "風力發電不排廢氣，但運轉噪音可能影響居民睡眠，且設置須評估對鳥類等生物生存的影響。"}, {"q": "關於臺灣發展太陽能與風力發電的條件與挑戰，下列哪一項敘述「正確」？", "ans": "臺灣南部日照充足適合太陽能，西部沿海風力穩定適合風力發電，兩者皆須評估環境影響", "options": ["太陽能板設在山坡地完全不會影響自然景觀，也不會有回收問題", "臺灣南部日照充足適合太陽能，西部沿海風力穩定適合風力發電，兩者皆須評估環境影響", "臺灣東部沿海風力最穩定，最普遍設置風機", "推動能源轉型是指大幅提高火力發電比例"], "steps": "南部日照足、西部沿海風力穩；太陽能板設山坡地恐影響景觀生態且年限屆滿須回收處理。"}, {"q": "下列哪一項是「核能發電」的主要優點與主要爭議？", "ans": "優點是只需少量原料即可產生大量電力；爭議是核廢料儲放問題至今未解", "options": ["優點是屬於再生能源；完全不會產生任何廢棄物", "優點是能直接減少空氣中的噪音", "優點是只需少量原料即可產生大量電力；爭議是核廢料儲放問題至今未解", "優點是完全沒有環境安全風險；缺點是無法發電"], "steps": "核能原料需求量少、不排溫室氣體，但不屬再生能源，且放射性核廢料儲放問題至今具高度爭議。"}, {"q": "關於「基因改造（GMO）」應用在農業上的敘述，下列哪一項是「錯誤」的？", "ans": "基因改造農作物需要大量增加化學肥料的使用", "options": ["有助於穩定並提升農產品產量", "能讓農作物具備抗病蟲害的特性", "部分豆腐、玉米罐頭的原料可能來自基改作物", "基因改造農作物需要大量增加化學肥料的使用"], "steps": "基因改造作物可抗病蟲害，反而能「減少」化學肥料與農藥使用，但因健康疑慮須依法清楚標示。"}, {"q": "民眾對於「基因改造食品」最主要的疑慮是什麼？政府如何把關？", "ans": "疑慮對人體健康的影響；政府立法要求業者清楚標示並檢驗管理", "options": ["疑慮對人體健康的影響；政府立法要求業者清楚標示並檢驗管理", "疑慮產量太少不夠吃；政府禁止所有農作物種植", "完全沒有任何疑慮，消費者不需要看食品標示", "疑慮價格太便宜；政府強迫大家買最貴的"], "steps": "面對基改食品安全疑慮，政府制定法規進行檢驗並強制標示，讓消費者做出安心選擇。"}, {"q": "同學們討論「是否施打流感疫苗」，下列哪一個人的說法「有誤」？", "ans": "施打流感疫苗完全不用擔心副作用，且是對抗流感唯一的治療方式", "options": ["可以依照自身身體狀況與家人討論是否施打", "施打流感疫苗完全不用擔心副作用，且是對抗流感唯一的治療方式", "無論他人是否選擇施打疫苗，都應互相尊重", "接種疫苗能提升免疫力並降低感染與死亡風險"], "steps": "疫苗是「降低感染風險」的預防措施（非唯一治療方式），且仍可能有輕微副作用，須依適用年齡與規定施打。"}, {"q": "除了施打疫苗外，我們可以透過哪些日常自主管理方式保護自己與他人健康？", "ans": "勤洗手、戴口罩並維持正常作息", "options": ["每天沒生病也要吃很多藥", "從此足不出戶不去上學", "勤洗手、戴口罩並維持正常作息", "每天熬夜吃大量零食"], "steps": "勤洗手、戴口罩與規律正常作息是落實健康自主管理最有效的方法。"}, {"q": "關於「生物複製技術」可能帶來的爭議與問題，包含下列哪些？", "ans": "健康問題由誰承擔風險、生命是否被挑選及成為量產商品（以上皆是）", "options": ["生命是否會淪為大量生產的商品", "生命會不會變成可以被挑選的對象", "出現健康問題時由誰承擔風險", "健康問題由誰承擔風險、生命是否被挑選及成為量產商品（以上皆是）"], "steps": "生物複製技術雖可協助保育瀕危物種，但同時引發重大倫理、健康風險與生命商品化爭議。"}, {"q": "為了維護良好上網習慣與資訊安全，下列哪一項做法「不正確」？", "ans": "用自己的出生日期當作所有網站的帳號密碼", "options": ["用自己的出生日期當作所有網站的帳號密碼", "不與網路陌生人進行金錢往來", "上網前確認資料來源與網站安全性", "支持正版影音不下載盜版檔案"], "steps": "出生日期極易被猜測或外洩，不可當作帳號或密碼，應使用高強度且獨立的密碼。"}]}, {"id": "u4", "title": "第四單元 生活中的規範與運作", "icon": "🏛️", "subtitle": "分辨風俗、宗教、道德與法律規範、認識兒少法與行人路權，並看懂憲法、五院與民主運作！", "labType": "democracy", "topics": [{"name": "四・1 規範如何維持秩序並守護權益？", "summary": "社會透過「風俗習慣、宗教信仰、道德、法律」四大規範維持秩序。法律是唯一具強制力的規範，但「道德與法律」缺一不可、相輔相成；為保障特定族群，政府亦會制定專屬法律。", "key_points": ["四大社會規範：風俗習慣（受自然環境與文化長時間流傳形成）、宗教信仰（如「舉頭三尺有神明」勸人勿趁沒人亂丟垃圾；現代已有線上法會、線上祭祖與電子喜帖）、道德（約束與鼓勵良善行為，違反道德不會由法院判決）、法律（唯一具強制力，約束行為並保障權益）。", "兒童及少年福利與權益保障法：政府為保障特定族群會制定專屬法律！例如禁止販售菸酒給兒少、大眾運輸與博物館門票提供兒童及少年優惠。", "交通法規與和善溝通：斑馬線有行人時汽車不禮讓最高可罰 6,000 元；小學生騎腳踏車也須遵守交通法規不可闖紅燈。遇鄰居占白線公有地停車應先「和善溝通」。"]}, {"name": "四・2 民主社會是如何運作與維繫？", "summary": "「憲法」是國家最高根本大法，規範人民的基本權利與義務，以及中央與地方政府的組織與職權；人民可透過選舉、罷免、考試服公職與集會遊行等多元途徑參與公共事務。", "key_points": ["憲法保障的基本權利：平等權（不分性別、族群、信仰一律平等；學校設無障礙設施保障身障學生、教育部推華語補救教學助新住民學生）、自由權（居住、宗教、言論自由，但不可發表暴力言論或散播不實傷害他人）、參政權（選舉、罷免不適任民代、參加國家考試擔任公務人員）。", "憲法規範的基本義務：納稅（政府運用稅金興建學校、醫療與交通）、服兵役（男性年滿 18 歲）、以及「接受國民教育」（既是權利也是義務！）。", "中央與地方政府分工（以維護行人路權為例）：中央政府含總統府與五院——「行政院」研擬提出政策、「立法院」審議通過法規、「司法院」各級法院依法審判；地方政府由「縣市長」領導執行（如設行人優先區）、「縣市議會」負責監督地方政府執行狀況。"]}], "vocab": [{"word": "道德與法律（相輔相成）", "meaning": "法律是唯一具強制力的社會規範；道德指引良善行為但不由法院判決，現代社會兩者缺一不可。"}, {"word": "兒童及少年福利與權益保障法", "meaning": "專為保護兒少制定的法律：禁止販賣菸酒給兒少，並規範交通與文教設施提供兒少優惠。"}, {"word": "憲法", "meaning": "各種法律的最高依據，規範人民的基本權利與義務，以及中央與地方各級政府的組織與職權。"}, {"word": "受國民教育（權利兼義務）", "meaning": "憲法規定中，納稅與服兵役是義務，選舉是權利，唯獨「接受國民教育」既是權利也是義務。"}, {"word": "中央五院與地方政府分工", "meaning": "行政院提政策、立法院定法規、司法院審判；縣市政府由縣市長領導執行、縣市議會監督。"}], "quiz": [{"q": "現代社會中，哪兩項社會規範是缺一不可、相輔相成的關係？", "ans": "道德與法律", "options": ["只需要法律，道德已無必要", "道德與法律", "只需要風俗，不用法律", "只需要廣告與抽獎"], "steps": "法律具有強制力，道德則從內心約束與鼓勵良善行為，兩者缺一不可、相輔相成。"}, {"q": "下列哪一種社會規範是「受自然環境與文化影響，經長時間流傳而形成」？", "ans": "風俗習慣", "options": ["著作權法", "憲法", "風俗習慣", "交通法規"], "steps": "風俗習慣是在長期生活與文化演進中自然形成的規範（如節慶祭祖、婚禮禮俗）。"}, {"q": "關於「道德」的敘述，下列哪一項是「錯誤」的？", "ans": "如果違反道德，法院一定會做出刑罰判決", "options": ["是人與人之間相處的內在規範", "能指引人們表現出良善的行為", "可作為約束或鼓勵良善行為的標準", "如果違反道德，法院一定會做出刑罰判決"], "steps": "只有「法律」具有國家強制力並由法院依法審判；道德主要依靠良心與社會輿論約束。"}, {"q": "小欣全家到博物館參觀時發現兒童享有半價優惠，且店家不得販賣菸酒給兒少，這主要是受到哪一部法律的保障？", "ans": "兒童及少年福利與權益保障法", "options": ["兒童及少年福利與權益保障法", "著作權法", "能源管理法", "食品安全衛生管理法"], "steps": "政府為保障特定族群權益會制定專屬法律，「兒少法」明確保障兒少優惠措施並禁止販售菸酒給兒少。"}, {"q": "關於現代「行人路權與交通法規」的敘述，下列哪一項是「正確」的？", "ans": "只要斑馬線上有行人，汽車駕駛人不禮讓最高可罰 6,000 元，小學生騎腳踏車也不能闖紅燈", "options": ["行人綠燈亮起時，行人仍須先禮讓轉彎汽車", "只要斑馬線上有行人，汽車駕駛人不禮讓最高可罰 6,000 元，小學生騎腳踏車也不能闖紅燈", "小學生騎腳踏車遇紅燈只要沒車就可以直接騎過去", "立法機關不得加重處罰不禮讓行人的車輛"], "steps": "立法院已修法加重不禮讓斑馬線行人罰則（最高 6,000 元），而騎乘腳踏車亦須遵守紅綠燈號誌。"}, {"q": "巷口牆上貼著「舉頭三尺有神明，亂丟垃圾神明在看」的告示牌，主要是透過宗教信仰傳達什麼？", "ans": "提醒大家即使沒人看到也不可亂丟垃圾，自律維持整潔", "options": ["詛咒經過巷口的所有人", "神明會親自開出罰單", "提醒大家即使沒人看到也不可亂丟垃圾，自律維持整潔", "想丟垃圾前要先向神明擲筊"], "steps": "此標語運用宗教信仰的自律力量，勸導民眾心存敬畏、不隨意亂丟垃圾。"}, {"q": "小昱發現家門口畫白線的公有地被鄰居任意停車影響進出，他應該怎麼做最恰當？", "ans": "和善地與對方溝通協調", "options": ["立刻砸壞鄰居的車窗", "在對方車上貼恐嚇字條", "立刻搬家逃避", "和善地與對方溝通協調"], "steps": "面對鄰里生活摩擦，應優先採取理性、和善的溝通方式解決衝突。"}, {"q": "下列關於「憲法」的敘述，哪一項是「正確」的？", "ans": "是各種法律的最高依據，規範人民基本權利義務與各級政府組織職權", "options": ["是各種法律的最高依據，規範人民基本權利義務與各級政府組織職權", "縣市議會可以隨意推翻憲法規定", "只規範政府官員，與一般人民無關", "允許依性別或族群給予不平等的法律待遇"], "steps": "憲法是國家根本大法，保障人民平等、自由、受益與參政權，並規範義務與政府組織職權。"}, {"q": "根據我國憲法規範，下列哪一項「既是人民的義務，也是人民的權利」？", "ans": "接受國民教育", "options": ["參加選舉投票", "接受國民教育", "納稅", "服兵役"], "steps": "納稅與服兵役是基本義務、選舉是參政權利，唯獨「接受國民教育」同時是權利也是義務！"}, {"q": "阿慶即將入伍當兵，依我國憲法對男性服兵役的規定，阿慶目前至少年滿幾歲？", "ans": "18 歲", "options": ["16 歲", "12 歲", "18 歲", "15 歲"], "steps": "依我國兵役法與憲法規範，我國男子年滿 18 歲即屆役齡，依法負有服兵役之義務。"}, {"q": "為了讓每位學生能公平接受教育，學校設置「無障礙設施」與教育部推動「華語補救教學」，主要目的是什麼？", "ans": "依不同需求提供協助，保障身心障礙與新住民學生的受教平等權", "options": ["無障礙設施只是為了方便運送營養午餐", "為了依照性別分班上課", "為了限制學生的請假次數", "依不同需求提供協助，保障身心障礙與新住民學生的受教平等權"], "steps": "真正的平等是針對不同族群與身障學生的個別需求給予支持協助，保障平等受教權。"}, {"q": "關於憲法保障人民「言論自由」與其他自由的敘述，下列哪一項「正確」？", "ans": "可以自由選擇居住地、信仰與表達意見，但不能發表暴力言論或散播不實傷害他人", "options": ["可以自由選擇居住地、信仰與表達意見，但不能發表暴力言論或散播不實傷害他人", "發表意見前必須先交給政府事前審查", "自由代表人民有想做什麼就做什麼的絕對自由", "可以為了表達不滿而發表暴力恐嚇言論"], "steps": "自由以不侵害他人權益與公共利益為界線，可以不同意他人看法但應尊重對方言論自由。"}, {"q": "在維護「行人路權」的中央與地方政府合作中，負責「研擬提出政策」與「審議通過法規」的分別是哪兩個機關？", "ans": "行政院（提政策）、立法院（通過法規）", "options": ["縣市政府（審判）、立法院（執行）", "行政院（提政策）、立法院（通過法規）", "總統府（開罰單）、司法院（提政策）", "司法院（提政策）、縣市議會（通過全國法規）"], "steps": "中央分工：行政院研擬提出政策、立法院通過法規、司法院（各級法院）依法審判。"}, {"q": "地方政府（縣市政府）由誰負責領導執行政策？並由哪一個機關負責監督地方政府？", "ans": "縣市長領導執行；縣市議會負責監督", "options": ["總統直接領導；立法院監督", "行政院長領導；司法院監督", "縣市長領導執行；縣市議會負責監督", "縣市議會議長領導；工友監督"], "steps": "地方自治由民選「縣市長」領導縣市政府推動地方政策（如設行人優先區），由「縣市議會」監督執行。"}, {"q": "在民主社會中，人民可以透過哪些多元途徑參與國家政治與公共事務？", "ans": "選舉投票、罷免不適任民代、參加國家考試服公職及和平集會遊行", "options": ["投票選出民代後就絕對無法罷免", "只能透過自己競選地方首長", "人民完全無法對政府政策表達意見", "選舉投票、罷免不適任民代、參加國家考試服公職及和平集會遊行"], "steps": "民主社會人民可透過選舉、罷免、應考試服公職、集會遊行與公聽會等多元方式參與公共事務。"}]}];
+
+let audioCtx = null;
+let soundEnabled = true;
+let userScore = 0;
+let userCombo = 0;
+let activeTab = 0;
+
 function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const osc = audioCtx.createOscillator();
-    const gainNode = audioCtx.createGain();
-    osc.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
     const now = audioCtx.currentTime;
     if (type === 'correct') {
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(523.25, now);
-        osc.frequency.setValueAtTime(659.25, now + 0.1);
-        osc.frequency.setValueAtTime(783.99, now + 0.2);
-        gainNode.gain.setValueAtTime(0.25, now);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
-        osc.start(now); osc.stop(now + 0.4);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.34);
+      osc.start(now); osc.stop(now + 0.34);
     } else if (type === 'wrong') {
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(220, now);
-        osc.frequency.setValueAtTime(180, now + 0.15);
-        gainNode.gain.setValueAtTime(0.25, now);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-        osc.start(now); osc.stop(now + 0.35);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.setValueAtTime(185, now + 0.12);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now); osc.stop(now + 0.3);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+      osc.start(now); osc.stop(now + 0.07);
     }
+  } catch (e) {}
 }
 
-// 課綱資料庫（直接內嵌 6上社會全冊）
-const CURRICULUM = [
-  {
-    "id": "u1",
-    "title": "第一單元 現代科技新生活",
-    "topics": [
-      {
-        "name": "第1課 智慧生活面面觀",
-        "summary": "智慧科技在住宅（智慧家電、語音助理）、校園（數位學生證、智慧教室、遠距教學平台）及公共服務（智慧公車、即時路況、線上報稅預約）的廣泛應用與便利生活。",
-        "key_points": [
-          "住宅應用：透過物聯網（IoT）遠端控制冷氣、照明、監視防盜。",
-          "校園應用：數位學生證結合借書與出勤、電子白板互動教學。",
-          "公共服務：智慧站牌即時顯示公車進站時間、醫療掛號 App、空氣品質即時監測。"
-        ]
-      },
-      {
-        "name": "第2課 科技發展與社會管理",
-        "summary": "科技快速發展帶來的衝擊，包括個人隱私外洩、能源消耗與環境污染（火力發電排碳、核能安全），以及生物科技（基改作物、基因編輯）引發的倫理爭議與法律規範。",
-        "key_points": [
-          "資訊安全：防範個資外洩與網路詐騙，不隨意點擊可疑連結。",
-          "能源科技轉型：開發太陽能、風力發電等再生能源，減少溫室效應。",
-          "生物科技管理：政府制定食品安全衛生管理法與基改標示規範，兼顧科技進步與人體健康。"
-        ]
-      }
-    ],
-    "vocab": [
-      {
-        "word": "物聯網 (IoT)",
-        "meaning": "將各種生活裝置透過網路互相連接，實現遠端智慧控制與數據傳輸。"
-      },
-      {
-        "word": "再生能源",
-        "meaning": "來自大自然且取之不盡的能源，如太陽能、風力、水力、地熱等。"
-      },
-      {
-        "word": "基因改造 (GMO)",
-        "meaning": "利用現代生物技術改變生物體的遺傳物質，以提高抗病性或產量。"
-      },
-      {
-        "word": "資訊安全",
-        "meaning": "保護電腦系統、網路與個人資料不受未經授權的存取、洩漏或破壞。"
-      }
-    ],
-    "quiz": [
-      {
-        "q": "下列哪一項屬於智慧科技在「校園」中的具體應用？",
-        "ans": "利用數位學生證進行圖書館借書與刷卡出勤紀錄",
-        "options": ["下課時間和同學打躲避球", "利用數位學生證進行圖書館借書與刷卡出勤紀錄", "用傳統粉筆在黑板上抄寫課文", "在操場上種植很多樹木進行光合作用"],
-        "steps": "數位學生證整合 RFID/晶片技術，能快速感應紀錄出勤與借閱圖書，屬於現代智慧校園科技應用。"
-      },
-      {
-        "q": "為了減少傳統燃煤發電造成的空氣污染與溫室效應，政府與民間積極發展哪種能源？",
-        "ans": "太陽能與風力發電等再生能源",
-        "options": ["砍伐森林木柴作為火力燃料", "大量燃燒塑膠廢棄物發電", "太陽能與風力發電等再生能源", "增加進口更多煤炭發電"],
-        "steps": "太陽能與風力發電屬於低碳乾淨的再生能源，能有效降低二氧化碳排放。"
-      }
-    ]
-  },
-  {
-    "id": "u2",
-    "title": "第二單元 聰明消費與理財",
-    "topics": [
-      {
-        "name": "第1課 多元交易與消費安全",
-        "summary": "從以物易物、金屬鑄幣、紙幣到現代電子票證（悠遊卡）、信用卡與行動支付（Apple Pay/Line Pay）。養成聰明消費習慣、辨識消費詐騙、索取發票收據與保護消費者權益。",
-        "key_points": [
-          "支付演進：以物易物 ➔ 貨幣交易 ➔ 電子支付與行動支付。",
-          "消費者權益保護：索取發票、檢視商品標示、七天猶豫期（網購）、撥打「1950」消費者服務專線。",
-          "反詐騙求證：網路購物辨識可疑賣家，撥打「165」反詐騙諮詢專線。",
-          "綠色永續消費：優先選購具環保標章、低碳足跡、不過度包裝之商品。"
-        ]
-      },
-      {
-        "name": "第2課 妥善理財與規劃",
-        "summary": "收入與支出記錄（記帳）、量入為出、儲蓄與投資（銀行定存、股票、基金）、理解「投資獲利與風險並存」，制定家庭與個人財務預算。",
-        "key_points": [
-          "記帳習慣：定期檢視支出清單，區分「需要」與「想要」。",
-          "儲蓄與利息：存入銀行獲得穩定利息，累積緊急預備金。",
-          "投資風險觀念：高獲利通常伴隨高風險，應評估自身承擔能力。"
-        ]
-      }
-    ],
-    "vocab": [
-      {
-        "word": "行動支付",
-        "meaning": "利用智慧型手機結合信用卡或銀行帳戶，透過感應或掃碼完成付款。"
-      },
-      {
-        "word": "1950 專線",
-        "meaning": "行政院消費者保護會設立之全國消費者服務專線，提供消費爭議諮詢。"
-      },
-      {
-        "word": "165 專線",
-        "meaning": "內政部警政署反詐騙諮詢專線，供民眾查詢求證可疑詐騙訊息。"
-      },
-      {
-        "word": "綠色消費",
-        "meaning": "在選購商品時優先考量對環境友善、可回收、低污染之產品。"
-      },
-      {
-        "word": "量入為出",
-        "meaning": "依據自己收入的多少來決定支出的額度，不透支消費。"
-      }
-    ],
-    "quiz": [
-      {
-        "q": "在網路購物發生消費爭議（如收到瑕疵品賣家不理）時，可以撥打哪支全國消費者服務專線尋求協助？",
-        "ans": "1950",
-        "options": ["1950", "165", "110", "119"],
-        "steps": "「1950」是全國消費者服務專線；「165」則是反詐騙諮詢專線。"
-      },
-      {
-        "q": "下列關於個人或家庭理財的觀念，哪一項是最正確的？",
-        "ans": "養成記帳習慣，區分「需要」與「想要」，並評估投資風險",
-        "options": ["養成記帳習慣，區分「需要」與「想要」，並評估投資風險", "想要買的東西不管多貴都立刻刷卡分期買下", "從來不需要儲蓄，把每個月賺的錢花光就好", "只要聽說有高獲利的投資就全部把錢借來投入"],
-        "steps": "正確的理財觀念包含量入為出、分清需要與想要、儲蓄及充分理解投資風險。"
-      }
-    ]
-  },
-  {
-    "id": "u3",
-    "title": "第三單元 生活中的各種規範",
-    "topics": [
-      {
-        "name": "第1課 道德標準與法律約束",
-        "summary": "社會規範的形式：風俗習慣、倫理道德、宗教戒律與法律。法律具有國家「強制力」，是維護社會秩序的最後一道防線；各規範相輔相成。",
-        "key_points": [
-          "社會規範比較：道德靠自律與良心譴責，法律由國家公權力強制執行違法懲罰。",
-          "弱勢族群保障：制定《兒童及少年福利與權益保障法》、《身心障礙者權益保障法》、《原住民族基本法》。"
-        ]
-      },
-      {
-        "name": "第2課 憲法保障與政府組織",
-        "summary": "憲法為國家根本大法（具最高效力，牴觸無效），保障人民基本權利（平等權、自由權、受益權、參政權）並規定基本義務（納稅、服兵役、受國民教育）。中央與地方政府的分工運作。",
-        "key_points": [
-          "憲法地位：任何法律或命令牴觸憲法者皆無效。",
-          "人民三大基本義務：納稅、服兵役、接受國民教育。",
-          "五院分工體系：行政院（施政）、立法院（立法監督）、司法院（審判解憲）、考試院（公務員考選）、監察院（彈劾糾正）。"
-        ]
-      }
-    ],
-    "vocab": [
-      {
-        "word": "憲法",
-        "meaning": "國家的根本大法，規定人民的基本權利義務與國家組織體系，法律不得與之牴觸。"
-      },
-      {
-        "word": "強制力",
-        "meaning": "法律獨具的特徵，由國家警察與司法機關依公權力對違法者予以制裁。"
-      },
-      {
-        "word": "五權分立",
-        "meaning": "我國中央政府分為行政、立法、司法、考試、監察五院，彼此分工制衡。"
-      },
-      {
-        "word": "公民參與",
-        "meaning": "人民透過投票、陳情、公聽會、公民投票等方式參與公共事務與政策制定。"
-      }
-    ],
-    "quiz": [
-      {
-        "q": "中華民國憲法規定我國國民應盡的三大基本義務為何？",
-        "ans": "納稅、服兵役、受國民教育",
-        "options": ["納稅、服兵役、受國民教育", "買房子、出國旅遊、開車上路", "信仰宗教、自由發言、接受救濟", "投票、參選、集會遊行"],
-        "steps": "憲法明文規定中華民國國民具有「納稅」、「服兵役」及「受國民教育」之基本義務。"
-      },
-      {
-        "q": "下列關於「法律」與「道德」的比較，哪一項敘述是正確的？",
-        "ans": "法律具有國家公權力的強制力，違反會受到具體處罰；道德則靠個人良心自律",
-        "options": ["法律的位階比憲法還要高", "道德可以把犯人關進監獄，法律不行", "只要遵守法律，就可以完全不用管任何道德與禮貌", "法律具有國家公權力的強制力，違反會受到具體處罰；道德則靠個人良心自律"],
-        "steps": "法律是唯一具有國家公權力強制性的社會規範，違者受罰；道德則是內心自我約束。"
-      }
-    ]
-  },
-  {
-    "id": "u4",
-    "title": "第四單元 共創地方新風貌",
-    "topics": [
-      {
-        "name": "第1課 善用資源與青年返鄉",
-        "summary": "城鄉發展差距導致部分偏鄉人口外流、高齡化與少子化。政府透過地方創生計畫、青年培訓工作站，結合在地文化特色推動產業轉型與青年返鄉就業。",
-        "key_points": [
-          "偏鄉困境：人口外移、醫療照護與公共設施不足、學生人數減少。",
-          "地方創生策略：挖掘在地農特產與文化故事，結合觀光文創與電商平台。",
-          "企業社會責任（CSR）：企業投入資源支持在地農業與特色工藝。"
-        ]
-      },
-      {
-        "name": "第2課 空間活化與社區營造",
-        "summary": "老舊公共空間再利用（如舊糖廠改建文創園區、廢棄鐵道變自行車綠廊）、都市景觀更新改造，以及建構友善高齡與兒童的共融社區環境（社區關懷據點、長者共餐、課後陪伴）。",
-        "key_points": [
-          "閒置空間活化：將舊穀倉、老眷村改造為文創市集與展演空間。",
-          "高齡友善社區：設置無障礙坡道、社區長照關懷站、幸福食堂。",
-          "親子共學與陪伴：推動課後課業輔導與跨世代共好活動。"
-        ]
-      }
-    ],
-    "vocab": [
-      {
-        "word": "地方創生",
-        "meaning": "結合在地特色資源與文化，吸引青年返鄉創業，帶動地方經濟均衡發展。"
-      },
-      {
-        "word": "空間再利用",
-        "meaning": "將閒置的老舊廠房、古蹟或校舍重新規劃設計，賦予全新文化觀光與公共功能。"
-      },
-      {
-        "word": "在地安養",
-        "meaning": "讓長者能在熟悉的社區環境中獲得完善的生活照護與醫療支持，安心生活。"
-      },
-      {
-        "word": "社區營造",
-        "meaning": "由在地居民主動發起並參與，共同改善社區生活環境、傳承在地歷史文化。"
-      }
-    ],
-    "quiz": [
-      {
-        "q": "推動「地方創生」政策最主要的目的為何？",
-        "ans": "吸引青年回流創業，活絡在地特色產業，改善城鄉發展失衡",
-        "options": ["要求所有鄉下居民全部搬到大都市居住", "禁止任何觀光客進入偏鄉地區", "把所有鄉村的農田全部剷平蓋工廠", "吸引青年回流創業，活絡在地特色產業，改善城鄉發展失衡"],
-        "steps": "地方創生透過發掘在地特色優勢，輔導青年返鄉創業就業，改善城鄉失衡與人口外流。"
-      },
-      {
-        "q": "將廢棄的台糖舊糖廠改造為藝文展演空間與文創園區，這是屬於下列哪一種做法？",
-        "ans": "公共空間活化與再利用",
-        "options": ["公共空間活化與再利用", "隨意拆除歷史文化資產", "擴大興建火力發電廠", "破壞自然生態環境"],
-        "steps": "將閒置歷史建物重新規劃為文化展演場所，兼顧文化保存與公共空間活化。"
-      }
-    ]
-  },
-  {
-    "id": "u5",
-    "title": "第五單元 世界文化在臺灣",
-    "topics": [
-      {
-        "name": "第1課 博物館與多元文化薈萃",
-        "summary": "博物館作為保存、典藏與展示文化的寶庫。日治時期興建之國立臺灣博物館、戰後興建之國立故宮博物院與各地原住民、客家文化館，展現臺灣多元包容的文化底蘊。",
-        "key_points": [
-          "臺灣博物館歷史：日治時期建造臺灣第一座公立博物館（今國立臺灣博物館）。",
-          "故宮博物院：典藏中華歷代珍貴文物，並透過特展引進世界各大文明展品。",
-          "多元文化交流：藉由國際交流展、數位導覽打破國界限制。"
-        ]
-      },
-      {
-        "name": "第2課 時間曆法與多元信仰傳承",
-        "summary": "時間曆法演進（原住民歲時祭儀如布農族木刻畫、傳統農曆二十四節氣到日治與現代標準西曆/民國紀年）。多元宗教融合（基督宗教、伊斯蘭教、佛教、道教與媽祖/王爺等民間信仰活動）。",
-        "key_points": [
-          "原住民族歲時：布農族祭事曆木刻畫記載小米播種祭儀、達悟族飛魚祭。",
-          "農曆與節氣：順應自然天候指導農事（立春、冬至等）。",
-          "現代時間觀念：日治時期引進標準時間制、星期制，建立現代守時觀念。",
-          "宗教多元自由：大甲媽祖遶境、東港迎王平安祭典登上國際文化舞台。"
-        ]
-      }
-    ],
-    "vocab": [
-      {
-        "word": "二十四節氣",
-        "meaning": "古代依據太陽在黃道上的位置制定的農事曆法，反映季節氣候與物候變化。"
-      },
-      {
-        "word": "歲時祭儀",
-        "meaning": "各族群配合四季農耕或漁獵週期所舉行的傳統祭典與生活儀式。"
-      },
-      {
-        "word": "文化資產",
-        "meaning": "具有歷史、藝術、科學或文化價值之有形與無形遺產，需受到法律保護。"
-      },
-      {
-        "word": "宗教多元主義",
-        "meaning": "尊重不同信仰與宗教自由，各宗教在社會中和諧共存、彼此包容。"
-      }
-    ],
-    "quiz": [
-      {
-        "q": "布農族老祖先使用什麼獨特的方式來記錄一年中的小米耕作農事與祭典時間？",
-        "ans": "祭事曆木刻畫（木刻符號）",
-        "options": ["智慧型手機 Google 行事曆", "使用機械發條鐘錶", "祭事曆木刻畫（木刻符號）", "在沙灘上畫圖等海水沖走"],
-        "steps": "布農族著名的「祭事曆」是刻在木板上的像形符號，記錄從開墾、播種到收穫的祭典作息。"
-      },
-      {
-        "q": "現代社會所使用的「星期制」與「標準時鐘時間」，是在臺灣歷史上的哪一個時期被廣泛引進日常生活中的？",
-        "ans": "日治時期",
-        "options": ["明鄭時期", "荷蘭統治時期", "日治時期", "清朝初期"],
-        "steps": "日治時期官方引進標準時間（鐘樓、午砲）與星期休假制度，奠定臺灣現代時間生活規範。"
-      }
-    ]
-  },
-  {
-    "id": "u6",
-    "title": "第六單元 四角辯論會與公民探究",
-    "topics": [
-      {
-        "name": "第1課 公民議題發想與資料蒐集",
-        "summary": "針對社會重大公共議題（如科技管理、能源選擇、消費權益、地方發展等）進行理性思辨。學習蒐集多元新聞與統計數據，辨別資訊真偽。",
-        "key_points": [
-          "議題探索：選擇具爭議性與公共關聯的議題（例如：是否興建特定發電廠、校園手機使用規範）。",
-          "事實查核：區分「客觀事實」與「主觀觀點」，多方查證權威數據來源。"
-        ]
-      },
-      {
-        "name": "第2課 四角辯論與公民投票實踐",
-        "summary": "透過「非常贊成、部分贊成、部分反對、非常反對」四角立場討論法，學習傾聽不同觀點、理性溝通，並模擬體驗「公民投票」投票流程與民主素養。",
-        "key_points": [
-          "四角辯論法：站在不同立場區域發表觀點，並能因聽取他人論據而調整位置。",
-          "公投流程體驗：領取選票 ➔ 私密圈票 ➔ 投入票箱 ➔ 開票與尊重投票結果。",
-          "民主公民素養：包容不同聲音，以理性溝通與法治程序凝聚社會共識。"
-        ]
-      }
-    ],
-    "vocab": [
-      {
-        "word": "四角辯論法",
-        "meaning": "將立場分為四個角落（強烈贊成/贊成/反對/強烈反對），透過移動與對話促進深度思辨。"
-      },
-      {
-        "word": "公民投票 (Referendum)",
-        "meaning": "人民就重大國家政策或法律原則，直接進行投票表達贊成或反對的民主制度。"
-      },
-      {
-        "word": "民主素養",
-        "meaning": "具備理性思考、尊重多元、遵守多數決並保障少數權益的公民素養。"
-      },
-      {
-        "word": "事實與觀點",
-        "meaning": "事實是可被客觀驗證的真偽紀錄；觀點則是個人基於價值觀的主觀看法。"
-      }
-    ],
-    "quiz": [
-      {
-        "q": "在進行「四角辯論」與公共議題討論時，身為現代民主公民應具備的最重要態度是什麼？",
-        "ans": "理性陳述自己的論據，並耐心地傾聽與尊重不同立場的聲音",
-        "options": ["只要別人意見和我不一樣就大聲謾罵人身攻擊", "強迫所有人必須無條件接受自己的看法", "完全不查證事實就隨意轉發網路未證實謠言", "理性陳述自己的論據，並耐心地傾聽與尊重不同立場的聲音"],
-        "steps": "民主思辨的核心在於基於事實理性溝通、彼此尊重，包容多元差異以凝聚共識。"
-      },
-      {
-        "q": "下列關於我國「公民投票」程序的敘述，哪一項是符合規範的？",
-        "ans": "領取公投票後，在圈票處秘密圈選，再投入票箱",
-        "options": ["把投票箱抱回家慢慢算票", "領取公投票後，在圈票處秘密圈選，再投入票箱", "可以把選票拍照上傳到社群網路炫耀", "由里長或班長幫所有人統一蓋章代投"],
-        "steps": "公民投票遵循普通、平等、直接、無記名秘密投票原則，以維護選舉公信力。"
-      }
-    ]
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+function shuffleArr(arr) {
+  const res = [...arr];
+  for (let i = res.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [res[i], res[j]] = [res[j], res[i]];
   }
+  return res;
+}
+
+function renderGlobeMascot(mood = 'happy') {
+  const eyes = mood === 'cheer'
+    ? `<path d="M23 38 Q27 33 31 38" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+       <path d="M41 38 Q45 33 49 38" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="27" cy="38" r="3.2" fill="#0F172A"/><circle cx="28" cy="37" r="1.1" fill="#FFF"/>
+       <circle cx="45" cy="38" r="3.2" fill="#0F172A"/><circle cx="46" cy="37" r="1.1" fill="#FFF"/>`;
+  const mouth = mood === 'cheer'
+    ? `<path d="M30 46 Q36 52 42 46 Z" fill="#F43F5E"/>`
+    : mood === 'encourage'
+      ? `<path d="M32 48 Q36 45 40 48" stroke="#0F172A" stroke-width="2.3" fill="none" stroke-linecap="round"/>`
+      : `<path d="M31 46 Q36 51 41 46" stroke="#0F172A" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
+  return `
+    <svg viewBox="0 0 72 72" width="100%" height="100%" role="img" aria-label="地球探險家小翰">
+      <circle cx="36" cy="38" r="27" fill="#38BDF8" stroke="#FFFFFF" stroke-width="3"/>
+      <path d="M16 32 Q24 22 33 27 Q31 37 22 41 Z" fill="#34D399" opacity="0.85"/>
+      <path d="M42 20 Q55 24 56 36 Q46 38 43 29 Z" fill="#10B981" opacity="0.85"/>
+      <path d="M35 50 Q48 48 53 56 Q40 62 31 58 Z" fill="#34D399" opacity="0.85"/>
+      <circle cx="36" cy="39" r="19" fill="#FFFFFF" opacity="0.92"/>
+      ${eyes}
+      <ellipse cx="22" cy="43" rx="3.2" ry="1.9" fill="#FDA4AF" opacity="0.85"/>
+      <ellipse cx="50" cy="43" rx="3.2" ry="1.9" fill="#FDA4AF" opacity="0.85"/>
+      ${mouth}
+    </svg>
+  `;
+}
+
+function updateMascot(msg, mood = 'happy') {
+  const m = document.getElementById('mascotMsg');
+  const s = document.getElementById('heroMascotSvg');
+  if (m) m.textContent = msg;
+  if (s) s.innerHTML = renderGlobeMascot(mood);
+}
+
+function addScore(pts = 10) {
+  userCombo++;
+  userScore += pts;
+  document.getElementById('scoreText').textContent = userScore;
+  document.getElementById('comboText').textContent = userCombo;
+}
+
+function resetCombo() {
+  userCombo = 0;
+  document.getElementById('comboText').textContent = 0;
+}
+
+// --- ⚡ 全冊 36 題公民快答街機（洗牌不重複牌庫） ---
+const SOCIAL6_ARCADE_BANK = [
+  { q: "💳 發生消費糾紛時，應該撥打哪一支消費者服務專線？", a: "1950", wrongs: ["165", "113", "119"] },
+  { q: "💳 沒帶現金只帶手機到超商結帳，最可能使用哪種支付方式？", a: "行動支付", wrongs: ["支票", "健保卡", "駕照"] },
+  { q: "💳 網路購物超商取貨遇到空箱詐騙，可到超商的哪裡申請退款？", a: "詐騙案件申訴平臺", wrongs: ["立法院", "消防局", "高等法院"] },
+  { q: "💳 生產者想提升工廠「生產效率」，最有直接幫助的是？", a: "採用自動化設備", wrongs: ["不改良商品", "拒用新機器", "減少品管"] },
+  { q: "💳 存滿約定時間可領較高利息、風險較低的理財方式是？", a: "定期存款", wrongs: ["買賣股票", "買彩券", "放抽屜"] },
+  { q: "💳 骨折需要龐大醫療費用時，哪種理財工具能提供給付金分擔？", a: "保險", wrongs: ["股票", "發票", "電子票證"] },
+  { q: "💳 買賣股票理財的主要特色是？", a: "有機會獲較高收益，但也伴隨虧損風險", wrongs: ["保證穩賺不賠", "領銀行固定利息", "會理賠醫療費"] },
+  { q: "💳 下列哪一項屬於「投資自己、增進能力」的支出？", a: "英文課或才藝學費", wrongs: ["每週看電影", "最新款名牌服飾", "大量買零食"] },
+  { q: "💳 關於快時尚大量廢棄衣物，下列哪項敘述正確？", a: "掩埋含化學染劑衣物難分解恐汙染土壤", wrongs: ["幾天內就完全分解", "二手捐贈會讓環境更差", "越便宜應買越多"] },
+  { q: "🏭 戰後為減輕農民租金負擔，政府首先推動的土地改革政策是？", a: "三七五減租", wrongs: ["設立科學園區", "興建高鐵", "發行月票"] },
+  { q: "🏭 戰後提供麵粉物資、技術貸款並協助興建石門水庫的是哪國？", a: "美國（美援）", wrongs: ["日本", "法國", "德國"] },
+  { q: "🏭 連接彰化與雲林的戰後重要交通要道是哪一座橋樑？", a: "西螺大橋", wrongs: ["淡江大橋", "金門大橋", "澎湖跨海大橋"] },
+  { q: "🏭 臺灣第一座「加工出口區」設在哪裡，並提升女性社會地位？", a: "高雄", wrongs: ["花蓮", "宜蘭", "澎湖"] },
+  { q: "🏭 民國 60 年代因發生什麼國際事件，政府推動「十大建設」？", a: "能源危機", wrongs: ["第一次世界大戰", "手機問世", "冰河時期"] },
+  { q: "🏭 下列哪一項「不屬於」民國 60 年代的十大建設？", a: "高速鐵路（高鐵）與新竹科學園區", wrongs: ["中山高速公路", "桃園國際機場", "高雄鋼鐵與石化廠"] },
+  { q: "🏭 民國 69 年設立、鄰近工研院、清大、陽明交大的園區是？", a: "新竹科學園區", wrongs: ["高雄加工出口區", "臺北信義區", "墾丁國家公園"] },
+  { q: "🏭 目前臺灣外銷的主力產業是什麼？", a: "資訊電子產業", wrongs: ["傳統稻米農業", "遠洋捕魚", "製糖業"] },
+  { q: "🏭 臺灣生產全球領先的高階晶圓，在現今哪個產業鏈扮關鍵角色？", a: "AI（人工智慧）", wrongs: ["傳統馬車", "手工製鞋", "煤炭開採"] },
+  { q: "🤖 面對 AI 假訊息與假影片，轉傳前最應該做什麼？", a: "先查證內容真偽", wrongs: ["立刻全部轉傳", "當作醫療診斷", "冒名參賽"] },
+  { q: "🤖 隨意下載他人網路文章、圖片與影片公開使用會違反什麼法？", a: "著作權法", wrongs: ["交通法規", "消防法", "兵役法"] },
+  { q: "🤖 關於具有 AI 功能的智慧手錶，下列哪一項說法正確？", a: "可記錄身體數據，但無法提供準確醫療診斷", wrongs: ["能完全取代醫師開藥", "會讓紙本書全部絕跡", "可免費訂高鐵票"] },
+  { q: "🤖 臺灣目前用電比例最高的產業與最主要的電力來源分別是？", a: "工業；火力發電", wrongs: ["農業；核能發電", "漁業；風力發電", "住宅；太陽能"] },
+  { q: "🤖 下列哪一項「不屬於」再生能源？", a: "天然氣與核能", wrongs: ["太陽能", "風力", "水力"] },
+  { q: "🤖 臺灣哪一帶風力穩定適合風力發電？居民反對主因通常是？", a: "西部沿海；運轉產生噪音", wrongs: ["東部高山；排放黑煙", "中央山脈；核廢料", "蘭嶼；資源耗竭"] },
+  { q: "🤖 關於「基因改造（GMO）」農作物，下列哪一項正確？", a: "可抗病蟲害並減少化肥，但須依法清楚標示", wrongs: ["需大量增加化學肥料", "完全無須標示原料", "一定對人體完全無疑慮"] },
+  { q: "🤖 關於「施打流感疫苗」，下列哪一項敘述正確？", a: "能降低感染與死亡風險，並搭配勤洗手戴口罩", wrongs: ["是唯一治療方式", "保證完全沒有副作用", "與適用年齡完全無關"] },
+  { q: "🤖 科學家研究「生物複製技術」引發哪些重大爭議？", a: "健康風險責任、生命被挑選與商品化", wrongs: ["只擔心電費太貴", "完全沒有倫理問題", "無法複製任何生物"] },
+  { q: "🏛️ 現代社會中，缺一不可、相輔相成的兩大規範是？", a: "道德與法律", wrongs: ["只要法律不用道德", "只要風俗不用法律", "廣告與抽獎"] },
+  { q: "🏛️ 四大社會規範中，哪一個是「唯一具有強制力」的規範？", a: "法律", wrongs: ["道德", "風俗習慣", "宗教信仰"] },
+  { q: "🏛️ 禁止賣菸酒給兒少、保障博物館兒童優惠的是哪一部法律？", a: "兒童及少年福利與權益保障法", wrongs: ["著作權法", "能源管理法", "銀行法"] },
+  { q: "🏛️ 斑馬線有行人時，汽車駕駛人不禮讓最高可罰多少元？", a: "6,000 元", wrongs: ["300 元", "500 元", "不用罰款"] },
+  { q: "🏛️ 依我國憲法規定，哪一項「既是權利，也是義務」？", a: "接受國民教育", wrongs: ["納稅", "服兵役", "選舉投票"] },
+  { q: "🏛️ 依憲法對男性服兵役的規定，至少年滿幾歲即屆役齡？", a: "18 歲", wrongs: ["12 歲", "15 歲", "16 歲"] },
+  { q: "🏛️ 在維護行人路權中，提出政策與通過法規的中央機關分別是？", a: "行政院（提政策）、立法院（定法規）", wrongs: ["司法院與縣市議會", "總統府與地方法院", "立法院與工友"] },
+  { q: "🏛️ 地方政府由誰領導執行？並由哪個機關負責監督？", a: "縣市長領導；縣市議會監督", wrongs: ["總統領導；立法院監督", "行政院長領導；司法院監督", "里長領導；警察局監督"] },
+  { q: "🏛️ 學校設無障礙設施與教育部推華語補救教學，是為保障什麼？", a: "依不同需求提供協助的受教平等權", wrongs: ["方便運送午餐餐桶", "依性別分班", "限制請假次數"] }
 ];
 
-let selectedUnitId = 'u1';
+let arcadeDeck = [];
+let arcadeRecent = [];
+let arcadeHits = 0;
+let arcadeScore = 0;
+let arcadeLocked = false;
+let currentArcadeAns = '';
 
-// 測驗變數
-let quizQuestions = [];
-let currentQuizIdx = 0;
-let quizScore = 0;
-let quizAnswered = false;
+function nextArcadeRound() {
+  arcadeLocked = false;
+  if (arcadeDeck.length === 0) {
+    arcadeDeck = shuffleArr(SOCIAL6_ARCADE_BANK);
+    const recentSet = new Set(arcadeRecent.slice(-10));
+    arcadeDeck.sort((a, b) => (recentSet.has(a.q) ? 0 : 1) - (recentSet.has(b.q) ? 0 : 1));
+  }
+  const m = arcadeDeck.pop();
+  arcadeRecent.push(m.q);
+  if (arcadeRecent.length > 20) arcadeRecent.shift();
+  currentArcadeAns = m.a;
 
-// 初始化
-document.addEventListener('DOMContentLoaded', () => {
-    renderUnitCards();
-    renderUnitDetail(selectedUnitId);
-    renderVocabList();
+  document.getElementById('arcadeQuestion').textContent = m.q;
+  const opts = shuffleArr([m.a, ...m.wrongs]);
+  const box = document.getElementById('arcadeOptions');
+  box.innerHTML = '';
+  opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-arcade';
+    btn.textContent = `${['A', 'B', 'C', 'D'][idx]}. ${opt}`;
+    btn.onclick = () => checkArcade(opt === currentArcadeAns, btn);
+    box.appendChild(btn);
+  });
+}
+
+function checkArcade(isRight, btn) {
+  if (arcadeLocked) return;
+  if (isRight) {
+    arcadeLocked = true;
+    playSound('correct');
+    arcadeHits++;
+    arcadeScore += 100;
+    document.getElementById('arcadeHits').textContent = arcadeHits;
+    document.getElementById('arcadeScore').textContent = arcadeScore;
+    btn.style.background = '#10B981';
+    btn.style.borderColor = '#34D399';
+    updateMascot('🌟 太強了！六年級公民素養滿分！', 'cheer');
+    setTimeout(() => nextArcadeRound(), 380);
+  } else {
+    playSound('wrong');
+    btn.style.background = '#EF4444';
+    btn.style.borderColor = '#F87171';
+    updateMascot('🌏 再想想看喔！注意法規與歷史年代細節！', 'encourage');
+    setTimeout(() => { btn.style.background = ''; btn.style.borderColor = ''; }, 420);
+  }
+}
+
+// --- 四座公民人文互動台 ---
+function getUnitLabHtml(labType) {
+  if (labType === 'finance') {
+    return `
+      <div class="lab-box">
+        <div class="lab-title"><span>💳</span><span>互動學習台 1：理財工具風險比較 ＆ 消費維權專線速查</span></div>
+        <div class="lab-desc">點選下方卡片比較活存、定存、保險、股票的特性，並牢記 1950／165／113 專線！</div>
+        <div class="lab-btn-grid">
+          <button type="button" class="lab-btn active" onclick="showSocial6Lab('fin_deposit', this)">🏦 活存 vs 定存</button>
+          <button type="button" class="lab-btn" onclick="showSocial6Lab('fin_stock', this)">📈 股票 vs 保險</button>
+          <button type="button" class="lab-btn" onclick="showSocial6Lab('fin_pay', this)">📱 多元支付與消費</button>
+          <button type="button" class="lab-btn" onclick="showSocial6Lab('fin_hotline', this)">📞 1950／165／113 專線</button>
+        </div>
+        <div class="lab-stage" id="social6LabOut"></div>
+      </div>
+    `;
+  }
+  if (labType === 'tw_history') {
+    return `
+      <div class="lab-box">
+        <div class="lab-title"><span>🏭</span><span>互動學習台 2：戰後臺灣經濟奇蹟時光軸（民國 40 年代 ➔ 現代 AI 科技島）</span></div>
+        <div class="lab-desc">沿著時間軸點選每個階段，徹底搞懂土地改革、美援、加工出口區、十大建設與竹科的脈絡！</div>
+        <div class="lab-btn-grid">
+          <button type="button" class="lab-btn active" onclick="showSocial6Lab('tw_40', this)">🌾 戰後初期：土地改革＆美援</button>
+          <button type="button" class="lab-btn" onclick="showSocial6Lab('tw_50', this)">🚢 50年代：高雄加工出口區</button>
+          <button type="button" class="lab-btn" onclick="showSocial6Lab('tw_60', this)">🛣️ 60年代：十大建設與高雄</button>
+          <button type="button" class="lab-btn" onclick="showSocial6Lab('tw_69', this)">💻 69年～現代：竹科與 AI 晶圓</button>
+        </div>
+        <div class="lab-stage" id="social6LabOut"></div>
+      </div>
+    `;
+  }
+  if (labType === 'tech_ethics') {
+    return `
+      <div class="lab-box">
+        <div class="lab-title"><span>🤖</span><span>互動學習台 3：資訊防詐・能源發電比較・生技規範儀表板</span></div>
+        <div class="lab-desc">點擊比較四大科技議題的利與弊，破解考試最愛考的「核能非再生能源」、「AI 不能做醫療診斷」陷阱！</div>
+        <div class="lab-btn-grid">
+          <button type="button" class="lab-btn active" onclick="showSocial6Lab('tech_ai', this)">📱 資訊科技、AI 與著作權</button>
+          <button type="button" class="lab-btn" onclick="showSocial6Lab('tech_energy', this)">⚡ 臺灣發電方式大比較</button>
+          <button type="button" class="lab-btn" onclick="showSocial6Lab('tech_bio', this)">🧬 疫苗與基因改造標示</button>
+          <button type="button" class="lab-btn" onclick="showSocial6Lab('tech_clone', this)">🐑 生物複製倫理爭議</button>
+        </div>
+        <div class="lab-stage" id="social6LabOut"></div>
+      </div>
+    `;
+  }
+  return `
+    <div class="lab-box">
+      <div class="lab-title"><span>🏛️</span><span>互動學習台 4：社會規範・憲法權利義務・中央與地方政府分工</span></div>
+      <div class="lab-desc">點選下方主題，一次搞懂四大規範、受教權雙重身分，以及維護行人路權時五院與地方怎麼分工！</div>
+      <div class="lab-btn-grid">
+        <button type="button" class="lab-btn active" onclick="showSocial6Lab('dem_norm', this)">⚖️ 四大社會規範比較</button>
+        <button type="button" class="lab-btn" onclick="showSocial6Lab('dem_const', this)">📜 憲法權利與義務</button>
+        <button type="button" class="lab-btn" onclick="showSocial6Lab('dem_gov', this)">🏛️ 中央五院 vs 地方政府</button>
+        <button type="button" class="lab-btn" onclick="showSocial6Lab('dem_right', this)">🚸 兒少法與行人路權</button>
+      </div>
+      <div class="lab-stage" id="social6LabOut"></div>
+    </div>
+  `;
+}
+
+function showSocial6Lab(key, btn) {
+  if (btn) { btn.parentElement.querySelectorAll('.lab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  const map = {
+    fin_deposit: '<strong>🏦 活期存款 vs 定期存款：</strong><br>• <strong>活期存款</strong>：可隨時存取，適合當作日常開銷帳戶。<br>• <strong>定期存款</strong>：存滿約定時間可領較高利息，銀行存款承擔風險較低。<br>• 小學生可在「家人陪同」下到郵局或銀行開戶存款，也能先「投資自己」學習知識與專長！',
+    fin_stock: '<strong>📈 買賣股票 vs 投保保險：</strong><br>• <strong>買賣股票</strong>：股價上漲有機會賣出獲得較高收益，但也伴隨<strong>虧損風險</strong>（沒有穩賺不賠的理財！）。<br>• <strong>保險</strong>：當骨折、生病或意外發生時提供保險金分擔龐大醫療費用。',
+    fin_pay: '<strong>📱 多元支付工具與綠色消費：</strong><br>• 包含現金、電子票證（悠遊卡）、信用卡、行動支付；便利但易衝動超支，仍無法完全取代現金；去日本用日圓不可刷悠遊卡。<br>• 快時尚年丟 8.2 萬公噸衣物，含化學染劑掩埋恐汙染土壤，應優先選友善環境商品並捐贈二手衣。',
+    fin_hotline: '<strong>📞 三大必背專線：</strong><br>• <strong>1950</strong>：全國消費者服務專線（消費糾紛諮詢申訴）。<br>• <strong>165</strong>：反詐騙專線（網購超商取貨空箱可至超商「詐騙案件申訴平臺」申請退款）。<br>• <strong>113</strong>：婦幼／家暴保護專線。',
+    tw_40: '<strong>🌾 戰後初期（民國 40 年代）：土地改革 ＆ 美援</strong><br>• 先推「<strong>三七五減租</strong>」降租金，再推「<strong>耕者有其田</strong>」（給地主補償金，部分地主轉投資工商業）。<br>• <strong>美援</strong>提供麵粉物資、技術與貸款，協助興建「<strong>石門水庫</strong>」與「<strong>西螺大橋</strong>（連彰化、雲林）」，普及乳製品。',
+    tw_50: '<strong>🚢 民國 50 年代：高雄加工出口區</strong><br>• 於「<strong>高雄</strong>」設立臺灣第一座加工出口區（鄰近港口利進出口），外商來臺設「家電」等工廠，開啟 Made in Taiwan 時代。<br>• 大量女性外出工作，顯著提升「<strong>女性家庭與社會地位</strong>」，農村人口逐漸往都市移動。',
+    tw_60: '<strong>🛣️ 民國 60 年代：能源危機 ➔ 十大建設</strong><br>• 包含「<strong>中山高速公路</strong>（民國 67 年基隆直達高雄）」、「<strong>桃園國際機場</strong>」、高雄鋼鐵與石化廠、核能發電廠。<br>• <strong>必考陷阱</strong>：「<strong>高鐵</strong>」與「<strong>新竹科學園區</strong>」都<strong>不是</strong>十大建設！建設集中都市也埋下「城鄉差距」隱憂。',
+    tw_69: '<strong>💻 民國 69 年～現代：世界科技島與 AI</strong><br>• 民國 69 年設「<strong>新竹科學園區</strong>」，鄰近工研院、清大、陽明交大提供研發與人才。<br>• 臺灣目前外銷主力是「<strong>資訊電子產業</strong>」，兼具高階晶圓製造與晶片設計能力，在全球「<strong>AI</strong>」產業鏈占關鍵地位（輝達等外商設研發據點）。',
+    tech_ai: '<strong>📱 資訊科技、AI 與著作權：</strong><br>• AI 可協助互動學語言、記錄身體數據，但<strong>無法提供準確的醫療診斷</strong>！<br>• 轉傳影片前先查證真偽；收到中獎簡訊向公信力單位求證；不把出生日期當帳號；做報告不可隨意下載他人文章圖片以免違反「<strong>著作權法</strong>」。',
+    tech_energy: '<strong>⚡ 臺灣發電方式比較（必考！）：</strong><br>• <strong>火力發電</strong>：臺灣目前最主要電力來源（工業用電最高），會排碳造成空汙暖化。<br>• <strong>核能發電</strong>：<strong>不是再生能源</strong>！優點只需少量原料，爭議在核廢料儲放。<br>• <strong>再生能源</strong>：太陽能（南部日照充足，注意山坡地生態與板子回收）、風力（<strong>西部沿海</strong>風力穩定，無廢氣但有噪音與生態影響）、水力。',
+    tech_bio: '<strong>🧬 疫苗與基因改造（GMO）：</strong><br>• <strong>疫苗</strong>：經長時間試驗審查與主管機關許可，能降低感染與死亡風險（非唯一治療方式，須依適用年齡），搭配勤洗手、戴口罩、正常作息。<br>• <strong>基改食品</strong>：可抗病蟲害、<strong>減少化肥</strong>、穩定產量（豆腐／玉米罐頭原料可能來自基改），因健康疑慮須依法清楚標示！',
+    tech_clone: '<strong>🐑 生物複製技術倫理：</strong><br>• 雖嘗試複製瀕危動物協助保育，但也面臨三大倫理疑問：① 健康問題由誰承擔風險？② 生命會不會變成可被挑選的對象？③ 生命是否會淪為量產商品？',
+    dem_norm: '<strong>⚖️ 四大社會規範：</strong><br>• <strong>風俗習慣</strong>：受自然環境與文化長時間流傳形成。<br>• <strong>宗教信仰</strong>：如「舉頭三尺有神明」勸人自律；現今已有線上法會、線上祭祖。<br>• <strong>道德</strong>：約束與鼓勵良善行為，違反道德<strong>不會</strong>由法院判決。<br>• <strong>法律</strong>：<strong>唯一具強制力</strong>的規範，與道德相輔相成、缺一不可！',
+    dem_const: '<strong>📜 憲法保障的權利與義務：</strong><br>• <strong>憲法</strong>是各種法律的最高依據。<br>• <strong>基本權利</strong>：平等權（無障礙設施、華語補救教學）、自由權（居住、宗教、言論自由但不含暴力與不實傷害）、參政權（選舉、罷免、考試服公職）。<br>• <strong>基本義務</strong>：納稅、男性年滿 <strong>18 歲</strong>服兵役；「<strong>接受國民教育</strong>」則<strong>既是權利也是義務</strong>！',
+    dem_gov: '<strong>🏛️ 中央政府（總統府與五院）vs 地方政府（以行人路權為例）：</strong><br>• <strong>行政院</strong>：召集各部會研擬提出「行人優先交通安全」政策。<br>• <strong>立法院</strong>：審議通過「行人優先交通安全」相關法規。<br>• <strong>司法院</strong>：所屬各級地方法院依法審判交通傷害案件。<br>• <strong>縣市政府（縣市長領導）</strong>：配合中央政策設置行人優先區。<br>• <strong>縣市議會</strong>：監督地方政府推動行人路權的執行狀況。',
+    dem_right: '<strong>🚸 兒少法與行人路權：</strong><br>• 「<strong>兒童及少年福利與權益保障法</strong>」：禁止店家販售菸酒給兒少、規範博物館與大眾運輸提供兒少優惠。<br>• 斑馬線有行人時，汽車駕駛人不禮讓最高可罰 <strong>6,000 元</strong>；小學生騎腳踏車亦須遵守紅綠燈！'
+  };
+  const out = document.getElementById('social6LabOut');
+  if (out) out.innerHTML = map[key] || '';
+}
+
+// --- 單元與段考渲染 ---
+let mockState = { questions: [], index: 0, score: 0, correct: 0, answered: false, label: '期中成績考查（第1~2單元）' };
+
+function switchTab(idx) {
+  playSound('click');
+  activeTab = idx;
+  document.querySelectorAll('.unit-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  if (idx < 4) {
+    renderUnit(idx);
+  } else {
+    startMockExam('midterm');
+  }
+}
+
+function renderUnit(uIdx) {
+  const unit = INLINE_CURRICULUM[uIdx];
+  const stage = document.getElementById('mainStage');
+  const letters = ['A', 'B', 'C', 'D'];
+
+  let html = `
+    <div class="section-card">
+      <div class="card-header">
+        <h2 class="card-title"><span>${unit.icon}</span><span>${unit.title}</span></h2>
+        <span class="badge-tag">${unit.topics.length} 課重點 ＋ 互動學習台 ＋ ${unit.quiz.length} 題真題</span>
+      </div>
+      <p style="color:var(--text-muted); margin-bottom:16px; font-size:0.98rem;">${unit.subtitle}</p>
+
+      <div class="topic-grid">
+        ${unit.topics.map(t => `
+          <div class="topic-card">
+            <h3>📘 ${t.name}</h3>
+            <p class="topic-summary">${t.summary}</p>
+            <ul class="kp-list">
+              ${t.key_points.map(kp => `<li>✅ ${kp}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
+
+      ${getUnitLabHtml(unit.labType)}
+
+      <h3 style="margin:18px 0 8px; color:var(--primary-dark); font-size:1.15rem;">🗂️ 核心社會名詞速查卡</h3>
+      <div class="vocab-grid">
+        ${unit.vocab.map(v => `
+          <div class="vocab-card">
+            <div class="vocab-word">📌 ${v.word}</div>
+            <div class="vocab-meaning">${v.meaning}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3 style="margin:22px 0 12px; color:var(--text-main); font-size:1.18rem;">✏️ 翰林作業簿、8K 評量單與小無敵真題闖關（選項自動隨機化）</h3>
+      <div class="quiz-list">
+        ${unit.quiz.map((q, qIdx) => {
+          const opts = shuffleArr(q.options);
+          return `
+            <div class="quiz-item" id="uQuiz_${uIdx}_${qIdx}">
+              <div class="quiz-header">
+                <div class="quiz-badge">${unit.icon}</div>
+                <div style="flex:1;">
+                  <span class="quiz-qnum">第 ${qIdx + 1} 題</span>
+                  <div class="quiz-text">${q.q}</div>
+                </div>
+              </div>
+              <div class="quiz-options">
+                ${opts.map((opt, oIdx) => `
+                  <button type="button" class="quiz-opt-btn" data-opt="${encodeURIComponent(opt)}" onclick="checkUnitQuiz(${uIdx}, ${qIdx}, this, '${encodeURIComponent(opt)}', '${encodeURIComponent(q.ans)}')">
+                    <span class="quiz-opt-letter">${letters[oIdx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="quiz-explain" id="uExp_${uIdx}_${qIdx}">
+                <strong>🌏 小翰解析：</strong>${q.steps}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  stage.innerHTML = html;
+  const defaultKeys = { finance: 'fin_deposit', tw_history: 'tw_40', tech_ethics: 'tech_ai', democracy: 'dem_norm' };
+  showSocial6Lab(defaultKeys[unit.labType]);
+}
+
+function checkUnitQuiz(uIdx, qIdx, btn, encSel, encAns) {
+  const sel = decodeURIComponent(encSel);
+  const ans = decodeURIComponent(encAns);
+  const card = document.getElementById(`uQuiz_${uIdx}_${qIdx}`);
+  const exp = document.getElementById(`uExp_${uIdx}_${qIdx}`);
+  card.querySelectorAll('.quiz-opt-btn').forEach(b => {
+    b.disabled = true;
+    if (decodeURIComponent(b.dataset.opt) === ans) b.classList.add('correct-opt');
+  });
+  if (sel === ans) {
+    card.classList.add('correct-item');
+    playSound('correct');
+    addScore(10);
+    updateMascot('🎯 答對了！這個六年級社會觀念完全拿捏！', 'cheer');
+  } else {
+    btn.classList.add('wrong-opt');
+    card.classList.add('wrong-item');
+    playSound('wrong');
+    resetCombo();
+    updateMascot('🌏 沒關係，看看小翰解析，下次穩拿滿分！', 'encourage');
+  }
+  exp.style.display = 'block';
+}
+
+function startMockExam(scope) {
+  let pool = [];
+  if (scope === 'midterm') {
+    pool = [...INLINE_CURRICULUM[0].quiz, ...INLINE_CURRICULUM[1].quiz];
+    mockState.label = '期中成績考查模擬（第 1～2 單元：理財與戰後經濟）';
+  } else if (scope === 'final') {
+    pool = [...INLINE_CURRICULUM[2].quiz, ...INLINE_CURRICULUM[3].quiz];
+    mockState.label = '期末成績考查模擬（第 3～4 單元：科技挑戰與民主規範）';
+  } else {
+    pool = INLINE_CURRICULUM.flatMap(u => u.quiz);
+    mockState.label = '6上社會全冊總挑戰（第 1～4 單元綜合）';
+  }
+  const count = scope === 'all' ? 20 : 15;
+  mockState.questions = shuffleArr(pool).slice(0, count);
+  mockState.index = 0;
+  mockState.score = 0;
+  mockState.correct = 0;
+  mockState.answered = false;
+  renderMockQuestion();
+}
+
+function renderMockQuestion() {
+  const stage = document.getElementById('mainStage');
+  const q = mockState.questions[mockState.index];
+  const letters = ['A', 'B', 'C', 'D'];
+  const opts = shuffleArr(q.options);
+
+  stage.innerHTML = `
+    <div class="section-card">
+      <div class="card-header">
+        <h2 class="card-title"><span>🏆</span><span>${mockState.label}</span></h2>
+        <span class="badge-tag">第 ${mockState.index + 1} / ${mockState.questions.length} 題</span>
+      </div>
+      <div class="lab-btn-grid" style="margin-bottom:16px;">
+        <button type="button" class="lab-btn" onclick="startMockExam('midterm')">📘 期中評量（1~2單元 15題）</button>
+        <button type="button" class="lab-btn" onclick="startMockExam('final')">📗 期末評量（3~4單元 15題）</button>
+        <button type="button" class="lab-btn" onclick="startMockExam('all')">🏆 全冊總挑戰（1~4單元 20題）</button>
+      </div>
+      <div class="quiz-item" id="mockCard">
+        <div class="quiz-header">
+          <div class="quiz-badge">📝</div>
+          <div style="flex:1;">
+            <span class="quiz-qnum">段考模擬第 ${mockState.index + 1} 題</span>
+            <div class="quiz-text">${q.q}</div>
+          </div>
+        </div>
+        <div class="quiz-options">
+          ${opts.map((opt, idx) => `
+            <button type="button" class="quiz-opt-btn" data-opt="${encodeURIComponent(opt)}" onclick="checkMockAns(this, '${encodeURIComponent(opt)}', '${encodeURIComponent(q.ans)}')">
+              <span class="quiz-opt-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-explain" id="mockExp"><strong>🌏 小翰解析：</strong>${q.steps}</div>
+      </div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-primary" id="mockNextBtn" style="display:none;" onclick="nextMockQuestion()">
+          ${mockState.index === mockState.questions.length - 1 ? '查看模擬考成績 🏆 (Enter)' : '下一題 ➡️ (Enter)'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function checkMockAns(btn, encSel, encAns) {
+  if (mockState.answered) return;
+  mockState.answered = true;
+  const sel = decodeURIComponent(encSel);
+  const ans = decodeURIComponent(encAns);
+  const card = document.getElementById('mockCard');
+  card.querySelectorAll('.quiz-opt-btn').forEach(b => {
+    b.disabled = true;
+    if (decodeURIComponent(b.dataset.opt) === ans) b.classList.add('correct-opt');
+  });
+  if (sel === ans) {
+    card.classList.add('correct-item');
+    mockState.correct++;
+    mockState.score += Math.round(100 / mockState.questions.length);
+    playSound('correct');
+    addScore(10);
+  } else {
+    btn.classList.add('wrong-opt');
+    card.classList.add('wrong-item');
+    playSound('wrong');
+    resetCombo();
+  }
+  document.getElementById('mockExp').style.display = 'block';
+  document.getElementById('mockNextBtn').style.display = 'inline-block';
+}
+
+function nextMockQuestion() {
+  mockState.index++;
+  mockState.answered = false;
+  if (mockState.index >= mockState.questions.length) {
+    const pct = Math.round((mockState.correct / mockState.questions.length) * 100);
+    if (pct >= 80 && typeof confetti === 'function') {
+      confetti({ particleCount: 110, spread: 80, origin: { y: 0.6 } });
+    }
+    document.getElementById('mainStage').innerHTML = `
+      <div class="section-card" style="text-align:center; padding:32px 20px;">
+        <div style="font-size:4.2rem; margin-bottom:10px;">${pct >= 80 ? '🏆' : '🌏'}</div>
+        <h2 style="font-size:1.8rem; font-weight:900; color:var(--primary-dark); margin-bottom:8px;">${mockState.label} 完成！</h2>
+        <div style="font-size:2.8rem; font-weight:900; color:#D97706; margin:12px 0;">${pct} 分</div>
+        <p style="color:var(--text-muted); margin-bottom:20px;">共答對 ${mockState.correct} / ${mockState.questions.length} 題</p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="startMockExam('midterm')">📘 重考期中評量</button>
+          <button type="button" class="btn-primary" onclick="startMockExam('final')">📗 重考期末評量</button>
+          <button type="button" class="btn-primary" onclick="startMockExam('all')">🏆 挑戰全冊 20 題</button>
+        </div>
+      </div>
+    `;
+  } else {
+    renderMockQuestion();
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.isComposing) return;
+  if (activeTab === 4 && e.key === 'Enter' && mockState.answered) {
+    e.preventDefault();
+    nextMockQuestion();
+  }
 });
 
-function switchTab(tabKey) {
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.getElementById(`tab-${tabKey}`).classList.add('active');
-
-    ['overview', 'vocab', 'quiz'].forEach(k => {
-        document.getElementById(`view-${k}`).classList.toggle('hidden', k !== tabKey);
-    });
-}
-
-function renderUnitCards() {
-    const container = document.getElementById('lesson-cards-grid');
-    container.innerHTML = CURRICULUM.map(unit => `
-        <div class="lesson-item-card ${unit.id === selectedUnitId ? 'active-lesson' : ''}" onclick="selectUnit('${unit.id}')">
-            <span class="lesson-tag">${unit.id.toUpperCase()}</span>
-            <div class="lesson-name">${unit.title}</div>
-            <div style="font-size:0.8rem; color:#4B5563; margin-top:4px;">含 ${unit.topics.length} 個重點課次</div>
-        </div>
-    `).join('');
-}
-
-function selectUnit(id) {
-    selectedUnitId = id;
-    renderUnitCards();
-    renderUnitDetail(id);
-}
-
-function renderUnitDetail(id) {
-    const unit = CURRICULUM.find(x => x.id === id);
-    if (!unit) return;
-    const container = document.getElementById('lesson-detail-box');
-    container.innerHTML = `
-        <h3 style="color:var(--primary-dark); font-size:1.3rem; margin-bottom:12px; font-family:'Noto Serif TC';">
-            📖 ${unit.title}
-        </h3>
-        
-        <div class="section-header">🎯 單元重點課次解析</div>
-        ${unit.topics.map(t => `
-            <div class="info-pill-box" style="border-left:4px solid var(--primary); margin-bottom:12px;">
-                <div style="font-weight:800; color:var(--primary-dark); font-size:1.05rem; margin-bottom:4px;">${t.name}</div>
-                <p style="color:#1F2937; margin-bottom:8px; line-height:1.6;">${t.summary}</p>
-                <div style="background:#F0FDF4; padding:8px 12px; border-radius:8px;">
-                    <div style="font-weight:700; font-size:0.85rem; color:#047857; margin-bottom:4px;">🔑 關鍵概念要點：</div>
-                    ${t.key_points.map(kp => `<div style="font-size:0.85rem; color:#374151; margin-bottom:2px;">• ${kp}</div>`).join('')}
-                </div>
-            </div>
-        `).join('')}
-
-        <div class="section-header">✍️ 核心社會專有名詞 (${unit.vocab.length} 組)</div>
-        <div class="vocab-list-grid">
-            ${unit.vocab.map(v => `
-                <div class="vocab-mini-card">
-                    <div class="v-word">${v.word}</div>
-                    <div class="v-mean">${v.meaning}</div>
-                </div>
-            `).join('')}
-        </div>
-    `;
-}
-
-function renderVocabList() {
-    const filter = document.getElementById('vocab-lesson-filter').value;
-    const container = document.getElementById('vocab-grid-container');
-    let list = [];
-    if (filter === 'all') {
-        CURRICULUM.forEach(u => { list.push(...u.vocab); });
-    } else {
-        const u = CURRICULUM.find(x => x.id === filter);
-        if (u) list = u.vocab;
-    }
-    container.innerHTML = list.map(v => `
-        <div class="vocab-mini-card">
-            <div class="v-word">${v.word}</div>
-            <div class="v-mean">${v.meaning}</div>
-        </div>
-    `).join('');
-}
-
-// 測驗邏輯
-function startSocialQuiz() {
-    quizQuestions = [];
-    CURRICULUM.forEach(u => {
-        if (u.quiz) quizQuestions.push(...u.quiz);
-    });
-    quizQuestions = quizQuestions.sort(() => Math.random() - 0.5);
-    
-    currentQuizIdx = 0;
-    quizScore = 0;
-    
-    document.getElementById('quiz-intro-box').classList.add('hidden');
-    document.getElementById('quiz-result-box').classList.add('hidden');
-    document.getElementById('quiz-play-box').classList.remove('hidden');
-    document.getElementById('quiz-total').textContent = quizQuestions.length;
-
-    loadQuizQuestion();
-}
-
-function loadQuizQuestion() {
-    quizAnswered = false;
-    document.getElementById('btn-next-quiz').classList.add('hidden');
-    document.getElementById('quiz-explanation-box').classList.remove('show');
-    document.getElementById('quiz-curr').textContent = currentQuizIdx + 1;
-    document.getElementById('quiz-score').textContent = quizScore;
-
-    const q = quizQuestions[currentQuizIdx];
-    document.getElementById('quiz-question-text').innerHTML = `<b>第 ${currentQuizIdx + 1} 題：</b> ${q.q}`;
-    
-    let shuffledOpts = [...q.options].sort(() => Math.random() - 0.5);
-    const optionsBox = document.getElementById('quiz-options-box');
-    optionsBox.innerHTML = shuffledOpts.map(opt => `
-        <button class="opt-btn" onclick="checkQuizAnswer('${opt}', this)">${opt}</button>
-    `).join('');
-}
-
-function checkQuizAnswer(selected, btn) {
-    if (quizAnswered) return;
-    quizAnswered = true;
-
-    const q = quizQuestions[currentQuizIdx];
-    const isRight = (selected === q.ans);
-    const expBox = document.getElementById('quiz-explanation-box');
-
-    if (isRight) {
-        playSound('correct');
-        quizScore += 10;
-        btn.classList.add('correct');
-    } else {
-        playSound('wrong');
-        btn.classList.add('wrong');
-        document.querySelectorAll('.opt-btn').forEach(b => {
-            if (b.textContent.trim() === q.ans) b.classList.add('correct');
-        });
-    }
-
-    document.getElementById('quiz-score').textContent = quizScore;
-
-    expBox.innerHTML = `
-        <div style="font-weight:bold; font-size:1rem; margin-bottom:4px; color:${isRight?'#065F46':'#991B1B'};">
-            ${isRight ? '✓ 太棒了！回答正確！' : '✕ 可惜答錯囉！標準答案為：' + q.ans}
-        </div>
-        <div>💡 <b>觀念解析：</b>${q.steps || ''}</div>
-    `;
-    expBox.classList.add('show');
-
-    document.getElementById('btn-next-quiz').classList.remove('hidden');
-}
-
-function nextQuizQuestion() {
-    currentQuizIdx++;
-    if (currentQuizIdx >= quizQuestions.length) {
-        showQuizResult();
-    } else {
-        loadQuizQuestion();
-    }
-}
-
-function showQuizResult() {
-    document.getElementById('quiz-play-box').classList.add('hidden');
-    document.getElementById('quiz-result-box').classList.remove('hidden');
-    document.getElementById('quiz-final-score').textContent = quizScore;
-
-    const correctCount = Math.round(quizScore / 10);
-    document.getElementById('quiz-score-detail').textContent = `答對 ${correctCount} 題 / 共 ${quizQuestions.length} 題`;
-
-    if (quizScore >= 80) {
-        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-        document.getElementById('quiz-res-icon').textContent = '👑';
-        document.getElementById('quiz-res-title').textContent = '6上社會 狀元王！';
-        document.getElementById('quiz-res-desc').textContent = '太厲害了！你對現代科技、法律規範與多元文化瞭若指掌！';
-    } else {
-        document.getElementById('quiz-res-icon').textContent = '🌏';
-        document.getElementById('quiz-res-title').textContent = '測驗完成！';
-        document.getElementById('quiz-res-desc').textContent = '多利用單元預習與名詞辭典複習，下次一定能拿 100 分！';
-    }
-}
+document.addEventListener('DOMContentLoaded', () => {
+  updateMascot('嗨！我是地球探險家小翰 🌏 一起精通理財、臺灣科技島與民主憲法吧！', 'happy');
+  nextArcadeRound();
+  renderUnit(0);
+});
 </script>
 </body>
 </html>

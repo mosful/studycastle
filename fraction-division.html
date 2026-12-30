@@ -820,6 +820,296 @@ window.alert = function(msg) {
     .opt-grid, .wb-opt-grid { grid-template-columns: 1fr; }
   }
 
+  /* ── 🦋 6上進階：蝴蝶法算式教學與可愛動畫劇場 ── */
+  .bf6-section {
+    margin-top: 22px;
+    background: var(--parchment);
+    border: 4px solid var(--ink);
+    border-radius: 26px;
+    padding: clamp(18px, 4vw, 26px);
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .bf6-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px dashed var(--parchment-dark);
+    padding-bottom: 12px;
+  }
+  .bf6-title {
+    font-size: clamp(20px, 4.6vw, 26px);
+    font-weight: 900;
+    color: var(--kitchen-red);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bf6-badge {
+    background: linear-gradient(135deg, #F59E0B, #EA580C);
+    color: #FFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .bf6-rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .bf6-rule-box {
+    background: #FFFFFF;
+    border: 2.5px solid #FDBA74;
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .bf6-rule-box.div-mode {
+    border-color: #38BDF8;
+    background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%);
+  }
+  .bf6-rule-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FFF;
+    background: #EA580C;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .bf6-rule-box.div-mode .bf6-rule-tag {
+    background: #0284C7;
+  }
+  .bf6-mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .bf6-mode-btn {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2.5px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 14.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .bf6-mode-btn.active {
+    background: var(--gold);
+    color: #3A2600;
+    box-shadow: 0 4px 0 var(--gold-dark);
+  }
+  .bf6-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .bf6-preset-btn {
+    background: #FFF7ED;
+    color: #9A3412;
+    border: 2px solid #FDBA74;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .bf6-preset-btn.active {
+    background: #EA580C;
+    color: #FFF;
+    border-color: #EA580C;
+  }
+  .bf6-screen {
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+    border-radius: 18px;
+    padding: 12px;
+    border: 3.5px solid var(--ink);
+  }
+  .bf6-screen-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #FDE68A;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .bf6-svg-wrap {
+    background: #FFFDF7;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #FDE68A;
+  }
+  #bf6VideoSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .bf6-subbar {
+    margin-top: 10px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #FFFBEB;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(253, 186, 116, 0.5);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 58px;
+  }
+  .bf6-progress-track {
+    height: 9px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .bf6-progress-fill {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg, #FB923C, #FACC15, #34D399);
+    transition: width 0.3s ease;
+  }
+  .bf6-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .bf6-ctrl-btn {
+    background: #FFFFFF;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(38, 70, 83, 0.2);
+  }
+  .bf6-ctrl-btn.primary {
+    background: var(--kitchen-orange);
+    color: #FFF;
+  }
+  .bf6-ctrl-btn.voice-on {
+    background: #DCFCE7;
+    color: #166534;
+    border-color: #16A34A;
+  }
+  .bf6-lab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .bf6-lab-card {
+    background: #FFFFFF;
+    border: 2.5px solid var(--parchment-dark);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .bf6-stepper-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 10px 0;
+  }
+  .bf6-frac-box {
+    background: #FFF7ED;
+    border: 2px solid #FDBA74;
+    border-radius: 14px;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .bf6-frac-box.right {
+    background: #F0F9FF;
+    border-color: #7DD3FC;
+  }
+  .bf6-step-ctrl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .bf6-mini-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: #EA580C;
+    color: #FFF;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .bf6-frac-box.right .bf6-mini-btn {
+    background: #0284C7;
+  }
+  .bf6-step-val {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+  }
+  .bf6-line {
+    height: 3px;
+    background: var(--ink);
+    margin: 5px 8px;
+    border-radius: 2px;
+  }
+  .bf6-quiz-opts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .bf6-qbtn {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    background: #FFFDF5;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .bf6-qbtn:hover:not(:disabled) {
+    background: #FEF3C7;
+  }
+  .bf6-qbtn.ok {
+    background: #10B981;
+    color: #FFF;
+    border-color: #047857;
+  }
+  .bf6-qbtn.bad {
+    background: #EF4444;
+    color: #FFF;
+    border-color: #B91C1C;
+  }
+  @keyframes bf6Float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .bf6-mascot {
+    animation: bf6Float 2.4s ease-in-out infinite;
+  }
+
 /* ── 現代化通用 CastleModal 彈窗 ── */
 .castle-modal-overlay {
   position: fixed;
@@ -942,7 +1232,11 @@ window.alert = function(msg) {
       <span>🏰</span>
       <span>返回學習城堡</span>
     </a>
-    <div style="display: flex; gap: 8px; align-items: center;">
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      <button class="nav-btn" style="background:linear-gradient(135deg,#F59E0B,#EA580C);color:#fff;border-color:#fff;" onclick="document.getElementById('bf6ButterflyClassroom').scrollIntoView({behavior:'smooth'})">
+        <span>🦋</span>
+        <span>蝴蝶法算式教室</span>
+      </button>
       <button class="nav-btn" style="background:linear-gradient(135deg,#D9383A,#E76F51);color:#fff;border-color:#fff;" onclick="openFracWbModal()">
         <span>📑</span>
         <span>作業簿隨堂考 (第4~6回)</span>
@@ -978,6 +1272,131 @@ window.alert = function(msg) {
   <div class="card">
     <div class="content" id="content"></div>
   </div>
+
+  <!-- 🦋 6上進階：蝴蝶法算式教學＋可愛動畫解說劇場 -->
+  <section class="bf6-section" id="bf6ButterflyClassroom">
+    <div class="bf6-header">
+      <div class="bf6-title">
+        <span>🦋</span>
+        <span>6上進階秘笈：蝴蝶法算式魔法教室</span>
+      </div>
+      <span class="bf6-badge">🎬 可愛動畫解說 × 除法＆比大小雙通殺</span>
+    </div>
+
+    <div class="bf6-rules">
+      <div class="bf6-rule-box div-mode">
+        <span class="bf6-rule-tag">秘技 ① 異分母分數除法（交叉相乘）</span>
+        <div style="font-weight:800; color:#0369A1; font-size:15.5px; margin-bottom:4px;">左翅膀當分子，右翅膀當分母！</div>
+        <div style="font-size:13.8px; color:#334155; line-height:1.6;">
+          計算 <b>a/b ÷ c/d</b> 時，畫出蝴蝶翅膀：<br>
+          • <b style="color:#EA580C;">左翅膀 (a × d)</b> → 寫在<b>新分子</b><br>
+          • <b style="color:#0284C7;">右翅膀 (b × c)</b> → 寫在<b>新分母</b><br>
+          最後記得約分成為最簡分數！（其實就是顛倒相乘的秒記版！）
+        </div>
+      </div>
+
+      <div class="bf6-rule-box">
+        <span class="bf6-rule-tag">秘技 ② 異分母分數比大小</span>
+        <div style="font-weight:800; color:#C2410C; font-size:15.5px; margin-bottom:4px;">交叉相乘寫在觸角上，比觸角大小！</div>
+        <div style="font-size:13.8px; color:#334155; line-height:1.6;">
+          比較 <b>a/b</b> 與 <b>c/d</b> 大小時：<br>
+          • <b style="color:#EA580C;">左翅膀 (a × d)</b> → 寫在<b>左觸角</b><br>
+          • <b style="color:#0284C7;">右翅膀 (c × b)</b> → 寫在<b>右觸角</b><br>
+          哪邊觸角數字大，那邊分數就大；一樣大就是 <b>＝</b>！
+        </div>
+      </div>
+    </div>
+
+    <!-- 動畫模式切換 -->
+    <div class="bf6-mode-tabs">
+      <button class="bf6-mode-btn active" id="bf6ModeDivBtn" onclick="switchBf6Mode('div')">➗ 動畫模式 A：蝴蝶法算分數除法</button>
+      <button class="bf6-mode-btn" id="bf6ModeCmpBtn" onclick="switchBf6Mode('cmp')">⚖️ 動畫模式 B：蝴蝶法分數比大小</button>
+    </div>
+
+    <div class="bf6-presets" id="bf6PresetsRow"></div>
+
+    <!-- 可愛動畫銀幕 -->
+    <div class="bf6-screen">
+      <div class="bf6-screen-top">
+        <span>🎬 小蝶老師 × 披薩大廚 蝴蝶法動畫劇場</span>
+        <span id="bf6SceneLabel">第 1 / 5 幕：題目登場</span>
+      </div>
+      <div class="bf6-svg-wrap">
+        <svg id="bf6VideoSvg" viewBox="0 0 740 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六年級蝴蝶法分數除法與比大小可愛動畫解說"></svg>
+      </div>
+      <div class="bf6-subbar">
+        <span style="font-size:1.4rem;">🦋</span>
+        <span id="bf6SubText">嗨！我是小蝶老師！按下「▶ 播放動畫」，看看蝴蝶翅膀怎麼同時搞定「分數除法」和「分數比大小」！</span>
+      </div>
+      <div class="bf6-progress-track">
+        <div class="bf6-progress-fill" id="bf6ProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="bf6-controls">
+      <button class="bf6-ctrl-btn primary" id="bf6PlayBtn" onclick="toggleBf6Play()">▶ 播放動畫</button>
+      <button class="bf6-ctrl-btn" onclick="stepBf6(-1)">⏮ 上一步</button>
+      <button class="bf6-ctrl-btn" onclick="stepBf6(1)">⏭ 下一步</button>
+      <button class="bf6-ctrl-btn" onclick="replayBf6()">🔄 從頭重播</button>
+      <button class="bf6-ctrl-btn voice-on" id="bf6VoiceBtn" onclick="toggleBf6Voice()">🔊 語音旁白：開</button>
+    </div>
+
+    <!-- 實驗機 + 快閃練習 -->
+    <div class="bf6-lab-grid">
+      <div class="bf6-lab-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="color:var(--kitchen-red); font-size:16px;">🧪 蝴蝶法算式實驗機</strong>
+          <button class="bf6-preset-btn active" id="bf6LabOpToggle" onclick="toggleBf6LabOp()">目前：除法 (÷)</button>
+        </div>
+        <div class="bf6-stepper-row">
+          <div class="bf6-frac-box">
+            <div class="bf6-step-ctrl">
+              <button class="bf6-mini-btn" onclick="adjBf6Lab('n1',-1)">−</button>
+              <span class="bf6-step-val" id="bf6LabN1">2</span>
+              <button class="bf6-mini-btn" onclick="adjBf6Lab('n1',1)">+</button>
+            </div>
+            <div class="bf6-line"></div>
+            <div class="bf6-step-ctrl">
+              <button class="bf6-mini-btn" onclick="adjBf6Lab('d1',-1)">−</button>
+              <span class="bf6-step-val" id="bf6LabD1">3</span>
+              <button class="bf6-mini-btn" onclick="adjBf6Lab('d1',1)">+</button>
+            </div>
+          </div>
+          <div id="bf6LabMidSign" style="font-size:1.9rem; font-weight:900; color:var(--kitchen-red);">÷</div>
+          <div class="bf6-frac-box right">
+            <div class="bf6-step-ctrl">
+              <button class="bf6-mini-btn" onclick="adjBf6Lab('n2',-1)">−</button>
+              <span class="bf6-step-val" id="bf6LabN2">4</span>
+              <button class="bf6-mini-btn" onclick="adjBf6Lab('n2',1)">+</button>
+            </div>
+            <div class="bf6-line"></div>
+            <div class="bf6-step-ctrl">
+              <button class="bf6-mini-btn" onclick="adjBf6Lab('d2',-1)">−</button>
+              <span class="bf6-step-val" id="bf6LabD2">5</span>
+              <button class="bf6-mini-btn" onclick="adjBf6Lab('d2',1)">+</button>
+            </div>
+          </div>
+        </div>
+        <div id="bf6LabOut" style="background:#FFF7ED; border:2px dashed #FB923C; border-radius:12px; padding:10px 12px; font-size:13.8px; line-height:1.65; color:#334155;"></div>
+      </div>
+
+      <div class="bf6-lab-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="color:var(--kitchen-red); font-size:16px;">⚡ 蝴蝶法快閃練習</strong>
+          <span style="font-size:12.5px; font-weight:800; color:#C2410C; background:#FFEDD5; padding:3px 9px; border-radius:999px;">
+            得分 <span id="bf6QScore">0</span>｜連勝 <span id="bf6QStreak">0</span>
+          </span>
+        </div>
+        <div id="bf6QTag" style="font-size:12px; font-weight:800; color:#0369A1; margin-bottom:4px;"></div>
+        <div id="bf6QPrompt" style="font-size:17px; font-weight:900; color:var(--ink); background:#FFFDF5; border:2px solid var(--parchment-dark); border-radius:12px; padding:10px; text-align:center;"></div>
+        <div class="bf6-quiz-opts" id="bf6QOpts"></div>
+        <div id="bf6QFb" style="font-size:13.2px; line-height:1.55; color:#334155; background:#F8FAFC; border-radius:10px; padding:8px 10px; min-height:54px;"></div>
+        <div style="text-align:center; margin-top:8px;">
+          <button class="bf6-ctrl-btn primary" id="bf6QNextBtn" onclick="nextBf6Quiz()" style="display:none;">下一題 ➡</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="footer-note">💡 提示：作業簿所有題型均已列出選項，點擊即可完成做題！👨‍🍳<br><span style="font-size:12.5px;opacity:0.85;display:inline-block;margin-top:4px;">📱 支援 iPad / 平板、手機與電腦 ｜ 專為觸控操作最佳化</span></div>
 </div>
@@ -1190,7 +1609,8 @@ const GLOSSARY = [
   { key:'reciprocal', title:'倒數 (上下顛倒)', def:'把一個分數的分子和分母位置對調，得到的新分數就是它的倒數。例如 3/5 的倒數是 5/3。除以一個分數就等於乘以它的倒數！' },
   { key:'sameDenom', title:'同分母除法', def:'分母相同的分數相除，分母會互相抵消，直接等於「分子除以分子」。例如 (8/9) ÷ (2/9) = 8 ÷ 2 = 4。' },
   { key:'diffDenom', title:'異分母分數除法', def:'分母不同的分數相除時，可以先通分再算，或者直接使用黃金法則：「除號變乘號，除數顛倒成倒數」。' },
-  { key:'quotientRule', title:'被除數、除數和商的關係', def:'當除數 > 1 時，商 < 被除數；當除數 < 1 時，商 > 被除數；當除數 = 1 時，商 = 被除數。' }
+  { key:'quotientRule', title:'被除數、除數和商的關係', def:'當除數 > 1 時，商 < 被除數；當除數 < 1 時，商 > 被除數；當除數 = 1 時，商 = 被除數。' },
+  { key:'butterfly', title:'蝴蝶法（交叉相乘）', def:'畫出左右兩片蝴蝶翅膀交叉相乘！算「異分母比大小」時，左翅 (左分子×右分母) 與右翅 (右分子×左分母) 寫在觸角上比大小；算「異分母除法」時，左翅直接當新分子、右翅直接當新分母，再約分即可！' }
 ];
 
 function term(key, label){
@@ -1937,6 +2357,385 @@ function resetFracWbQuiz() {
 }
 
 goto('intro');
+
+/* ================= 🦋 6上蝴蝶法動畫劇場、實驗機與快閃練習 ================= */
+const BF6_EXAMPLES = {
+  div: [
+    { n1: 2, d1: 3, n2: 4, d2: 5, label: '2/3 ÷ 4/5' },
+    { n1: 3, d1: 4, n2: 2, d2: 5, label: '3/4 ÷ 2/5' },
+    { n1: 5, d1: 6, n2: 5, d2: 8, label: '5/6 ÷ 5/8' }
+  ],
+  cmp: [
+    { n1: 5, d1: 6, n2: 7, d2: 8, label: '5/6 vs 7/8' },
+    { n1: 3, d1: 4, n2: 5, d2: 7, label: '3/4 vs 5/7' },
+    { n1: 4, d1: 6, n2: 6, d2: 9, label: '4/6 vs 6/9' }
+  ]
+};
+
+let bf6Mode = 'div';
+let bf6ExIdx = 0;
+let bf6Step = 0;
+let bf6Playing = false;
+let bf6Timer = null;
+let bf6VoiceOn = true;
+
+function bf6Gcd(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  while (b !== 0) { const t = b; b = a % b; a = t; }
+  return a || 1;
+}
+
+function bf6FormatFrac(num, den) {
+  const g = bf6Gcd(num, den);
+  const sn = num / g;
+  const sd = den / g;
+  if (sd === 1) return `${sn}`;
+  if (sn > sd) {
+    const whole = Math.floor(sn / sd);
+    const rem = sn % sd;
+    return `${sn}/${sd}（＝ ${whole}又${rem}/${sd}）`;
+  }
+  return `${sn}/${sd}`;
+}
+
+function bf6Speak(text) {
+  if (!bf6VoiceOn || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-TW';
+    u.rate = 1.05;
+    u.pitch = 1.12;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function renderBf6Presets() {
+  const row = document.getElementById('bf6PresetsRow');
+  if (!row) return;
+  row.innerHTML = BF6_EXAMPLES[bf6Mode].map((ex, i) => `
+    <button class="bf6-preset-btn ${i === bf6ExIdx ? 'active' : ''}" onclick="selectBf6Example(${i})">
+      ${bf6Mode === 'div' ? '➗' : '⚖️'} 範例 ${i + 1}：${ex.label}
+    </button>
+  `).join('');
+}
+
+function switchBf6Mode(mode) {
+  stopBf6Play();
+  bf6Mode = mode;
+  bf6ExIdx = 0;
+  bf6Step = 0;
+  document.getElementById('bf6ModeDivBtn').classList.toggle('active', mode === 'div');
+  document.getElementById('bf6ModeCmpBtn').classList.toggle('active', mode === 'cmp');
+  renderBf6Presets();
+  renderBf6Scene(false);
+  playSound('click');
+}
+
+function selectBf6Example(idx) {
+  stopBf6Play();
+  bf6ExIdx = idx;
+  bf6Step = 0;
+  renderBf6Presets();
+  renderBf6Scene(false);
+  playSound('click');
+}
+
+function renderBf6Scene(shouldSpeak = false) {
+  const ex = BF6_EXAMPLES[bf6Mode][bf6ExIdx];
+  const svg = document.getElementById('bf6VideoSvg');
+  if (!svg) return;
+
+  const leftProd = ex.n1 * ex.d2;
+  const rightProd = ex.d1 * ex.n2;
+  const cmpSym = leftProd > rightProd ? '＞' : (leftProd < rightProd ? '＜' : '＝');
+  const cmpWord = leftProd > rightProd ? '大於' : (leftProd < rightProd ? '小於' : '等於');
+  const reduced = bf6FormatFrac(leftProd, rightProd);
+
+  const sceneTitles = bf6Mode === 'div'
+    ? ['第 1 / 5 幕：異分母除法登場', '第 2 / 5 幕：左翅膀當新分子', '第 3 / 5 幕：右翅膀當新分母', '第 4 / 5 幕：組合成答案分數', '第 5 / 5 幕：約成最簡分數']
+    : ['第 1 / 5 幕：比大小題目登場', '第 2 / 5 幕：左翅膀算左觸角', '第 3 / 5 幕：右翅膀算右觸角', '第 4 / 5 幕：觸角數字大 PK', '第 5 / 5 幕：結論與口訣總結'];
+
+  let sub = '';
+  if (bf6Mode === 'div') {
+    if (bf6Step === 0) sub = `來算 ${ex.n1}/${ex.d1} 除以 ${ex.n2}/${ex.d2}！用蝴蝶法交叉相乘，不用怕倒數搞混囉！`;
+    else if (bf6Step === 1) sub = `第一步：畫橘色左翅膀！左上分子 ${ex.n1} × 右下分母 ${ex.d2} ＝ ${leftProd}，放到「新分子」上面！`;
+    else if (bf6Step === 2) sub = `第二步：畫藍色右翅膀！左下分母 ${ex.d1} × 右上分子 ${ex.n2} ＝ ${rightProd}，放到「新分母」下面！`;
+    else if (bf6Step === 3) sub = `第三步：組合起來就是 ${leftProd}/${rightProd}！這和「除數顛倒相乘」結果一模一樣！`;
+    else sub = `第四步：最後檢查約分！${leftProd}/${rightProd} 約成最簡分數是 ${reduced}，大廚完美出菜！`;
+  } else {
+    if (bf6Step === 0) sub = `比看看 ${ex.n1}/${ex.d1} 和 ${ex.n2}/${ex.d2} 誰比較大？立刻召喚蝴蝶翅膀！`;
+    else if (bf6Step === 1) sub = `第一步：畫橘色左翅膀！左分子 ${ex.n1} × 右分母 ${ex.d2} ＝ ${leftProd}，寫在左邊觸角！`;
+    else if (bf6Step === 2) sub = `第二步：畫藍色右翅膀！右分子 ${ex.n2} × 左分母 ${ex.d1} ＝ ${rightProd}，寫在右邊觸角！`;
+    else if (bf6Step === 3) sub = `第三步：比看看觸角大小！左邊 ${leftProd} ${cmpWord} 右邊 ${rightProd}，中間填「${cmpSym}」！`;
+    else sub = `搞定！因為 ${leftProd} ${cmpSym} ${rightProd}，所以 ${ex.n1}/${ex.d1} ${cmpSym} ${ex.n2}/${ex.d2}！是不是超快？`;
+  }
+
+  const showL = bf6Step >= 1;
+  const showR = bf6Step >= 2;
+  const showRes = bf6Step >= 3;
+  const showFinal = bf6Step >= 4;
+
+  const mascotLeft = `
+    <g transform="translate(74, 92)"><g class="bf6-mascot">
+      <ellipse cx="-22" cy="-6" rx="20" ry="14" transform="rotate(-24 -22 -6)" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/>
+      <ellipse cx="22" cy="-6" rx="20" ry="14" transform="rotate(24 22 -6)" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="17" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5"/>
+      <circle cx="-5.5" cy="-2" r="2.6" fill="#1C1917"/>
+      <circle cx="5.5" cy="-2" r="2.6" fill="#1C1917"/>
+      <path d="M -5 5 Q 0 10 5 5" fill="none" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="-36" y="28" width="72" height="22" rx="11" fill="#EA580C"/>
+      <text x="0" y="43" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">小蝶老師</text>
+    </g></g>
+  `;
+
+  const mascotRight = `
+    <g transform="translate(666, 92)">
+      <circle cx="0" cy="4" r="22" fill="#FFEDD5" stroke="#9A3412" stroke-width="2.5"/>
+      <path d="M -18 -12 C -24 -28, -6 -34, 0 -24 C 6 -34, 24 -28, 18 -12 Z" fill="#FFFFFF" stroke="#9A3412" stroke-width="2"/>
+      <circle cx="-7" cy="2" r="2.6" fill="#1C1917"/>
+      <circle cx="7" cy="2" r="2.6" fill="#1C1917"/>
+      <path d="M -5 10 Q 0 15 5 10" fill="none" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="-36" y="30" width="72" height="22" rx="11" fill="#0284C7"/>
+      <text x="0" y="45" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">披薩大廚</text>
+    </g>
+  `;
+
+  const midOp = bf6Mode === 'div' ? '÷' : (showRes ? cmpSym : '？');
+
+  const leftWing = showL ? `
+    <g>
+      <ellipse cx="370" cy="175" rx="126" ry="38" transform="rotate(24 370 175)" fill="rgba(251,146,60,0.24)" stroke="#EA580C" stroke-width="4" stroke-dasharray="${bf6Step===1?'9 6':'none'}"/>
+      <path d="M 314 106 Q 284 78 256 68" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="236" cy="62" r="25" fill="#EA580C"/>
+      <text x="236" y="70" text-anchor="middle" fill="#FFF" font-size="22" font-weight="900" font-family="Fredoka,sans-serif">${leftProd}</text>
+      <rect x="134" y="92" width="136" height="26" rx="13" fill="#FFEDD5" stroke="#FB923C" stroke-width="2"/>
+      <text x="202" y="110" text-anchor="middle" fill="#9A3412" font-size="12.5" font-weight="800">${bf6Mode==='div'?'新分子':'左觸角'} ${ex.n1}×${ex.d2}=${leftProd}</text>
+    </g>
+  ` : '';
+
+  const rightWing = showR ? `
+    <g>
+      <ellipse cx="370" cy="175" rx="126" ry="38" transform="rotate(-24 370 175)" fill="rgba(56,189,248,0.24)" stroke="#0284C7" stroke-width="4" stroke-dasharray="${bf6Step===2?'9 6':'none'}"/>
+      <path d="M 426 106 Q 456 78 484 68" fill="none" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="504" cy="62" r="25" fill="#0284C7"/>
+      <text x="504" y="70" text-anchor="middle" fill="#FFF" font-size="22" font-weight="900" font-family="Fredoka,sans-serif">${rightProd}</text>
+      <rect x="470" y="92" width="136" height="26" rx="13" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2"/>
+      <text x="538" y="110" text-anchor="middle" fill="#075985" font-size="12.5" font-weight="800">${bf6Mode==='div'?'新分母':'右觸角'} ${ex.d1}×${ex.n2}=${rightProd}</text>
+    </g>
+  ` : '';
+
+  let bottomBanner = '';
+  if (showRes) {
+    const resText = bf6Mode === 'div'
+      ? (showFinal ? `最簡答案：${leftProd}/${rightProd} ＝ ${reduced}` : `組合結果：${leftProd} / ${rightProd}`)
+      : `結論：${ex.n1}/${ex.d1}  ${cmpSym}  ${ex.n2}/${ex.d2}（${leftProd} ${cmpSym} ${rightProd}）`;
+    bottomBanner = `
+      <rect x="190" y="264" width="360" height="44" rx="22" fill="${showFinal ? '#16A34A' : '#EA580C'}" stroke="#FEF3C7" stroke-width="3"/>
+      <text x="370" y="292" text-anchor="middle" fill="#FFF" font-size="18.5" font-weight="900">${resText}</text>
+    `;
+  }
+
+  svg.innerHTML = `
+    <rect x="0" y="0" width="740" height="330" fill="#FFFDF7"/>
+    <rect x="155" y="16" width="430" height="298" rx="20" fill="#FFFFFF" stroke="#FED7AA" stroke-width="3"/>
+    ${mascotLeft}
+    ${mascotRight}
+    ${leftWing}
+    ${rightWing}
+    <circle cx="370" cy="175" r="24" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+    <text x="370" y="185" text-anchor="middle" fill="#B45309" font-size="26" font-weight="900">${midOp}</text>
+
+    <text x="285" y="154" text-anchor="middle" fill="#C2410C" font-size="40" font-weight="900" font-family="Fredoka,sans-serif">${ex.n1}</text>
+    <line x1="255" y1="170" x2="315" y2="170" stroke="#1C1917" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="285" y="216" text-anchor="middle" fill="#C2410C" font-size="40" font-weight="900" font-family="Fredoka,sans-serif">${ex.d1}</text>
+
+    <text x="455" y="154" text-anchor="middle" fill="#0369A1" font-size="40" font-weight="900" font-family="Fredoka,sans-serif">${ex.n2}</text>
+    <line x1="425" y1="170" x2="485" y2="170" stroke="#1C1917" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="455" y="216" text-anchor="middle" fill="#0369A1" font-size="40" font-weight="900" font-family="Fredoka,sans-serif">${ex.d2}</text>
+
+    ${bottomBanner}
+  `;
+
+  document.getElementById('bf6SceneLabel').textContent = sceneTitles[bf6Step];
+  document.getElementById('bf6SubText').textContent = sub;
+  document.getElementById('bf6ProgressFill').style.width = `${(bf6Step + 1) * 20}%`;
+  if (shouldSpeak) bf6Speak(sub);
+}
+
+function stopBf6Play() {
+  bf6Playing = false;
+  if (bf6Timer) { clearInterval(bf6Timer); bf6Timer = null; }
+  const btn = document.getElementById('bf6PlayBtn');
+  if (btn) btn.textContent = '▶ 播放動畫';
+}
+
+function toggleBf6Play() {
+  if (bf6Playing) {
+    stopBf6Play();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    return;
+  }
+  if (bf6Step >= 4) bf6Step = 0;
+  bf6Playing = true;
+  document.getElementById('bf6PlayBtn').textContent = '⏸ 暫停動畫';
+  renderBf6Scene(true);
+  bf6Timer = setInterval(() => {
+    if (bf6Step < 4) {
+      bf6Step++;
+      renderBf6Scene(true);
+      if (bf6Step === 4) {
+        playSound('correct');
+        stopBf6Play();
+      }
+    } else {
+      stopBf6Play();
+    }
+  }, 3600);
+}
+
+function stepBf6(delta) {
+  stopBf6Play();
+  bf6Step = Math.max(0, Math.min(4, bf6Step + delta));
+  renderBf6Scene(true);
+}
+
+function replayBf6() {
+  stopBf6Play();
+  bf6Step = 0;
+  toggleBf6Play();
+}
+
+function toggleBf6Voice() {
+  bf6VoiceOn = !bf6VoiceOn;
+  const btn = document.getElementById('bf6VoiceBtn');
+  btn.classList.toggle('voice-on', bf6VoiceOn);
+  btn.textContent = bf6VoiceOn ? '🔊 語音旁白：開' : '🔇 語音旁白：關';
+  if (!bf6VoiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+// 6上蝴蝶法實驗機
+const bf6Lab = { n1: 2, d1: 3, n2: 4, d2: 5, op: 'div' };
+
+function toggleBf6LabOp() {
+  bf6Lab.op = bf6Lab.op === 'div' ? 'cmp' : 'div';
+  document.getElementById('bf6LabOpToggle').textContent = bf6Lab.op === 'div' ? '目前：除法 (÷)' : '目前：比大小 (vs)';
+  renderBf6Lab();
+}
+
+function adjBf6Lab(key, delta) {
+  if (key === 'd1' || key === 'd2') {
+    bf6Lab[key] = Math.max(2, Math.min(12, bf6Lab[key] + delta));
+  } else {
+    bf6Lab[key] = Math.max(1, Math.min(12, bf6Lab[key] + delta));
+  }
+  renderBf6Lab();
+}
+
+function renderBf6Lab() {
+  const { n1, d1, n2, d2, op } = bf6Lab;
+  const L = n1 * d2;
+  const R = d1 * n2;
+  const sym = L > R ? '＞' : (L < R ? '＜' : '＝');
+  document.getElementById('bf6LabN1').textContent = n1;
+  document.getElementById('bf6LabD1').textContent = d1;
+  document.getElementById('bf6LabN2').textContent = n2;
+  document.getElementById('bf6LabD2').textContent = d2;
+  document.getElementById('bf6LabMidSign').textContent = op === 'div' ? '÷' : sym;
+
+  const out = document.getElementById('bf6LabOut');
+  if (op === 'div') {
+    out.innerHTML = `
+      🧡 左翅膀（新分子）：${n1} × ${d2} ＝ <b>${L}</b><br>
+      💙 右翅膀（新分母）：${d1} × ${n2} ＝ <b>${R}</b><br>
+      ✅ 結果：<b>${n1}/${d1} ÷ ${n2}/${d2} ＝ ${L}/${R} ＝ ${bf6FormatFrac(L, R)}</b>
+    `;
+  } else {
+    out.innerHTML = `
+      🧡 左觸角：${n1} × ${d2} ＝ <b>${L}</b>　vs　💙 右觸角：${n2} × ${d1} ＝ <b>${R}</b><br>
+      ✅ 結果：因為 ${L} ${sym} ${R}，所以 <b>${n1}/${d1} ${sym} ${n2}/${d2}</b>！
+    `;
+  }
+}
+
+// 6上蝴蝶法快閃練習（16 題不重複 Deck Queue）
+const BF6_QUIZ_POOL = [
+  { tag: '➗ 蝴蝶法除法', q: '用蝴蝶法計算 2/3 ÷ 4/5 ＝ ？', opts: ['5/6', '8/15', '6/5', '3/4'], ans: '5/6', exp: '左翅膀 2×5=10 當分子，右翅膀 3×4=12 當分母，10/12 約分為 5/6！' },
+  { tag: '➗ 蝴蝶法除法', q: '用蝴蝶法計算 3/4 ÷ 2/5 ＝ ？', opts: ['15/8', '6/20', '8/15', '5/8'], ans: '15/8', exp: '左翅膀 3×5=15 當分子，右翅膀 4×2=8 當分母，結果是 15/8（1又7/8）！' },
+  { tag: '➗ 蝴蝶法除法', q: '用蝴蝶法計算 5/6 ÷ 5/8 ＝ ？', opts: ['4/3', '3/4', '25/48', '1/2'], ans: '4/3', exp: '左翅膀 5×8=40 當分子，右翅膀 6×5=30 當分母，40/30 約分為 4/3！' },
+  { tag: '➗ 蝴蝶法除法', q: '用蝴蝶法計算 1/2 ÷ 3/4 ＝ ？', opts: ['2/3', '3/8', '3/2', '1/3'], ans: '2/3', exp: '左翅膀 1×4=4 當分子，右翅膀 2×3=6 當分母，4/6 約分為 2/3！' },
+  { tag: '➗ 蝴蝶法除法', q: '用蝴蝶法計算 4/7 ÷ 2/3 ＝ ？', opts: ['6/7', '8/21', '7/6', '3/7'], ans: '6/7', exp: '左翅膀 4×3=12 當分子，右翅膀 7×2=14 當分母，12/14 約分為 6/7！' },
+  { tag: '➗ 蝴蝶法除法', q: '用蝴蝶法計算 3/5 ÷ 9/10 ＝ ？', opts: ['2/3', '27/50', '3/2', '1/3'], ans: '2/3', exp: '左翅膀 3×10=30 當分子，右翅膀 5×9=45 當分母，30/45 約分為 2/3！' },
+  { tag: '⚖️ 蝴蝶法比大小', q: '用蝴蝶法比較 5/6 和 7/8 的大小：', opts: ['5/6 ＜ 7/8', '5/6 ＞ 7/8', '5/6 ＝ 7/8', '無法比較'], ans: '5/6 ＜ 7/8', exp: '左觸角 5×8=40，右觸角 7×6=42，因為 40 ＜ 42，所以 5/6 ＜ 7/8！' },
+  { tag: '⚖️ 蝴蝶法比大小', q: '用蝴蝶法比較 3/4 和 5/7 的大小：', opts: ['3/4 ＞ 5/7', '3/4 ＜ 5/7', '3/4 ＝ 5/7', '無法比較'], ans: '3/4 ＞ 5/7', exp: '左觸角 3×7=21，右觸角 5×4=20，因為 21 ＞ 20，所以 3/4 ＞ 5/7！' },
+  { tag: '⚖️ 蝴蝶法比大小', q: '用蝴蝶法比較 4/6 和 6/9 的大小：', opts: ['4/6 ＝ 6/9', '4/6 ＞ 6/9', '4/6 ＜ 6/9', '無法比較'], ans: '4/6 ＝ 6/9', exp: '左觸角 4×9=36，右觸角 6×6=36，兩邊觸角一樣大，所以相等！' },
+  { tag: '⚖️ 蝴蝶法比大小', q: '用蝴蝶法比較 7/9 和 4/5 的大小：', opts: ['7/9 ＜ 4/5', '7/9 ＞ 4/5', '7/9 ＝ 4/5', '無法比較'], ans: '7/9 ＜ 4/5', exp: '左觸角 7×5=35，右觸角 4×9=36，因為 35 ＜ 36，所以 7/9 ＜ 4/5！' },
+  { tag: '➗ 蝴蝶法除法', q: '用蝴蝶法計算 2/5 ÷ 4/15 ＝ ？', opts: ['3/2', '2/3', '8/75', '5/6'], ans: '3/2', exp: '左翅膀 2×15=30 當分子，右翅膀 5×4=20 當分母，30/20 約分為 3/2！' },
+  { tag: '⚖️ 蝴蝶法比大小', q: '用蝴蝶法比較 5/8 和 8/13 的大小：', opts: ['5/8 ＞ 8/13', '5/8 ＜ 8/13', '5/8 ＝ 8/13', '無法比較'], ans: '5/8 ＞ 8/13', exp: '左觸角 5×13=65，右觸角 8×8=64，因為 65 ＞ 64，所以 5/8 ＞ 8/13！' }
+];
+
+let bf6QDeck = [];
+let bf6QCurr = null;
+let bf6QDone = false;
+let bf6QScore = 0;
+let bf6QStreak = 0;
+
+function nextBf6Quiz() {
+  if (bf6QDeck.length === 0) {
+    bf6QDeck = [...BF6_QUIZ_POOL];
+    for (let i = bf6QDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [bf6QDeck[i], bf6QDeck[j]] = [bf6QDeck[j], bf6QDeck[i]];
+    }
+  }
+  bf6QCurr = bf6QDeck.pop();
+  bf6QDone = false;
+
+  document.getElementById('bf6QTag').textContent = bf6QCurr.tag;
+  document.getElementById('bf6QPrompt').textContent = bf6QCurr.q;
+  document.getElementById('bf6QFb').textContent = '🦋 用蝴蝶法交叉相乘算算看，點選一個答案！';
+  document.getElementById('bf6QNextBtn').style.display = 'none';
+
+  const opts = [...bf6QCurr.opts];
+  for (let i = opts.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [opts[i], opts[j]] = [opts[j], opts[i]];
+  }
+  const box = document.getElementById('bf6QOpts');
+  box.innerHTML = opts.map(o => `<button class="bf6-qbtn" data-val="${o}" onclick="answerBf6Quiz(this)">${o}</button>`).join('');
+}
+
+function answerBf6Quiz(btn) {
+  if (bf6QDone || !bf6QCurr) return;
+  bf6QDone = true;
+  const val = btn.dataset.val;
+  const isOk = val === bf6QCurr.ans;
+  const allBtns = document.querySelectorAll('#bf6QOpts .bf6-qbtn');
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.val === bf6QCurr.ans) b.classList.add('ok');
+    if (b === btn && !isOk) b.classList.add('bad');
+  });
+
+  if (isOk) {
+    bf6QStreak++;
+    bf6QScore += 10 + bf6QStreak * 5;
+    playSound('correct');
+    document.getElementById('bf6QFb').innerHTML = `🎉 <b style="color:#15803D;">答對了！</b>${bf6QCurr.exp}`;
+  } else {
+    bf6QStreak = 0;
+    playSound('wrong');
+    document.getElementById('bf6QFb').innerHTML = `💡 <b style="color:#B91C1C;">正解是 ${bf6QCurr.ans}！</b>${bf6QCurr.exp}`;
+  }
+  document.getElementById('bf6QScore').textContent = bf6QScore;
+  document.getElementById('bf6QStreak').textContent = bf6QStreak;
+  document.getElementById('bf6QNextBtn').style.display = 'inline-block';
+}
+
+renderBf6Presets();
+renderBf6Scene(false);
+renderBf6Lab();
+nextBf6Quiz();
 
 // ── 通用現代化彈窗 (CastleModal) ──
 function showCastleModal(title, messageHtml, icon = '🎉', onClose = null) {

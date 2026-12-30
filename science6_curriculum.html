@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>6上自然科學 115上康軒全冊探險城堡 (第1~4單元) | 學習城堡</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="description" content="115上國小康軒自然科學六年級上學期全冊互動城堡！完整涵蓋探索天氣的變化、水溶液（LED導電／石蕊／蝶豆花）、動物大解密（運動／呼吸／仿生）、電磁作用4大單元12活動、4座互動實驗室、36題快答街機與60題真題！">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="study-castle-ui.css">
+<script src="study-castle-ui.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+<style>
+  :root {
+    --primary: #0284C7;
+    --primary-light: #38BDF8;
+    --primary-dark: #0369A1;
+    --secondary: #4F46E5;
+    --accent: #10B981;
+    --bg-gradient: linear-gradient(135deg, #F0F9FF 0%, #EEF2FF 55%, #ECFDF5 100%);
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --border-color: #BAE6FD;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --shadow-card: 0 12px 28px -6px rgba(2, 132, 199, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+
+  .top-navbar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-left, .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .back-btn {
+    text-decoration: none;
+    background: #F1F5F9;
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.92rem;
+    border: 1.5px solid #CBD5E1;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .back-btn:hover { background: #E2E8F0; transform: translateX(-2px); }
+  .nav-brand {
+    font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-tag {
+    background: #E0F2FE;
+    color: var(--primary-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    border: 1px solid #7DD3FC;
+  }
+  .stat-pill {
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    color: #92400E;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-icon {
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+
+  .hero-banner {
+    margin: 20px auto 16px;
+    background: linear-gradient(135deg, #1E3A8A 0%, #0284C7 55%, #0D9488 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 28px 26px;
+    box-shadow: 0 14px 32px rgba(2, 132, 199, 0.25);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .hero-content { max-width: 630px; }
+  .hero-content h1 { font-size: clamp(1.55rem, 3.8vw, 2.15rem); font-weight: 900; margin-bottom: 8px; }
+  .hero-content p { font-size: 1rem; color: #E0F2FE; line-height: 1.6; }
+  .hero-mascot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    padding: 12px 16px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    max-width: 340px;
+  }
+  .mascot-svg { width: 66px; height: 66px; flex-shrink: 0; animation: floatMascot 3s ease-in-out infinite; }
+  @keyframes floatMascot { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+  .mascot-bubble { font-size: 0.9rem; font-weight: 700; color: #FFFFFF; line-height: 1.45; }
+
+  /* 街機快答區塊 */
+  .arcade-box {
+    margin: 16px auto 20px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+    border: 3px solid #38BDF8;
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    color: #FFFFFF;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.3);
+  }
+  .arcade-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .arcade-title { font-size: 1.25rem; font-weight: 900; color: #7DD3FC; display: flex; align-items: center; gap: 8px; }
+  .arcade-stage {
+    background: rgba(15, 23, 42, 0.65);
+    border: 2px dashed #38BDF8;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+  }
+  .arcade-q { font-size: 1.12rem; font-weight: 800; color: #FEF08A; margin-bottom: 14px; line-height: 1.55; }
+  .arcade-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .btn-arcade {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border: 2px solid rgba(125, 211, 252, 0.5);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: inherit;
+  }
+  .btn-arcade:hover { background: rgba(56, 189, 248, 0.25); transform: translateY(-2px); }
+
+  /* 單元導覽頁籤 */
+  .unit-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .unit-tab {
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 11px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .unit-tab:hover { border-color: var(--primary-light); transform: translateY(-2px); }
+  .unit-tab.active {
+    background: #F0F9FF;
+    border-color: var(--primary);
+    box-shadow: 0 5px 14px rgba(2, 132, 199, 0.18);
+  }
+  .unit-tab-num { display: block; font-size: 0.74rem; font-weight: 800; color: var(--primary-dark); }
+  .unit-tab-title { display: block; font-size: 0.88rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
+
+  .section-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 22px;
+    animation: fadeIn 0.28s ease;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #E0F2FE;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .card-title { font-size: 1.38rem; font-weight: 900; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
+
+  .topic-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
+  .topic-card {
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-left: 6px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .topic-card h3 { font-size: 1.1rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; }
+  .topic-summary { font-size: 0.96rem; color: #334155; margin-bottom: 10px; }
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .kp-list li {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    color: #1E293B;
+  }
+
+  /* 互動實驗室 */
+  .lab-box {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+    border: 2px dashed #38BDF8;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .lab-title { font-size: 1.18rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .lab-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px; }
+  .lab-btn-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .lab-btn {
+    background: #FFFFFF;
+    border: 2px solid #7DD3FC;
+    color: #0369A1;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.16s;
+    font-family: inherit;
+  }
+  .lab-btn:hover, .lab-btn.active { background: #0284C7; color: #FFFFFF; border-color: #0369A1; }
+  .lab-stage {
+    background: #FFFFFF;
+    border: 1.5px solid #BAE6FD;
+    border-radius: 14px;
+    padding: 16px;
+    line-height: 1.7;
+  }
+
+  /* 水溶液三合一檢測台 */
+  .sol-meter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .sol-meter-card {
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .led-bulb {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    margin: 6px auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    transition: all 0.3s ease;
+    background: #E2E8F0;
+  }
+  .led-bulb.on {
+    background: #FEF08A;
+    box-shadow: 0 0 22px #FACC15, 0 0 8px #F59E0B;
+  }
+  .litmus-strips {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 8px 0;
+  }
+  .litmus-strip {
+    width: 34px;
+    height: 46px;
+    border-radius: 6px;
+    border: 1.5px solid #475569;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    padding-bottom: 3px;
+    transition: background-color 0.35s ease;
+  }
+  .bf-cup {
+    width: 54px;
+    height: 46px;
+    border: 2.5px solid #475569;
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+    margin: 8px auto;
+    transition: background-color 0.4s ease;
+  }
+
+  /* 電磁鐵控制盤 */
+  .em-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .em-ctrl-card {
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .em-ctrl-card label { display: block; font-weight: 800; font-size: 0.86rem; color: #0369A1; margin-bottom: 6px; }
+  .em-select {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #7DD3FC;
+    font-weight: 700;
+    font-family: inherit;
+    background: #FFFFFF;
+  }
+  .em-visual-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 14px;
+    background: #0F172A;
+    color: #F8FAFC;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+  .em-pole {
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 900;
+    font-size: 1rem;
+  }
+  .em-pole.n { background: #EF4444; }
+  .em-pole.s { background: #2563EB; }
+  .em-pole.off { background: #64748B; }
+
+  /* 名詞卡 */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin: 14px 0 22px;
+  }
+  .vocab-card {
+    background: #EEF2FF;
+    border: 1.5px solid #C7D2FE;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .vocab-word { font-weight: 900; color: #3730A3; font-size: 1rem; margin-bottom: 4px; }
+  .vocab-meaning { font-size: 0.9rem; color: #334155; }
+
+  /* 測驗題目 */
+  .quiz-list { display: flex; flex-direction: column; gap: 14px; }
+  .quiz-item {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px;
+    transition: all 0.2s;
+  }
+  .quiz-item.correct-item { border-color: #10B981; background: #F0FDF4; }
+  .quiz-item.wrong-item { border-color: #F87171; background: #FEF2F2; }
+  .quiz-header { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .quiz-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #E0F2FE;
+    border: 1.5px solid #7DD3FC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+  .quiz-qnum { background: #E2E8F0; color: #334155; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 800; }
+  .quiz-text { font-size: 1.02rem; font-weight: 800; color: #0F172A; margin-top: 5px; }
+  .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .quiz-opt-btn {
+    background: #F8FAFC;
+    border: 2px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 11px 13px;
+    text-align: left;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.16s;
+    font-family: inherit;
+  }
+  .quiz-opt-btn:hover:not(:disabled) { background: #F0F9FF; border-color: var(--primary-light); }
+  .quiz-opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #E0F2FE;
+    color: #0369A1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .quiz-opt-btn.correct-opt { background: #10B981 !important; border-color: #059669 !important; color: #FFFFFF !important; }
+  .quiz-opt-btn.wrong-opt { background: #EF4444 !important; border-color: #DC2626 !important; color: #FFFFFF !important; }
+  .quiz-opt-btn.correct-opt .quiz-opt-letter, .quiz-opt-btn.wrong-opt .quiz-opt-letter { background: rgba(255, 255, 255, 0.3); color: #FFFFFF; }
+  .quiz-explain {
+    display: none;
+    margin-top: 12px;
+    background: #EFF6FF;
+    border-left: 4px solid #3B82F6;
+    border-radius: 0 10px 10px 0;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    color: #1E3A8A;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0284C7, #0369A1);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+
+  @media (max-width: 768px) {
+    .unit-nav { grid-template-columns: repeat(2, 1fr); }
+    .arcade-opts, .quiz-options, .sol-meter-grid { grid-template-columns: 1fr; }
+    .section-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-navbar">
+  <div class="nav-left">
+    <a href="portal.html" class="back-btn">🏰 返回學習城堡</a>
+    <div class="nav-brand">
+      <span>⚡ 6上自然科學探險城堡</span>
+      <span class="badge-tag">115上康軒全冊</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="stat-pill">⭐ 得分：<span id="scoreText">0</span></div>
+    <div class="stat-pill" style="background:#ECFDF5; border-color:#A7F3D0; color:#065F46;">🔥 連擊：<span id="comboText">0</span></div>
+    <button type="button" class="btn-icon" id="soundBtn" onclick="toggleSound()" title="切換音效">🔊</button>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero-banner">
+    <div class="hero-content">
+      <h1>115上 康軒自然科學 6上全冊城堡</h1>
+      <p>完整彙整康軒練習簿、素養校卷與新挑戰測驗卷！涵蓋【探索天氣的變化】、【水溶液】、【動物大解密】、【電磁作用】4 大單元、12 活動、4 座高互動實驗室與 60 題素養真題！</p>
+    </div>
+    <div class="hero-mascot">
+      <div class="mascot-svg" id="heroMascotSvg" aria-hidden="true"></div>
+      <div class="mascot-bubble" id="mascotMsg">嗨！我是電寶科學家 ⚡ 一起挑戰天氣、水溶液、仿生與電磁鐵吧！</div>
+    </div>
+  </section>
+
+  <!-- 全冊快答街機 -->
+  <section class="arcade-box">
+    <div class="arcade-header">
+      <div class="arcade-title"><span>⚡</span><span>自然科學極速解密快答（36 題洗牌不重複）</span></div>
+      <div style="display:flex; gap:10px; font-weight:800; font-size:0.92rem;">
+        <span style="background:rgba(255,255,255,0.14); padding:4px 12px; border-radius:999px;">過關：<span id="arcadeHits" style="color:#34D399;">0</span> 題</span>
+        <span style="background:rgba(255,255,255,0.14); padding:4px 12px; border-radius:999px;">能量：<span id="arcadeScore" style="color:#FBBF24;">0</span></span>
+      </div>
+    </div>
+    <div class="arcade-stage">
+      <div class="arcade-q" id="arcadeQuestion">載入科學任務中...</div>
+      <div class="arcade-opts" id="arcadeOptions"></div>
+    </div>
+  </section>
+
+  <!-- 5 大分頁導覽 -->
+  <nav class="unit-nav" id="unitTabs">
+    <button type="button" class="unit-tab active" onclick="switchTab(0)">
+      <span class="unit-tab-num">第一單元</span>
+      <span class="unit-tab-title">🌦️ 探索天氣變化</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(1)">
+      <span class="unit-tab-num">第二單元</span>
+      <span class="unit-tab-title">🧪 水溶液大解密</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(2)">
+      <span class="unit-tab-num">第三單元</span>
+      <span class="unit-tab-title">🐾 動物大解密</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(3)">
+      <span class="unit-tab-num">第四單元</span>
+      <span class="unit-tab-title">⚡ 電磁作用</span>
+    </button>
+    <button type="button" class="unit-tab" onclick="switchTab(4)">
+      <span class="unit-tab-num">段考模擬</span>
+      <span class="unit-tab-title">🏆 期中／期末考</span>
+    </button>
+  </nav>
+
+  <main id="mainStage"></main>
+</div>
+
+<script>
+const INLINE_CURRICULUM = [{"id": "u1", "title": "第一單元 探索天氣的變化", "icon": "🌦️", "subtitle": "揭開雲霧露霜雨雪雹的水循環奧祕、看懂地面天氣圖與鋒面颱風，並正視全球暖化與碳／水足跡！", "labType": "weather", "topics": [{"name": "活動 1-1：什麼是天氣變化的主角", "summary": "水的三態變化與「水循環」是天氣變化的主角。水蒸氣遇冷凝結或凝華形成雲、霧、露、霜，掉落地面則形成雨、雪或冰雹；海洋因儲存熱能且溫度變化小，能調節氣溫。", "key_points": ["雲與霧的差別：水蒸氣遇冷形成小水滴或冰晶，飄浮在高空稱為「雲」，飄浮在地面附近稱為「霧」（需要空氣中的灰塵或線香煙粒作為「凝結核」）。模擬雲霧實驗用「熱水」加速產生水蒸氣，瓶口白煙是「小水滴」（不是水蒸氣）。", "露與霜的差別：露是液態小水滴（形成溫度 > 0℃）；霜是固態冰晶（形成溫度 < 0℃，摸起來比露更冰）。模擬實驗加入「食鹽」可使冰塊降溫至 0℃ 以下，測量時溫度計不可觸碰杯底。", "雨、雪、雹與水循環：雲中冰晶若未融化直接掉落成「雪」，融化成水掉落成「雨」，冰粒掉落成「雹」。地表水與植物蒸散的水都會回到大氣，水流入大海後循環不會結束。"]}, {"name": "活動 1-2：如何預測天氣變化", "summary": "「地面天氣圖」可看出高（H）／低（L）氣壓中心、等壓線（單位：百帕）與冷鋒、暖鋒、滯留鋒；「衛星雲圖」則主要呈現雲層分布，無法看出等壓線與氣壓中心。", "key_points": ["氣團與鋒面：性質相近的廣大空氣稱氣團（分大陸與海洋氣團，夏季臺灣受太平洋暖氣團影響）。冷暖氣團交會處稱「鋒面」：冷氣團推擠暖氣團形成「冷鋒」，暖氣團推擠冷氣團形成「暖鋒」。", "梅雨滯留鋒：大約在每年 5～6 月出現，冷暖氣團勢均力敵，會使天氣不穩定、陰雨連綿，容易出現局部大雨或豪雨。", "地面天氣圖 vs 衛星雲圖：地面天氣圖看不到「氣溫高低」，單位為「百帕」；衛星雲圖雲層較多處最不可能是晴天，且看不到等壓線。", "颱風特性：大多在夏、秋季於「熱帶海洋」上形成，衛星雲圖呈螺旋狀濃密雲團、地面天氣圖等壓線相當密集。颱風路徑與強度可預測，但颱風行進路線圖無法看出「降雨量」。"]}, {"name": "活動 1-3：氣候正在改變嗎", "summary": "「氣候」是長時間的天氣平均狀態與趨勢。二氧化碳、水蒸氣與甲烷等溫室氣體增加導致全球暖化、冰河融化與極端降雨，減少碳足跡與水足跡是每個人守護地球的責任。", "key_points": ["溫室氣體：可吸收熱能的氣體包含「二氧化碳、水蒸氣、甲烷」（注意：空氣中最多的「氮氣」不是溫室氣體！）。畜牧業牛、羊主要排放大量「甲烷」，火力發電產生大量二氧化碳。", "氣候變遷影響：冰河融化（如秘魯奎爾卡亞冰河）、久旱缺水、極端降雨與土石流（注意：「地震」與氣候變遷無關！）。", "碳足跡與水足跡：「碳足跡」是產品從原料、生產、運送到廢棄回收產生的溫室氣體總和；「水足跡」是衡量直接與間接用水量的指標。", "減碳行動：選用在地與當季食材、多吃蔬果少吃肉、自備購物袋與餐具、多搭乘大眾運輸工具。"]}], "vocab": [{"word": "凝結核", "meaning": "空氣中微小的灰塵或煙粒，能讓水蒸氣附著並聚集形成雲或霧（實驗中用線香煙粒模擬）。"}, {"word": "露（液態）與霜（固態）", "meaning": "露是氣溫高於 0℃ 附著在物體表面的小水滴；霜是氣溫低於 0℃ 直接變成冰晶的固態水。"}, {"word": "滯留鋒（梅雨鋒面）", "meaning": "約在每年 5～6 月冷、暖氣團勢均力敵所形成，常帶來陰雨連綿或局部豪雨。"}, {"word": "溫室氣體", "meaning": "能吸收地表熱能的氣體，如二氧化碳、水蒸氣、甲烷（氮氣不是溫室氣體）。"}, {"word": "碳足跡與水足跡", "meaning": "碳足跡衡量產品生命週期的溫室氣體總排放量；水足跡衡量直接與間接的水資源使用量。"}], "quiz": [{"q": "進行「模擬雲和霧的形成」實驗時，下列哪一項敘述是「不正確」的？", "ans": "移開冰袋後，瓶口附近的白煙是氣態的水蒸氣", "options": ["移開冰袋後，瓶口附近的白煙是氣態的水蒸氣", "在瓶口覆蓋冰袋是為了快速降溫", "線香的煙粒可作為凝結核", "使用熱水可以加快產生水蒸氣"], "steps": "水蒸氣是無色透明看不見的氣體；瓶口附近看得見的白煙，是水蒸氣遇冷「凝結成的小水滴」。"}, {"q": "下列關於「雲」和「霧」的比較，哪一項是「正確」的？", "ans": "兩者形成的高度不同，飄在高空的是雲、地面附近的是霧", "options": ["冬季出現的叫霧，夏季出現的叫雲", "兩者形成的高度不同，飄在高空的是雲、地面附近的是霧", "都是由水蒸氣受熱膨脹形成", "飄浮在高空中的稱為霧"], "steps": "雲和霧都是水蒸氣遇冷形成的小水滴或冰晶，主要差別在高度：高空為雲、地面附近為霧。"}, {"q": "進行「模擬露和霜的形成」實驗時，下列哪一個作法是「正確」的？", "ans": "加入食鹽降溫，且測量溫度時溫度計不可觸碰杯底", "options": ["測量溫度時溫度計要緊壓在杯底", "加入食鹽後鋼杯溫度會上升", "加入食鹽降溫，且測量溫度時溫度計不可觸碰杯底", "用砂糖代替食鹽也能降到 0℃ 以下"], "steps": "冰塊加入食鹽可加速融化並吸熱降溫至 0℃ 以下形成霜；測溫時溫度計不可碰觸杯底與杯壁。"}, {"q": "下列關於「露」和「霜」的敘述，哪一項是「正確」的？", "ans": "露是液態（形成溫度高於 0℃）、霜是固態（低於 0℃）", "options": ["露和霜都是固態的冰晶", "霜可以飄浮在高空中", "露摸起來比霜還要冰", "露是液態（形成溫度高於 0℃）、霜是固態（低於 0℃）"], "steps": "露為液態小水滴（> 0℃），霜為固態冰晶（< 0℃），兩者皆附著於地面物體表面。"}, {"q": "下列有關「水循環」的敘述，哪一項是「不正確」的？", "ans": "雲中的冰晶沒有融化，直接掉落地面會形成雨", "options": ["雲中的冰晶沒有融化，直接掉落地面會形成雨", "地表植物會透過蒸散作用將水分回到空氣中", "冰粒掉落地面會形成雹", "地表有一部分的水會滲入地下成為地下水"], "steps": "雲中冰晶若沒有融化直接掉落地面會形成「雪」；融化成水滴掉落才是「雨」。"}, {"q": "關於「海洋與陸地對氣溫的調節」，下列哪一項說法正確？", "ans": "海洋會儲存熱能且溫度變化比陸地小，能調節氣溫", "options": ["陸地溫度變化比海洋小，主要靠陸地調節氣溫", "海洋會儲存熱能且溫度變化比陸地小，能調節氣溫", "海水完全無法儲存熱能", "水流入大海後，水循環就完全結束了"], "steps": "海洋比熱大、能儲存大量熱能，且溫度變化比陸地小，對地球氣溫具重要調節功能。"}, {"q": "從中央氣象署提供的「地面天氣圖」中，無法直接得知下列哪一項資訊？", "ans": "各地的氣溫高低", "options": ["高氣壓（H）與低氣壓（L）中心位置", "氣壓大小（單位：百帕）", "各地的氣溫高低", "是否有冷鋒、暖鋒或滯留鋒通過"], "steps": "地面天氣圖標示等壓線（單位百帕）、H/L 氣壓中心與鋒面位置，無法直接讀出各地氣溫高低。"}, {"q": "氣象預報說：「下週臺灣受梅雨鋒面影響，恐有局部大雨或豪雨」，此鋒面屬於哪一種？", "ans": "滯留鋒（冷暖氣團勢均力敵）", "options": ["寒鋒", "高氣壓中心", "暖鋒", "滯留鋒（冷暖氣團勢均力敵）"], "steps": "每年 5～6 月臺灣梅雨季是由冷、暖氣團勢均力敵形成的「滯留鋒」所帶來，常導致陰雨連綿。"}, {"q": "冷氣團受到暖氣團推擠而形成的鋒面，稱為什麼？", "ans": "暖鋒", "options": ["暖鋒", "冷鋒", "颱風眼", "滯留鋒"], "steps": "暖氣團主動推擠冷氣團形成的鋒面稱為「暖鋒」；冷氣團主動推擠暖氣團則為「冷鋒」。"}, {"q": "下列關於「颱風」的敘述，哪一項是「不正確」的？", "ans": "颱風大多在陸地上形成，且路徑完全無法預測", "options": ["颱風大多在夏、秋季生成", "颱風大多在陸地上形成，且路徑完全無法預測", "在衛星雲圖上呈螺旋狀的濃密雲團", "在地面天氣圖上是等壓線密集的低氣壓"], "steps": "颱風主要形成於「熱帶海洋」上，且現代氣象科技可預測颱風路徑與強度變化（但行進路線圖看不到降雨量）。"}, {"q": "衛星雲圖上可以看到下列哪一項主要資訊？", "ans": "各地區的雲層分布情況（雲層越厚越不可能是晴天）", "options": ["詳細的鋒面符號", "高氣壓與低氣壓中心符號", "各地區的雲層分布情況（雲層越厚越不可能是晴天）", "一圈一圈的等壓線數值"], "steps": "衛星雲圖呈現的是大範圍雲層分布，等壓線與高低氣壓中心是在「地面天氣圖」上才看得到。"}, {"q": "可以吸收熱能的氣體稱為溫室氣體，下列大氣中的氣體哪一項「不是」溫室氣體？", "ans": "氮氣", "options": ["水蒸氣", "二氧化碳", "甲烷", "氮氣"], "steps": "二氧化碳、水蒸氣與甲烷皆為溫室氣體；空氣中含量最多的「氮氣」不是溫室氣體。"}, {"q": "畜牧業容易加速地表氣溫升高，主要是因為牛、羊等牲畜會排放大量哪一種溫室氣體？", "ans": "甲烷", "options": ["甲烷", "氧氣", "氮氣", "氫氣"], "steps": "牛、羊等反芻動物消化過程會排放大量「甲烷」，甲烷是強效溫室氣體之一。"}, {"q": "下列自然災害或現象中，哪一項與「氣候變遷」最無關？", "ans": "地震", "options": ["久旱少雨導致水庫乾涸", "地震", "冰河融化", "極端降雨引發淹水"], "steps": "地震是由地球板塊運動引起，與大氣氣候變遷無直接關聯。"}, {"q": "產品從原料取得、生產、運送、銷售、使用到廢棄回收過程中產生的溫室氣體總排放量稱為什麼？", "ans": "碳足跡", "options": ["土地足跡", "氣體足跡", "碳足跡", "水足跡"], "steps": "產品生命週期溫室氣體總排放量稱「碳足跡」；衡量直接與間接用水量的指標稱「水足跡」。"}]}, {"id": "u2", "title": "第二單元 水溶液", "icon": "🧪", "subtitle": "探究物質溶解前後的質量守恆、LED 水溶液導電實驗，以及石蕊試紙與蝶豆花瓣汁的酸鹼變化！", "labType": "solution", "topics": [{"name": "活動 2-1：物質溶解後消失了嗎", "summary": "物質完全溶解在水中即成為「水溶液」（溶質＋溶劑＝水溶液）。不只固體，氣體（二氧化碳）與液體（醋）也能當溶質。溶解前後總重量不變，且可利用「蒸發」取回溶質。", "key_points": ["溶質與溶劑：食鹽水中，「食鹽」是溶質、「水」是溶劑（不是反過來！）。汽水（溶有二氧化碳）、洗碗精、眼藥水、食用醋、礦泉水皆屬於水溶液；純食鹽、純砂糖、奶粉則不是。", "溶解前後質量守恆：`水重量 ＋ 食鹽重量 ＝ 食鹽水總重量`，溶解後總重量不會減少！加入越多匙食鹽，食鹽水總重量越重。", "混合物仍保有原性質：砂糖溶解後喝起來仍是甜的；將食鹽水滴在淺盤中讓水分蒸發（或鹽田晒鹽、熬煮甘蔗汁取紅糖），即可取回固體結晶（用紗布或濾紙過濾「不是」蒸發分離）。"]}, {"name": "活動 2-2：水溶液可以導電嗎", "summary": "將水溶液接在含電池與發光二極體（LED）的通路中，若 LED 發亮代表該水溶液容易導電。物質溶於水後導電性可能改變（如乾燥食鹽不導電，溶成食鹽水卻容易導電！）。", "key_points": ["LED 接法必考：發光二極體（LED）「長腳端接電池正極、短腳端接電池負極」，不可隨意亂接！實驗前先測 LED 是否會亮，水中兩條電線不可相碰。", "導電性實測結果：容易導電（LED 發亮）＝「食鹽水（中性！）、小蘇打水（鹼性）、醋（酸性）」；不易導電（LED 不亮）＝「純水、砂糖水」。", "安全與操作規範：每測完一種水溶液須先斷路、用清水沖洗電線並擦乾再測下一種；因為部分水溶液容易導電，手潮溼時絕不可碰觸插座以免觸電！"]}, {"name": "活動 2-3：水溶液的酸鹼性可以改變嗎", "summary": "不可用口嘗分辨未知水溶液！可用「紅／藍石蕊試紙」與天然「蝶豆花瓣汁」檢驗酸鹼性，並透過酸鹼混合觀察顏色變化與了解生活應用。", "key_points": ["石蕊試紙變色與規範：用鑷子夾取、用滴管（或棉花棒）滴上水溶液（不可直接整張浸入，也不可重複使用）。酸性使「藍色石蕊試紙變紅」（紅試紙不變）；鹼性使「紅色石蕊試紙變藍」（藍試紙不變）；中性（食鹽水、砂糖水）兩者皆不變色！", "蝶豆花瓣汁變色（115上康軒必考！）：遇酸性（醋、檸檬汁、檸檬酸水）變【紫色】；遇中性（純水、砂糖水）維持【藍色】；遇鹼性（小蘇打水）變【綠色】！將加蝶豆花汁的小蘇打水慢慢滴入醋中，顏色會由紫漸變回藍（酸鹼性改變）。", "安全與生活應用：碰觸強酸須立刻以「大量清水沖洗並立即送醫」（絕不可用強鹼中和！）。生活酸鹼作用：吃胃藥舒緩胃酸、酸性清潔劑除馬桶汙垢、檸檬酸清熱水瓶水垢、撒石灰粉調整酸化土壤（熱湯加食鹽只是調味，非酸鹼作用）。"]}], "vocab": [{"word": "溶質與溶劑", "meaning": "被溶解的物質稱溶質（可為固、液、氣態，如食鹽、醋、二氧化碳）；用來溶解的水稱溶劑。"}, {"word": "溶解質量守恆", "meaning": "物質溶解後只是變成極小顆粒均勻分散，並未消失：水重量 ＋ 溶質重量 ＝ 水溶液總重量。"}, {"word": "LED 導電檢測", "meaning": "發光二極體長腳接正極、短腳接負極；食鹽水、小蘇打水、醋容易導電，純水與砂糖水不易導電。"}, {"word": "石蕊試紙口訣", "meaning": "酸讓藍變紅、鹼讓紅變藍、中性紅藍皆不變色；須用滴管滴取且不可重複使用。"}, {"word": "蝶豆花瓣汁", "meaning": "天然酸鹼指示劑：酸性變「紫色」、中性呈「藍色」、鹼性變「綠色」。"}], "quiz": [{"q": "食鹽、水與食鹽水的重量關係，下列哪一項敘述是「正確」的？", "ans": "水重量 ＋ 食鹽重量 ＝ 食鹽水總重量", "options": ["水重量 － 食鹽重量 ＝ 食鹽水重量", "食鹽溶解後總重量會變輕", "食鹽重量 ＝ 水重量 ＋ 食鹽水重量", "水重量 ＋ 食鹽重量 ＝ 食鹽水總重量"], "steps": "食鹽溶解只是分散成極小顆粒均勻分布水中，並未消失，因此總重量等於水與食鹽重量之和。"}, {"q": "將砂糖加入水中完全溶解成砂糖水，下列哪一項是這杯砂糖水的「溶質」？", "ans": "砂糖", "options": ["砂糖", "砂糖水", "玻璃杯", "水"], "steps": "被溶解的「砂糖」是溶質，「水」是溶劑，兩者均勻混合後成為「砂糖水（水溶液）」。"}, {"q": "下列有關「水溶液」的敘述，哪一項是「不正確」的？", "ans": "只有固體才能當溶質，氣體不能作為溶質", "options": ["眼藥水、汽水、食用醋都屬於水溶液", "只有固體才能當溶質，氣體不能作為溶質", "物質完全溶解在水中即成為水溶液", "水溶液屬於一種混合物"], "steps": "氣體與液體也能作為溶質，例如汽水就是二氧化碳氣體溶解在水中形成的水溶液。"}, {"q": "下列哪一項「不是」利用「蒸發」使水溶液中的物質分離？", "ans": "用濾紙或紗布濾出水中泥沙或豆渣", "options": ["熬煮甘蔗汁取得紅糖", "鹽田晒乾海水取得粗鹽", "用濾紙或紗布濾出水中泥沙或豆渣", "食鹽水滴在淺盤風乾後出現食鹽顆粒"], "steps": "濾紙或紗布濾除不溶物屬於「過濾」，並非蒸發；晒鹽與熬煮紅糖皆是利用水分蒸發取得溶質。"}, {"q": "連接發光二極體（LED）到電池電路中測試導電性時，正確的接法是？", "ans": "長腳端接電池正極，短腳端接電池負極", "options": ["長腳端接電池負極，短腳端接電池正極", "正負極隨意連接都會亮", "直接把 LED 丟進水溶液裡", "長腳端接電池正極，短腳端接電池負極"], "steps": "LED 具有單向導電性，長腳必須接電池正極、短腳接電池負極才會發亮。"}, {"q": "小恩將某種水溶液加入 LED 電路中，發現發光二極體「會發亮」，這最「不可能」是哪一種水溶液？", "ans": "砂糖水（或純水）", "options": ["砂糖水（或純水）", "食用醋", "食鹽水", "小蘇打水"], "steps": "食鹽水、小蘇打水與醋皆容易導電會讓 LED 發亮；純水與砂糖水不易導電，LED 不會發亮。"}, {"q": "下列關於「水溶液導電性」的敘述，哪一項是「正確」的？", "ans": "中性的食鹽水容易導電，所以容易導電的水溶液不一定是酸性或鹼性", "options": ["乾燥食鹽不導電，所以食鹽水也不導電", "中性的食鹽水容易導電，所以容易導電的水溶液不一定是酸性或鹼性", "容易導電的水溶液一定是酸性或鹼性", "純水非常容易導電"], "steps": "不同物質與水混合後導電性可能改變，食鹽水雖然是中性卻非常容易導電。"}, {"q": "進行「水溶液導電性」實驗時，下列哪一項作法「正確」？", "ans": "水溶液中的兩條電線不可接觸，每測完一種應斷路清水沖洗擦乾", "options": ["電線兩端應直接碰在一起才會更亮", "觀察完不用關開關直接測下一杯", "水溶液中的兩條電線不可接觸，每測完一種應斷路清水沖洗擦乾", "用自來水或汽水來溶解待測物質"], "steps": "應使用純水配製溶液、避免兩端電線直接接觸造成短路，且每測完一種先斷路洗淨擦乾避免交叉汙染。"}, {"q": "使用「石蕊試紙」檢驗水溶液酸鹼性時，下列哪一個作法「不正確」？", "ans": "直接將整張石蕊試紙浸入水溶液，用完曬乾重複使用", "options": ["用滴管或棉花棒沾取水溶液滴在試紙上", "用鑷子夾取石蕊試紙避免手汗汙染", "同時準備紅色與藍色石蕊試紙測試", "直接將整張石蕊試紙浸入水溶液，用完曬乾重複使用"], "steps": "石蕊試紙應以滴管滴取少量待測液，不可整張浸入汙染整杯溶液，且用過後不可重複使用。"}, {"q": "小恩將未知水溶液滴在「藍色石蕊試紙」上，試紙變成「紅色」，這杯水溶液最可能是？", "ans": "食用醋（酸性）", "options": ["食用醋（酸性）", "砂糖水（中性）", "食鹽水（中性）", "小蘇打水（鹼性）"], "steps": "酸性水溶液（如醋、檸檬汁）會使藍色石蕊試紙變紅色，而紅色石蕊試紙維持不變。"}, {"q": "若有一杯水溶液會使「紅色石蕊試紙變藍色」，則它滴入「蝶豆花瓣汁」後會呈現什麼顏色？", "ans": "綠色", "options": ["紅色", "綠色", "無色透明", "紫色"], "steps": "使紅色石蕊試紙變藍代表是「鹼性」水溶液；鹼性水溶液加入蝶豆花瓣汁會變成「綠色」。"}, {"q": "A 溶液加入「蝶豆花瓣汁」後顏色變成「紫色」，下列關於 A 溶液的推論哪一項正確？", "ans": "A 溶液為酸性，以藍色石蕊試紙檢驗會變紅色", "options": ["A 溶液為鹼性，以紅色石蕊試紙檢驗會變藍色", "A 溶液一定是砂糖水", "A 溶液為酸性，以藍色石蕊試紙檢驗會變紅色", "A 溶液一定是小蘇打水"], "steps": "蝶豆花瓣汁遇酸性變紫色、遇中性呈藍色、遇鹼性變綠色，故 A 為酸性，會使藍色石蕊試紙變紅。"}, {"q": "檢驗水溶液酸鹼性時，如果不小心碰觸到強酸水溶液，應該如何緊急處理？", "ans": "立刻以大量清水沖洗並立即送醫", "options": ["先用冰塊冰敷再觀察", "假裝沒事擦乾就好", "立刻塗抹強鹼中和酸鹼", "立刻以大量清水沖洗並立即送醫"], "steps": "強酸強鹼中和會釋放大量熱能造成更嚴重灼傷！碰觸強酸務必立刻以「大量清水沖洗」並送醫。"}, {"q": "下列生活中的例子，哪一項「沒有」利用酸性與鹼性水溶液相互作用（酸鹼中和）的特性？", "ans": "在熱湯中加入食鹽調味", "options": ["在熱湯中加入食鹽調味", "用酸性清潔劑去除馬桶鹼性尿垢", "用檸檬酸清洗熱水瓶內的鹼性水垢", "服用鹼性胃藥舒緩胃酸過多"], "steps": "食鹽是中性且加入熱湯只是溶解調味，沒有利用酸鹼相互作用的原理；其餘三項及撒石灰粉改良酸化土壤皆屬酸鹼應用。"}, {"q": "將已加入蝶豆花瓣汁的「小蘇打水」用滴管慢慢滴入「醋」中並充分混合，溶液顏色會如何變化？", "ans": "由紫色逐漸變回藍色（酸鹼性發生改變）", "options": ["顏色永遠固定在紫色完全不會變", "由紫色逐漸變回藍色（酸鹼性發生改變）", "變成純白色牛奶", "立刻結成固體冰塊"], "steps": "鹼性小蘇打水滴入酸性醋中會使溶液酸性減弱、趨近中性，蝶豆花汁因此從紫色逐漸轉變為藍色。"}]}, {"id": "u3", "title": "第三單元 動物大解密", "icon": "🐾", "subtitle": "探索動物的骨骼肌肉運動與二分法分類、不同呼吸器官與人體層次，以及超酷的仿生科技！", "labType": "animal", "topics": [{"name": "活動 3-1：動物如何運動", "summary": "人類、鳥、狗等同時具有骨骼、關節與肌肉；骨骼支撐保護身體，肌肉收縮拉動骨骼產生運動。無骨骼動物（章魚、蝸牛、蚯蚓）也能靠肌肉收縮運動，並學會用客觀特徵做「二分法分類」。", "key_points": ["骨骼、關節與肌肉的分工：骨骼負責「支撐、保護人體並協助運動」（不能主動收縮！）；關節連接骨骼使身體彎曲；「肌肉」負責收縮與舒張拉動骨骼產生動作（指甲與運動無關）。", "手臂彎曲與伸直（超高頻必考！）：手臂「彎曲」時，內側肌肉收縮、外側肌肉舒張；手臂「伸直」時，內側肌肉舒張、外側肌肉收縮。", "無骨骼動物的運動：章魚用肌肉構成的「腕足」游水或爬行；蝸牛用「腹足」爬行；河蚌用「斧足」移動；蚯蚓無骨骼關節，靠肌肉伸縮蠕動。", "二分法分類原則：一次只能選一種「客觀」標準（如胎生／卵生、有無翅膀、有無腳、有無鱗片），不可用主觀標準（如「毛色漂不漂亮」）。"]}, {"name": "活動 3-2：動物如何呼吸", "summary": "人體由「細胞 ➔ 組織 ➔ 器官 ➔ 器官系統 ➔ 個體」組成。空氣進入人體的路徑為「鼻 ➔ 氣管 ➔ 肺」，呼出氣體含較多二氧化碳（使澄清石灰水變混濁）；不同動物有不同的氣體交換器官。", "key_points": ["人體呼吸器官與路徑：鼻（吸入、排出氣體）➔ 氣管（連接鼻和肺）➔ 肺（負責氣體交換）。注意：「口」主要功能是咀嚼，屬於消化器官！", "呼出氣體檢驗：人類呼出的氣體含有比空氣中較多的「二氧化碳」（不是氧氣），吹入「澄清石灰水」會使其變得混濁。", "生物體組成層次（必考順序！）：細胞（最小單位）➔ 組織 ➔ 器官 ➔ 器官系統 ➔ 個體。", "不同動物的呼吸器官：人類、狗（肺）；鯉魚、金魚（鰓）；蝗蟲等昆蟲（氣管）。"]}, {"name": "活動 3-3：動物與我們生活有關嗎", "summary": "陸地與海洋動物提供食物、羊毛與皮革等資源，養殖時須兼顧食品安全與環境保護（如提供雞適當活動空間、海洋箱網養殖）；模仿生物構造與行為研發工具則稱為「仿生」。", "key_points": ["動物資源與永續：乳牛（鮮乳）、雞（雞蛋）、綿羊（羊毛衣）、魚蝦貝類（海鮮）；不鏽鋼叉子原料是礦物（非動物）。取得資源時應減少對動物與環境的傷害。", "五大經典仿生發明（必考配對！）：鳥的翅膀 ➔ 飛機；魚的鰭 ➔ 船槳（不是鳥的翅膀！）；章魚的腕足 ➔ 吸盤；動物的蹼 ➔ 蛙鞋；鸚鵡螺 ➔ 潛水艇。"]}], "vocab": [{"word": "肌肉、骨骼與關節", "meaning": "骨骼支撐保護身體、關節可彎曲、肌肉收縮拉動骨骼；手臂彎曲時內側肌肉收縮、伸直時外側肌肉收縮。"}, {"word": "二分法分類", "meaning": "每次只選一個「客觀」標準（如胎生／非胎生、有無翅膀）將動物分成兩群，不可用主觀美醜。"}, {"word": "人體組成層次", "meaning": "由小到大依序為：細胞 ➔ 組織 ➔ 器官 ➔ 器官系統 ➔ 個體。"}, {"word": "澄清石灰水檢驗", "meaning": "人體呼出較多二氧化碳，通入澄清石灰水中會使其變混濁。"}, {"word": "仿生（Biomimicry）", "meaning": "模仿生物的構造與行為研發便利工具，如鳥翅→飛機、魚鰭→船槳、章魚腕足→吸盤、蹼→蛙鞋、鸚鵡螺→潛水艇。"}], "quiz": [{"q": "下列關於「人類手臂運動」的敘述，哪一項是「不正確」的？", "ans": "手臂彎曲時，外側肌肉收縮", "options": ["手臂伸直時，內側肌肉舒張", "手臂彎曲時，內側肌肉收縮", "手臂彎曲時，外側肌肉收縮", "手臂伸直時，外側肌肉收縮"], "steps": "手臂「彎曲」時內側肌肉收縮、外側舒張；手臂「伸直」時外側肌肉收縮、內側舒張。"}, {"q": "下列敘述中，哪一項「不是」骨骼的主要功能？", "ans": "主動收縮拉動身體", "options": ["保護內臟器官", "協助身體運動", "支撐人體", "主動收縮拉動身體"], "steps": "主動收縮產生運動力量的是「肌肉」，骨骼主要負責支撐、保護人體並被肌肉拉動。"}, {"q": "下列關於動物身體構造與運動方式的敘述，哪一項是「不正確」的？", "ans": "蚯蚓利用肌肉帶動骨骼在土裡爬行", "options": ["蚯蚓利用肌肉帶動骨骼在土裡爬行", "蝸牛用腹足爬行，河蚌用斧足移動", "章魚沒有骨骼，但可利用肌肉腕足游泳爬行", "鴿子同時具有翅膀、骨骼、關節與肌肉"], "steps": "蚯蚓沒有骨骼也沒有關節，是直接依靠身體肌肉伸縮蠕動爬行。"}, {"q": "使用「二分法」幫動物分類時，下列哪一項「最不適合」作為分類依據？", "ans": "毛色漂不漂亮", "options": ["有沒有翅膀", "毛色漂不漂亮", "是不是胎生", "有沒有腳"], "steps": "分類標準必須客觀明確；「毛色漂不漂亮」每個人主觀認知不同，不適合當作科學分類標準。"}, {"q": "利用「是胎生／不是胎生」幫動物分類時，下列哪一種動物會和「狗」分到同一類？", "ans": "貓（和水牛、兔子）", "options": ["烏龜", "蝴蝶", "貓（和水牛、兔子）", "蜥蜴"], "steps": "狗、貓、水牛、兔子皆為胎生哺乳動物；蜥蜴、蝴蝶、烏龜、雞、青蛙皆為卵生（非胎生）。"}, {"q": "下列哪一組動物同時具有「肌肉、骨骼和關節」的構造？", "ans": "鴿子和狗", "options": ["章魚和蚯蚓", "蚯蚓和蝸牛", "蝸牛和河蚌", "鴿子和狗"], "steps": "鳥類（鴿子）與哺乳類（狗）屬於脊椎動物，同時具備肌肉、骨骼和關節；章魚、蚯蚓、蝸牛、河蚌皆無骨骼。"}, {"q": "下列關於「人體吸入空氣的路徑」，哪一項是「正確」的？", "ans": "鼻 ➔ 氣管 ➔ 肺", "options": ["鼻 ➔ 氣管 ➔ 肺", "鼻 ➔ 口 ➔ 肺", "口 ➔ 氣管 ➔ 鼻", "鼻 ➔ 口 ➔ 肺 ➔ 氣管"], "steps": "空氣經由「鼻」吸入，通過連接鼻與肺的「氣管」，進入「肺」進行氣體交換（口主要屬消化器官）。"}, {"q": "下列關於「人體組成層次」由小到大的順序，哪一項完全正確？", "ans": "細胞 ➔ 組織 ➔ 器官 ➔ 器官系統 ➔ 個體", "options": ["細胞 ➔ 器官 ➔ 組織 ➔ 器官系統 ➔ 個體", "細胞 ➔ 組織 ➔ 器官 ➔ 器官系統 ➔ 個體", "組織 ➔ 細胞 ➔ 器官系統 ➔ 個體", "器官 ➔ 組織 ➔ 細胞 ➔ 個體"], "steps": "細胞是構成生物體最小單位，由小到大為：細胞 ➔ 組織 ➔ 器官 ➔ 器官系統 ➔ 個體。"}, {"q": "下列不同動物與主要呼吸器官的配對，哪一組「不正確」？", "ans": "狗：氣管", "options": ["鯉魚：鰓", "蝗蟲：氣管", "狗：氣管", "人類：肺"], "steps": "狗與人類一樣是哺乳動物，主要呼吸器官是「肺」（蝗蟲等昆蟲才用氣管呼吸）。"}, {"q": "進行「驗證人體呼出氣體」實驗時，下列哪一項敘述「不正確」？", "ans": "人體呼出的氣體中，含有比空氣中較少的二氧化碳", "options": ["可用澄清石灰水檢驗二氧化碳", "二氧化碳會使澄清石灰水變混濁", "人體呼氣時會呼出較多的二氧化碳", "人體呼出的氣體中，含有比空氣中較少的二氧化碳"], "steps": "人體呼吸消耗氧氣並產生二氧化碳，因此呼出氣體的二氧化碳比例高於一般空氣，會使澄清石灰水變混濁。"}, {"q": "模仿生物的構造與行為，研發可以幫助人類的工具或科技產品，稱為什麼？", "ans": "仿生", "options": ["仿生", "改生", "助生", "寄生"], "steps": "觀察並模仿生物構造與行為所發展出的科技發明稱為「仿生」（Biomimicry）。"}, {"q": "下列動物與仿生發明產品的組合，哪一項「不正確」？", "ans": "兔子：船槳", "options": ["章魚腕足：吸盤", "兔子：船槳", "鸚鵡螺：潛水艇", "鳥的翅膀：飛機"], "steps": "船槳是模仿「魚的鰭」的外形與划水方式發明的，與兔子無關。"}, {"q": "潛水員穿的「蛙鞋」，其發明靈感主要來自哪一種動物構造？", "ans": "青蛙、鴨子等動物的蹼", "options": ["老鷹的利爪", "鳥類的羽毛", "青蛙、鴨子等動物的蹼", "章魚的腕足"], "steps": "動物腳趾間的「蹼」能增加划水面積，啟發人類發明幫助游泳的蛙鞋。"}, {"q": "下列生活中常見的物品，哪一項的主要原料「不是」來自於動物？", "ans": "不鏽鋼叉子", "options": ["超市販售的肉類與鮮乳", "真皮皮鞋", "羊毛毛衣", "不鏽鋼叉子"], "steps": "不鏽鋼叉子的原料來自地底礦物金屬，並非動物資源。"}, {"q": "關於人類養殖與取得動物資源的敘述，下列哪一項最正確？", "ans": "應注意食品安全、提供適當活動空間，並減少對環境與動物的傷害", "options": ["應注意食品安全、提供適當活動空間，並減少對環境與動物的傷害", "取得動物資源不需要考慮過度開發", "所有食用的食物都只能來自陸地動物", "養殖動物完全不會對環境造成影響"], "steps": "取得陸地與海洋動物資源時，應兼顧動物福利、食品安全與環境永續。"}]}, {"id": "u4", "title": "第四單元 電磁作用", "icon": "⚡", "subtitle": "解密地球大磁鐵與指北針偏轉、動手操控電磁鐵磁力與磁極，並認識磁浮列車與電磁波防護！", "labType": "electromagnet", "topics": [{"name": "活動 4-1：指北針為何能辨認方位", "summary": "地球本身就是一個大磁鐵（稱為「地磁」），地磁 S 極靠近地球北方附近、地磁 N 極靠近地球南方附近（略有傾斜）。指北針指針本身是磁鐵，箭頭 N 極受地磁 S 極吸引而指向北方！", "key_points": ["指北針的祕密：指針本身就是「磁鐵」（不是普通鐵片！），箭頭是 N 極、箭尾是 S 極；鐵釘、鐵尺、磁鐵靠近都會讓指北針偏轉，塑膠尺則不會。", "地磁位置必考陷阱：地磁的「S 極」靠近地球北方附近、地磁的「N 極」靠近地球南方附近（且稍微傾斜，不在正北和正南方）。", "磁鐵靠近指北針：長條磁鐵水平懸空吊起靜止後，N 極指北、S 極指南。將磁鐵 N 極由「南方」靠近指北針，因 N 極吸引南端箭尾 S 極，指北針「不會偏轉」！"]}, {"name": "活動 4-2：電磁鐵是什麼", "summary": "通電的電線周圍會產生磁場使指北針偏轉；在通電線圈中放入「鐵棒」即可製成「電磁鐵」。斷電後磁力消失，改變電流方向會改變磁極，增加串聯電池數或線圈圈數則可增強磁力！", "key_points": ["製作電磁鐵必備條件：漆包線纏繞方向須固定、兩端漆必須「完全磨除才能通電」、線圈內須放入「鐵棒」（木棒、鉛筆、鋁棒不行！）。單純通電線圈磁力太弱，無法吸起迴紋針。", "改變磁極與偏轉方向：電池正負極反接（改變電流方向），通電電線使指北針偏轉方向會相反（順時針變逆時針），電磁鐵的 N、S 兩極也會對調！", "增強電磁鐵磁力兩大方法：① 增加「串聯電池數量」；② 增加「線圈纏繞圈數」（實驗時需控制變因：一次只改變一個因素，其餘保持不變）。", "判斷電磁鐵磁極：若電磁鐵一端會吸引指北針箭頭（N 極），代表該端是「S 極」，另一端則是「N 極」。"]}, {"name": "活動 4-3：電磁作用對生活有什麼影響", "summary": "電磁鐵與永久磁鐵不同，電磁鐵只有在通電時具磁性，且「磁力大小」與「磁極方向」皆可自由控制，廣泛應用於馬達、電磁鐵起重機與磁浮列車；使用電器時則要注意電磁波安全距離。", "key_points": ["磁鐵 vs 電磁鐵比較：共同點（皆有 N/S 極、同極相斥異極相吸、可吸鐵製品）；相異點（電磁鐵只有通電才有磁性，且磁力大小與磁極方向「可以改變」，永久磁鐵不能改變）。", "生活電磁應用：回收場「電磁鐵起重機」、玩具車「馬達」（線圈與磁鐵不斷相斥相吸持續轉動）、「磁浮列車」（調整電流大小控速、改變電流方向換向，同時運用吸引力與排斥力）。削鉛筆機不是電磁鐵應用。", "電磁波與防護：電磁波是電與磁交互作用產生的能量（不是機械波）。手機、微波爐、遙控器使用時會產生電磁波（瓦斯爐、菜刀、削鉛筆機不會）。距離電器「越遠」影響越小，應保持適當距離並縮短使用時間！"]}], "vocab": [{"word": "地磁（S極在北、N極在南）", "meaning": "地球具有磁性，地磁 S 極靠近地球北方附近（吸引指北針 N 極指北），地磁 N 極靠近南方附近。"}, {"word": "電磁鐵", "meaning": "在通電線圈中放入「鐵棒」製成；通電才有磁性，斷電磁力消失，且磁力大小與磁極方向皆可改變。"}, {"word": "影響電磁鐵磁力因素", "meaning": "增加「串聯電池數」或增加「線圈圈數」能讓電磁鐵磁力變強；改變「電流方向」會讓磁極對調。"}, {"word": "磁浮列車與馬達", "meaning": "同時運用電磁鐵的吸引力與排斥力；可調整電流大小控制車速，改變電流方向改變行駛方向。"}, {"word": "電磁波與安全防護", "meaning": "電器（手機、微波爐、遙控器）運作時產生的電磁能量；距離電器越遠影響越小，應縮短使用時間。"}], "quiz": [{"q": "下列關於「地磁」的敘述，哪一項是「正確」的？", "ans": "地磁的 S 極靠近地球北方附近，吸引指北針的 N 極指向北方", "options": ["地磁的 N 極位於地球正北方", "地磁的 S 極靠近地球北方附近，吸引指北針的 N 極指向北方", "地磁的極性每天都會隨意改變", "地磁 S 極會吸引指北針的 S 極"], "steps": "地球北方附近是地磁 S 極（略有傾斜），依異極相吸原理吸引指北針的箭頭（N 極）指向北方。"}, {"q": "下列關於「指北針指針」的敘述，哪一項是「不正確」的？", "ans": "指針的兩端都是 N 極，且材質是普通鐵片", "options": ["指針箭頭會受磁鐵 S 極吸引", "靜止時會指向南、北方位", "指針的兩端都是 N 極，且材質是普通鐵片", "指針本身就是一個小磁鐵，箭頭為 N 極、箭尾為 S 極"], "steps": "指北針指針本身就是磁鐵（不是普通鐵片），一端是 N 極（箭頭）、另一端是 S 極（箭尾）。"}, {"q": "將磁鐵靠近指北針時，下列哪一種情形指北針指針「不會」偏轉？", "ans": "磁鐵的 N 極由南方靠近指北針", "options": ["磁鐵的 N 極由東方靠近指北針", "磁鐵的 N 極由北方靠近指北針", "磁鐵的 N 極由西方靠近指北針", "磁鐵的 N 極由南方靠近指北針"], "steps": "指北針原本箭尾（S 極）就指向南方，若把磁鐵 N 極從南方靠近，異極相吸會讓箭尾繼續穩穩指南，指針不會偏轉。"}, {"q": "將下列哪一項物品靠近指北針後，「不會」使指北針指針偏轉？", "ans": "塑膠尺", "options": ["塑膠尺", "鐵釘", "長條磁鐵", "鐵尺"], "steps": "磁鐵與鐵製品（鐵釘、鐵尺）會與指北針產生磁力作用使其偏轉；塑膠尺不會影響磁場。"}, {"q": "將電線沿著南、北方向放在指北針上方，通電後指針箭頭往「順時針」偏轉；如果只將電池反過來接，指針箭頭會怎麼偏轉？", "ans": "逆時針偏轉", "options": ["完全不會偏轉", "逆時針偏轉", "仍然順時針偏轉", "不斷快速旋轉"], "steps": "電池正負極反接會讓電流方向相反，產生的磁場方向跟著相反，指針偏轉方向也由順時針變為逆時針。"}, {"q": "製作電磁鐵線圈時，為什麼要將漆包線「兩端的漆完全磨除」？", "ans": "才能讓線圈順利通電", "options": ["防止線圈生鏽", "減少電池的電力", "才能讓線圈順利通電", "讓線圈看起來比較發亮好看"], "steps": "漆包線外層的絕緣漆不導電，必須將兩端與電池接觸處的漆完全磨除才能形成通路通電。"}, {"q": "在通電的線圈中放入下列哪一種棒子，就可以製成磁力明顯的「電磁鐵」？", "ans": "鐵棒", "options": ["鋁棒", "鉛筆", "木棒", "鐵棒"], "steps": "只有能被磁化的「鐵棒」放入通電線圈才能成為電磁鐵；鋁棒、木棒與鉛筆皆無法製成電磁鐵。"}, {"q": "下列哪一種作法可以讓電磁鐵吸起「更多」迴紋針（增強磁力）？", "ans": "增加電池串聯數量或增加線圈圈數", "options": ["增加電池串聯數量或增加線圈圈數", "減少線圈纏繞的圈數", "把線圈裡的鐵棒抽出來", "把電池正負極反接"], "steps": "增加串聯電池數或增加線圈圈數都能增強電磁鐵磁力；反接電池只會改變磁極方向，不會增強磁力。"}, {"q": "如果電磁鐵的甲端會「吸引」指北針的指針箭頭（N 極），那麼電磁鐵的「另一端（乙端）」是什麼磁極？", "ans": "N 極", "options": ["沒有磁極", "N 極", "S 極", "無法判斷"], "steps": "甲端吸引 N 極（異極相吸），代表甲端是 S 極；因此另一端（乙端）一定是 N 極。"}, {"q": "下列有關「電磁鐵與永久磁鐵」的比較，哪一項「不是」兩者的共同特徵？", "ans": "不論有沒有通電，一直都具有磁性", "options": ["都可以吸引鐵製品", "兩端都具有 N 極與 S 極", "不論有沒有通電，一直都具有磁性", "同極相斥、異極相吸"], "steps": "電磁鐵只有「通電時」才具有磁性，斷電後磁力就會消失；永久磁鐵才一直具有磁性。"}, {"q": "小恩想設計「電池數量對電磁鐵磁力影響」的實驗，哪一項是唯一「應該改變」的因素（操作變因）？", "ans": "串聯電池的數量", "options": ["線圈纏繞的圈數", "吸管內鐵棒的粗細與長度", "漆包線的粗細", "串聯電池的數量"], "steps": "公平實驗一次只能改變一個操作變因：研究電池數量的影響時，只能改變「串聯電池數」，其餘條件皆須保持不變。"}, {"q": "下列哪一種物品「不是」電磁鐵在生活中的應用？", "ans": "手動削鉛筆機", "options": ["手動削鉛筆機", "回收場的電磁鐵起重機", "玩具車內的馬達", "磁浮列車"], "steps": "馬達、磁浮列車與電磁鐵起重機皆應用電磁鐵原理；手動削鉛筆機是利用齒輪與刀片機械原理。"}, {"q": "下列關於「磁浮列車」的敘述，哪一項是「不正確」的？", "ans": "磁浮列車無法控制行駛速度與方向", "options": ["同時運用磁力的吸引力與排斥力", "磁浮列車無法控制行駛速度與方向", "改變電流方向就能改變行駛方向", "可調整線圈電流大小來控制行駛速度"], "steps": "磁浮列車正是利用電磁鐵可控磁力與磁極的特性，能精準調整速度並切換行駛方向。"}, {"q": "下列哪一項日常行為「不會」產生電磁波？", "ans": "用傳統瓦斯爐煮湯", "options": ["用微波爐加熱晚餐", "用遙控器打開電視", "用傳統瓦斯爐煮湯", "用手機查詢時間"], "steps": "手機、微波爐、電視遙控器等電器產品使用時會產生電磁波；傳統瓦斯爐、菜刀、削鉛筆機不會產生電磁波。"}, {"q": "下列有關「電磁波與防護」的敘述，哪一項是「正確」的？", "ans": "距離使用中的電器越遠，所受電磁波影響越小，且應縮短使用時間", "options": ["距離使用中的電器越遠，所受電磁波影響越大", "長時間緊貼運作中的電器最安全", "電磁波是機械波的一種", "距離使用中的電器越遠，所受電磁波影響越小，且應縮短使用時間"], "steps": "電磁波是電與磁交互作用產生的能量，距離電器越遠強度越弱，平時應保持距離並縮短使用時間。"}]}];
+
+let audioCtx = null;
+let soundEnabled = true;
+let userScore = 0;
+let userCombo = 0;
+let activeTab = 0;
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.34);
+      osc.start(now); osc.stop(now + 0.34);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.setValueAtTime(185, now + 0.12);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now); osc.stop(now + 0.3);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+      osc.start(now); osc.stop(now + 0.07);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+function shuffleArr(arr) {
+  const res = [...arr];
+  for (let i = res.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [res[i], res[j]] = [res[j], res[i]];
+  }
+  return res;
+}
+
+function renderVoltMascot(mood = 'happy') {
+  const eyes = mood === 'cheer'
+    ? `<path d="M23 39 Q27 34 31 39" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+       <path d="M41 39 Q45 34 49 39" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="27" cy="39" r="3.2" fill="#0F172A"/><circle cx="28" cy="38" r="1.1" fill="#FFF"/>
+       <circle cx="45" cy="39" r="3.2" fill="#0F172A"/><circle cx="46" cy="38" r="1.1" fill="#FFF"/>`;
+  const mouth = mood === 'cheer'
+    ? `<path d="M30 47 Q36 53 42 47 Z" fill="#F43F5E"/>`
+    : mood === 'encourage'
+      ? `<path d="M32 49 Q36 46 40 49" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+      : `<path d="M31 47 Q36 52 41 47" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  return `
+    <svg viewBox="0 0 72 72" width="100%" height="100%" role="img" aria-label="電寶科學家">
+      <circle cx="36" cy="40" r="26" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="3"/>
+      <polygon points="36,4 30,19 37,19 33,29 44,15 37,15" fill="#FACC15" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="18" y="25" width="36" height="31" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.4"/>
+      <rect x="20" y="28" width="32" height="5" rx="2.5" fill="#38BDF8"/>
+      ${eyes}
+      <ellipse cx="22" cy="45" rx="3.4" ry="2" fill="#FDA4AF" opacity="0.85"/>
+      <ellipse cx="50" cy="45" rx="3.4" ry="2" fill="#FDA4AF" opacity="0.85"/>
+      ${mouth}
+    </svg>
+  `;
+}
+
+function updateMascot(msg, mood = 'happy') {
+  const m = document.getElementById('mascotMsg');
+  const s = document.getElementById('heroMascotSvg');
+  if (m) m.textContent = msg;
+  if (s) s.innerHTML = renderVoltMascot(mood);
+}
+
+function addScore(pts = 10) {
+  userCombo++;
+  userScore += pts;
+  document.getElementById('scoreText').textContent = userScore;
+  document.getElementById('comboText').textContent = userCombo;
+}
+
+function resetCombo() {
+  userCombo = 0;
+  document.getElementById('comboText').textContent = 0;
+}
+
+// --- ⚡ 全冊 36 題極速快答（洗牌不重複牌庫） ---
+const SCIENCE6_ARCADE_BANK = [
+  { q: "🌦️ 水蒸氣遇冷形成的小水滴飄浮在地面附近稱為？", a: "霧", wrongs: ["雲", "霜", "雹"] },
+  { q: "🌦️ 模擬雲和霧的實驗中，瓶口附近看得見的白煙是什麼？", a: "小水滴（液態）", wrongs: ["水蒸氣（氣態）", "二氧化碳", "氮氣"] },
+  { q: "🌦️ 露和霜的比較，哪一種是固態且形成溫度低於 0℃？", a: "霜", wrongs: ["露", "霧", "雨"] },
+  { q: "🌦️ 地面天氣圖上氣壓數值「1016」的單位是？", a: "百帕", wrongs: ["毫米", "公噸", "公分"] },
+  { q: "🌦️ 每年 5～6 月帶來梅雨季、冷暖氣團勢均力敵的是哪種鋒面？", a: "滯留鋒", wrongs: ["冷鋒", "暖鋒", "颱風眼"] },
+  { q: "🌦️ 衛星雲圖上「看不到」下列哪一項資訊？", a: "等壓線與高低氣壓中心", wrongs: ["雲層分布", "螺旋狀颱風雲團", "雲層厚薄"] },
+  { q: "🌦️ 下列哪一種氣體「不是」溫室氣體？", a: "氮氣", wrongs: ["二氧化碳", "甲烷", "水蒸氣"] },
+  { q: "🌦️ 畜牧業牛、羊主要排放大量哪一種溫室氣體？", a: "甲烷", wrongs: ["氮氣", "氧氣", "氫氣"] },
+  { q: "🌦️ 衡量產品從原料到廢棄過程溫室氣體總排放量的指標稱？", a: "碳足跡", wrongs: ["水足跡", "氣壓值", "溫度計"] },
+  { q: "🧪 食鹽水中，「食鹽」與「水」分別是什麼？", a: "食鹽是溶質、水是溶劑", wrongs: ["食鹽是溶劑、水是溶質", "兩者都是溶劑", "兩者都不是"] },
+  { q: "🧪 食鹽完全溶解在水中後，食鹽水的總重量會如何變化？", a: "不變（水重＋食鹽重）", wrongs: ["變輕", "變重很多", "歸零"] },
+  { q: "🧪 哪一項是利用「蒸發」分離水溶液中的物質？", a: "鹽田晒鹽與熬煮紅糖", wrongs: ["紗布過濾豆渣", "濾紙濾出泥沙", "用磁鐵吸鐵粉"] },
+  { q: "🧪 發光二極體（LED）接入電池電路時，長腳與短腳怎麼接？", a: "長腳接正極、短腳接負極", wrongs: ["長腳接負極、短腳接正極", "正負極隨便接", "兩腳接同一極"] },
+  { q: "🧪 下列哪一種水溶液「不易導電」（無法讓 LED 發亮）？", a: "砂糖水（與純水）", wrongs: ["食鹽水", "小蘇打水", "食用醋"] },
+  { q: "🧪 酸性水溶液（如醋）滴在石蕊試紙上會有什麼變化？", a: "藍色石蕊試紙變紅色", wrongs: ["紅色石蕊試紙變藍色", "紅藍都變黃色", "紅藍都不變色"] },
+  { q: "🧪 鹼性水溶液（如小蘇打水）加入「蝶豆花瓣汁」會變什麼色？", a: "綠色", wrongs: ["紫色", "藍色", "無色"] },
+  { q: "🧪 酸性水溶液（如檸檬酸水）加入「蝶豆花瓣汁」會變什麼色？", a: "紫色", wrongs: ["綠色", "藍色", "黑色"] },
+  { q: "🧪 不小心碰觸強酸水溶液時，正確的緊急處置是？", a: "大量清水沖洗並立即送醫", wrongs: ["立刻塗強鹼中和", "只用冰塊冰敷", "擦乾不用理會"] },
+  { q: "🐾 手臂「彎曲」時，手臂內側與外側肌肉的狀態分別是？", a: "內側收縮、外側舒張", wrongs: ["內側舒張、外側收縮", "內外側同時舒張", "靠骨骼主動收縮"] },
+  { q: "🐾 蝸牛與河蚌分別是利用什麼構造來爬行與移動？", a: "蝸牛用腹足、河蚌用斧足", wrongs: ["蝸牛用斧足、河蚌用腹足", "都靠骨骼關節", "都靠翅膀"] },
+  { q: "🐾 哪一項「最不適合」作為二分法幫動物分類的標準？", a: "毛色漂不漂亮（主觀）", wrongs: ["有沒有翅膀", "是不是胎生", "有沒有腳"] },
+  { q: "🐾 人體組成層次由小到大的正確順序是？", a: "細胞→組織→器官→器官系統→個體", wrongs: ["組織→細胞→器官→個體", "細胞→器官→組織→個體", "個體→器官→組織→細胞"] },
+  { q: "🐾 人體吸入空氣的正確路徑是？", a: "鼻 → 氣管 → 肺", wrongs: ["鼻 → 口 → 肺", "口 → 氣管 → 鼻", "肺 → 氣管 → 鼻"] },
+  { q: "🐾 蝗蟲（昆蟲）與鯉魚（魚類）分別用什麼器官呼吸？", a: "蝗蟲用氣管、鯉魚用鰓", wrongs: ["都用肺呼吸", "蝗蟲用鰓、鯉魚用氣管", "都用皮膚呼吸"] },
+  { q: "🐾 檢驗人體呼出氣體含有較多二氧化碳，要用什麼試劑？", a: "澄清石灰水（會變混濁）", wrongs: ["紫色高麗菜汁", "食鹽水", "石蕊試紙"] },
+  { q: "🐾 「船槳」是模仿哪一種動物構造發明的仿生產品？", a: "魚的鰭", wrongs: ["鳥的翅膀", "章魚腕足", "兔子後腳"] },
+  { q: "🐾 「吸盤」與「潛水艇」的仿生靈感分別來自哪種動物？", a: "章魚腕足與鸚鵡螺", wrongs: ["老鷹與青蛙", "蝙蝠與鯨魚", "貓與狗"] },
+  { q: "⚡ 地磁的「S 極」靠近地球的哪一個方位附近？", a: "北方附近（略有傾斜）", wrongs: ["正南方", "正東方", "正西方"] },
+  { q: "⚡ 指北針的指針本身材質是什麼？箭頭代表哪一極？", a: "本身是磁鐵，箭頭為 N 極", wrongs: ["普通鐵片，無磁極", "本身是磁鐵，箭頭為 S 極", "塑膠片"] },
+  { q: "⚡ 將磁鐵 N 極從「南方」靠近指北針，指針會如何？", a: "不會偏轉（吸引南端 S 極）", wrongs: ["立刻翻轉 180 度", "順時針狂轉", "磁力消失"] },
+  { q: "⚡ 在通電線圈內放入下列哪種棒子才能製成電磁鐵？", a: "鐵棒", wrongs: ["鋁棒", "木棒", "塑膠棒"] },
+  { q: "⚡ 製作電磁鐵時，為什麼要把漆包線兩端的漆完全磨除？", a: "才能順利通電", wrongs: ["讓線圈更美觀", "減少電力消耗", "增加線圈重量"] },
+  { q: "⚡ 下列哪兩種作法可以「增強」電磁鐵的磁力？", a: "增加串聯電池數或線圈圈數", wrongs: ["把電池反接", "抽出鐵棒", "減少線圈圈數"] },
+  { q: "⚡ 把連接電磁鐵的電池正負極反接，會發生什麼變化？", a: "電流方向改變，磁極對調", wrongs: ["磁力變兩倍", "變成永久磁鐵", "完全無變化"] },
+  { q: "⚡ 下列哪一種物品使用時「不會」產生電磁波？", a: "傳統瓦斯爐（與削鉛筆機）", wrongs: ["手機", "微波爐", "電視遙控器"] },
+  { q: "⚡ 要減少電器電磁波對人體的影響，正確做法是？", a: "保持距離並縮短使用時間", wrongs: ["緊貼運作中的電器", "延長使用時間", "完全不用距離限制"] }
+];
+
+let arcadeDeck = [];
+let arcadeRecent = [];
+let arcadeHits = 0;
+let arcadeScore = 0;
+let arcadeLocked = false;
+let currentArcadeAns = '';
+
+function nextArcadeRound() {
+  arcadeLocked = false;
+  if (arcadeDeck.length === 0) {
+    arcadeDeck = shuffleArr(SCIENCE6_ARCADE_BANK);
+    const recentSet = new Set(arcadeRecent.slice(-10));
+    arcadeDeck.sort((a, b) => (recentSet.has(a.q) ? 0 : 1) - (recentSet.has(b.q) ? 0 : 1));
+  }
+  const m = arcadeDeck.pop();
+  arcadeRecent.push(m.q);
+  if (arcadeRecent.length > 20) arcadeRecent.shift();
+  currentArcadeAns = m.a;
+
+  document.getElementById('arcadeQuestion').textContent = m.q;
+  const opts = shuffleArr([m.a, ...m.wrongs]);
+  const box = document.getElementById('arcadeOptions');
+  box.innerHTML = '';
+  opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-arcade';
+    btn.textContent = `${['A', 'B', 'C', 'D'][idx]}. ${opt}`;
+    btn.onclick = () => checkArcade(opt === currentArcadeAns, btn);
+    box.appendChild(btn);
+  });
+}
+
+function checkArcade(isRight, btn) {
+  if (arcadeLocked) return;
+  if (isRight) {
+    arcadeLocked = true;
+    playSound('correct');
+    arcadeHits++;
+    arcadeScore += 100;
+    document.getElementById('arcadeHits').textContent = arcadeHits;
+    document.getElementById('arcadeScore').textContent = arcadeScore;
+    btn.style.background = '#10B981';
+    btn.style.borderColor = '#34D399';
+    updateMascot('⚡ 太神了！六年級自然觀念完全精通！', 'cheer');
+    setTimeout(() => nextArcadeRound(), 380);
+  } else {
+    playSound('wrong');
+    btn.style.background = '#EF4444';
+    btn.style.borderColor = '#F87171';
+    updateMascot('💡 再想想看！注意題目裡的關鍵字喔！', 'encourage');
+    setTimeout(() => { btn.style.background = ''; btn.style.borderColor = ''; }, 420);
+  }
+}
+
+// --- 四座六年級專屬互動實驗室 ---
+function getUnitLabHtml(labType) {
+  if (labType === 'weather') {
+    return `
+      <div class="lab-box">
+        <div class="lab-title"><span>🌦️</span><span>互動實驗室 1：天氣現象・地面天氣圖・氣候變遷圖鑑</span></div>
+        <div class="lab-desc">點擊下方按鈕切換觀測主題，一次比較雲霧露霜、三大鋒面與溫室氣體必考陷阱！</div>
+        <div class="lab-btn-grid">
+          <button type="button" class="lab-btn active" onclick="showWeatherLab('cloud', this)">☁️ 雲與霧（凝結核）</button>
+          <button type="button" class="lab-btn" onclick="showWeatherLab('dew', this)">❄️ 露與霜（0℃分界）</button>
+          <button type="button" class="lab-btn" onclick="showWeatherLab('front', this)">🌀 冷鋒／暖鋒／滯留鋒</button>
+          <button type="button" class="lab-btn" onclick="showWeatherLab('typhoon', this)">🌪️ 颱風與天氣圖</button>
+          <button type="button" class="lab-btn" onclick="showWeatherLab('climate', this)">🌍 溫室氣體與足跡</button>
+        </div>
+        <div class="lab-stage" id="weatherLabOut"></div>
+      </div>
+    `;
+  }
+  if (labType === 'solution') {
+    return `
+      <div class="lab-box">
+        <div class="lab-title"><span>🧪</span><span>互動實驗室 2：水溶液三合一檢測台（LED 導電 ＋ 石蕊試紙 ＋ 蝶豆花瓣汁）</span></div>
+        <div class="lab-desc">選擇一種水溶液，同時觀察 <strong>LED 燈發亮（導電性）</strong>、<strong>紅／藍石蕊試紙</strong>與<strong>蝶豆花瓣汁</strong>的顏色變化！</div>
+        <div class="lab-btn-grid">
+          <button type="button" class="lab-btn active" onclick="runSolutionLab('vinegar', this)">🍶 食用醋（酸性）</button>
+          <button type="button" class="lab-btn" onclick="runSolutionLab('lemon', this)">🍋 檸檬酸水（酸性）</button>
+          <button type="button" class="lab-btn" onclick="runSolutionLab('salt', this)">🧂 食鹽水（中性）</button>
+          <button type="button" class="lab-btn" onclick="runSolutionLab('sugar', this)">🍬 砂糖水（中性）</button>
+          <button type="button" class="lab-btn" onclick="runSolutionLab('pure', this)">💧 純水（中性）</button>
+          <button type="button" class="lab-btn" onclick="runSolutionLab('soda', this)">🧼 小蘇打水（鹼性）</button>
+        </div>
+        <div class="lab-stage">
+          <div class="sol-meter-grid">
+            <div class="sol-meter-card">
+              <div style="font-weight:900; font-size:0.9rem; color:#0369A1;">💡 LED 導電檢測</div>
+              <div class="led-bulb" id="solLedBulb">💡</div>
+              <div id="solLedText" style="font-weight:800; font-size:0.88rem;"></div>
+            </div>
+            <div class="sol-meter-card">
+              <div style="font-weight:900; font-size:0.9rem; color:#0369A1;">📜 紅／藍石蕊試紙</div>
+              <div class="litmus-strips">
+                <div class="litmus-strip" id="stripRed">紅</div>
+                <div class="litmus-strip" id="stripBlue">藍</div>
+              </div>
+              <div id="solLitmusText" style="font-weight:800; font-size:0.86rem;"></div>
+            </div>
+            <div class="sol-meter-card">
+              <div style="font-weight:900; font-size:0.9rem; color:#0369A1;">🌸 蝶豆花瓣汁</div>
+              <div class="bf-cup" id="bfCup"></div>
+              <div id="solBfText" style="font-weight:800; font-size:0.88rem;"></div>
+            </div>
+          </div>
+          <div id="solSummary" style="background:#F0F9FF; border-radius:10px; padding:10px 14px; font-weight:700; color:#0C4A6E;"></div>
+        </div>
+      </div>
+    `;
+  }
+  if (labType === 'animal') {
+    return `
+      <div class="lab-box">
+        <div class="lab-title"><span>🐾</span><span>互動實驗室 3：動物運動・呼吸器官・人體層次與仿生配對</span></div>
+        <div class="lab-desc">點擊下方模擬按鈕，輕鬆記憶手臂彎曲伸直肌肉變化、各類動物呼吸構造與五大仿生發明！</div>
+        <div class="lab-btn-grid">
+          <button type="button" class="lab-btn active" onclick="showAnimalLab('arm_bend', this)">💪 手臂彎曲 vs 伸直</button>
+          <button type="button" class="lab-btn" onclick="showAnimalLab('breath', this)">🫁 動物呼吸器官比較</button>
+          <button type="button" class="lab-btn" onclick="showAnimalLab('levels', this)">🧬 人體組成 5 層次</button>
+          <button type="button" class="lab-btn" onclick="showAnimalLab('biomimic', this)">✈️ 五大仿生發明</button>
+        </div>
+        <div class="lab-stage" id="animalLabOut"></div>
+      </div>
+    `;
+  }
+  return `
+    <div class="lab-box">
+      <div class="lab-title"><span>⚡</span><span>互動實驗室 4：電磁鐵變因控制模擬器（磁力大小 ＆ 磁極方向）</span></div>
+      <div class="lab-desc">自由調整「棒子材質」、「串聯電池數」、「線圈圈數」與「電流方向」，立即觀察吸起迴紋針數量與左右磁極變化！</div>
+      <div class="em-controls">
+        <div class="em-ctrl-card">
+          <label for="emCore">1️⃣ 線圈內放入材質</label>
+          <select id="emCore" class="em-select" onchange="updateElectromagnetLab()">
+            <option value="iron" selected>🔩 鐵棒（可製成電磁鐵）</option>
+            <option value="aluminum">🥢 鋁棒（無法磁化）</option>
+            <option value="wood">🪵 木棒（無法磁化）</option>
+          </select>
+        </div>
+        <div class="em-ctrl-card">
+          <label for="emBatteries">2️⃣ 串聯電池數量</label>
+          <select id="emBatteries" class="em-select" onchange="updateElectromagnetLab()">
+            <option value="0">0 顆（斷電狀態）</option>
+            <option value="1">1 顆電池</option>
+            <option value="2" selected>2 顆串聯電池</option>
+            <option value="3">3 顆串聯電池（最強）</option>
+          </select>
+        </div>
+        <div class="em-ctrl-card">
+          <label for="emCoils">3️⃣ 線圈纏繞圈數</label>
+          <select id="emCoils" class="em-select" onchange="updateElectromagnetLab()">
+            <option value="20">20 圈</option>
+            <option value="50" selected>50 圈</option>
+            <option value="80">80 圈（最密）</option>
+          </select>
+        </div>
+        <div class="em-ctrl-card">
+          <label for="emDir">4️⃣ 電池電流方向</label>
+          <select id="emDir" class="em-select" onchange="updateElectromagnetLab()">
+            <option value="normal" selected>➡️ 正向接法（左 N、右 S）</option>
+            <option value="reverse">⬅️ 電池反接（左 S、右 N）</option>
+          </select>
+        </div>
+      </div>
+      <div class="lab-stage">
+        <div class="em-visual-bar">
+          <span class="em-pole n" id="emLeftPole">左端：N 極</span>
+          <span style="font-weight:900; color:#7DD3FC;" id="emCoilVisual">⚡ 線圈 50 圈 × 2 顆電池 ⚡</span>
+          <span class="em-pole s" id="emRightPole">右端：S 極</span>
+        </div>
+        <div id="emLabResult" style="font-weight:800; color:#0369A1; font-size:0.98rem;"></div>
+      </div>
+    </div>
+  `;
+}
+
+function showWeatherLab(key, btn) {
+  if (btn) { btn.parentElement.querySelectorAll('.lab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  const map = {
+    cloud: '<strong>☁️ 雲與霧的形成：</strong><br>• 兩者皆為水蒸氣遇冷凝結成的小水滴或冰晶，需「<strong>凝結核</strong>」（灰塵／線香煙粒）附著。<br>• 差別在高度：<strong>飄在高空是「雲」、飄在地面附近是「霧」</strong>。<br>• 實驗必考：用<strong>熱水</strong>加快水蒸氣產生，瓶口白煙是「<strong>小水滴</strong>」（不是氣態水蒸氣）。',
+    dew: '<strong>❄️ 露與霜的形成：</strong><br>• <strong>露</strong>：氣溫 > 0℃，水蒸氣在物體表面凝結成<strong>液態小水滴</strong>。<br>• <strong>霜</strong>：氣溫 < 0℃，水蒸氣在物體表面直接凝華成<strong>固態冰晶</strong>（摸起來比露冰）。<br>• 實驗必考：冰塊加<strong>食鹽</strong>可降溫至 0℃ 以下；量溫度時溫度計<strong>不可碰觸杯底</strong>。',
+    front: '<strong>🌀 三大鋒面比較：</strong><br>• <strong>冷鋒</strong>：冷氣團主動推擠暖氣團。<br>• <strong>暖鋒</strong>：暖氣團主動推擠冷氣團。<br>• <strong>滯留鋒（梅雨鋒面）</strong>：約 5～6 月冷暖氣團勢均力敵，會帶來<strong>陰雨連綿、局部大雨或豪雨</strong>。',
+    typhoon: '<strong>🌪️ 地面天氣圖、衛星雲圖與颱風：</strong><br>• <strong>地面天氣圖</strong>：看得到 H（高氣壓）、L（低氣壓）、等壓線（單位：<strong>百帕</strong>）與鋒面；<strong>看不到氣溫高低</strong>。<br>• <strong>衛星雲圖</strong>：看雲層分布（雲層厚最不可能是晴天），看不到等壓線。<br>• <strong>颱風</strong>：夏秋於<strong>熱帶海洋</strong>形成，等壓線密集，行進路線圖可預測路徑與強度，但看不到<strong>降雨量</strong>。',
+    climate: '<strong>🌍 溫室氣體、碳足跡與水足跡：</strong><br>• <strong>溫室氣體</strong>：二氧化碳、水蒸氣、甲烷（<strong>氮氣不是</strong>！）。牛羊畜牧排放<strong>甲烷</strong>，火力發電排放二氧化碳。<br>• <strong>無關氣候變遷</strong>：<strong>地震</strong>（屬板塊運動）。<br>• <strong>碳足跡</strong>＝產品生命週期溫室氣體總和；<strong>水足跡</strong>＝直接與間接用水量。'
+  };
+  const out = document.getElementById('weatherLabOut');
+  if (out) out.innerHTML = map[key] || '';
+}
+
+function runSolutionLab(kind, btn) {
+  if (btn) { btn.parentElement.querySelectorAll('.lab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  const data = {
+    vinegar: { name: '食用醋', acidType: '酸性', led: true, redColor: '#EF4444', blueColor: '#EF4444', litmusText: '藍變紅、紅不變', bfColor: '#9333EA', bfText: '變紫色（酸性）', note: '食用醋是酸性水溶液，容易導電（LED 亮），會使藍色石蕊試紙變紅、蝶豆花汁變紫色！' },
+    lemon: { name: '檸檬酸水', acidType: '酸性', led: true, redColor: '#EF4444', blueColor: '#EF4444', litmusText: '藍變紅、紅不變', bfColor: '#9333EA', bfText: '變紫色（酸性）', note: '檸檬酸水屬酸性，可用來清洗熱水瓶內鹼性水垢，遇蝶豆花汁呈紫色！' },
+    salt: { name: '食鹽水', acidType: '中性', led: true, redColor: '#EF4444', blueColor: '#2563EB', litmusText: '紅藍皆不變色', bfColor: '#2563EB', bfText: '維持藍色（中性）', note: '超高頻陷阱！食鹽水雖然是「中性」（石蕊不變色、蝶豆花維持藍色），但它「非常容易導電（LED 亮）」！' },
+    sugar: { name: '砂糖水', acidType: '中性', led: false, redColor: '#EF4444', blueColor: '#2563EB', litmusText: '紅藍皆不變色', bfColor: '#2563EB', bfText: '維持藍色（中性）', note: '砂糖水是中性水溶液，不易導電（LED 不亮），且溶解後仍保有原本甜味！' },
+    pure: { name: '純水', acidType: '中性', led: false, redColor: '#EF4444', blueColor: '#2563EB', litmusText: '紅藍皆不變色', bfColor: '#2563EB', bfText: '維持藍色（中性）', note: '純水是中性，不易導電（LED 不亮），也是配製各種待測水溶液與稀釋濃溶液的標準溶劑。' },
+    soda: { name: '小蘇打水', acidType: '鹼性', led: true, redColor: '#2563EB', blueColor: '#2563EB', litmusText: '紅變藍、藍不變', bfColor: '#10B981', bfText: '變綠色（鹼性）', note: '小蘇打水是鹼性水溶液，容易導電（LED 亮），會使紅色石蕊試紙變藍、蝶豆花汁變綠色！' }
+  };
+  const d = data[kind];
+  const bulb = document.getElementById('solLedBulb');
+  const ledTxt = document.getElementById('solLedText');
+  const sRed = document.getElementById('stripRed');
+  const sBlue = document.getElementById('stripBlue');
+  const litTxt = document.getElementById('solLitmusText');
+  const bfCup = document.getElementById('bfCup');
+  const bfTxt = document.getElementById('solBfText');
+  const sum = document.getElementById('solSummary');
+  if (!bulb) return;
+
+  bulb.classList.toggle('on', d.led);
+  ledTxt.textContent = d.led ? '✅ 發亮（容易導電）' : '⚫ 不亮（不易導電）';
+  ledTxt.style.color = d.led ? '#059669' : '#64748B';
+  sRed.style.backgroundColor = d.redColor;
+  sBlue.style.backgroundColor = d.blueColor;
+  litTxt.textContent = d.litmusText;
+  bfCup.style.backgroundColor = d.bfColor;
+  bfTxt.textContent = d.bfText;
+  sum.innerHTML = `📌 <strong>${d.name}（${d.acidType}）</strong>：${d.note}`;
+}
+
+function showAnimalLab(key, btn) {
+  if (btn) { btn.parentElement.querySelectorAll('.lab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  const map = {
+    arm_bend: '<strong>💪 人類手臂運動原理（必考！）：</strong><br>• <strong>手臂彎曲</strong>：<strong>內側肌肉收縮</strong>（變粗變硬）、外側肌肉舒張，拉動骨骼向上彎曲。<br>• <strong>手臂伸直</strong>：<strong>外側肌肉收縮</strong>、內側肌肉舒張。<br>• <strong>無骨骼動物</strong>：章魚（肌肉腕足）、蝸牛（腹足）、河蚌（斧足）、蚯蚓（肌肉蠕動）。',
+    breath: '<strong>🫁 不同動物的主要呼吸器官：</strong><br>• <strong>用「肺」呼吸</strong>：人類、狗、貓等哺乳類與鳥類（吸入路徑：<strong>鼻 ➔ 氣管 ➔ 肺</strong>，呼出較多二氧化碳使澄清石灰水變混濁）。<br>• <strong>用「鰓」呼吸</strong>：鯉魚、金魚等魚類。<br>• <strong>用「氣管」呼吸</strong>：蝗蟲等昆蟲。',
+    levels: '<strong>🧬 生物體組成 5 層次（由小到大必考！）：</strong><br><div style="background:#EEF2FF; padding:10px 14px; border-radius:10px; font-weight:900; color:#3730A3; margin-top:6px;">細胞（最小單位） ➔ 組織 ➔ 器官 ➔ 器官系統 ➔ 個體</div>',
+    biomimic: '<strong>✈️ 五大經典仿生發明配對：</strong><br>• 🐦 鳥的翅膀 ➔ <strong>飛機</strong>　｜　🐟 魚的鰭 ➔ <strong>船槳</strong><br>• 🐙 章魚的腕足 ➔ <strong>吸盤</strong>　｜　🐸 動物的蹼 ➔ <strong>蛙鞋</strong><br>• 🐚 鸚鵡螺 ➔ <strong>潛水艇</strong>'
+  };
+  const out = document.getElementById('animalLabOut');
+  if (out) out.innerHTML = map[key] || '';
+}
+
+function updateElectromagnetLab() {
+  const core = document.getElementById('emCore')?.value || 'iron';
+  const bat = parseInt(document.getElementById('emBatteries')?.value || '2', 10);
+  const coils = parseInt(document.getElementById('emCoils')?.value || '50', 10);
+  const dir = document.getElementById('emDir')?.value || 'normal';
+  const leftEl = document.getElementById('emLeftPole');
+  const rightEl = document.getElementById('emRightPole');
+  const visual = document.getElementById('emCoilVisual');
+  const res = document.getElementById('emLabResult');
+  if (!leftEl || !res) return;
+
+  visual.textContent = `⚡ 線圈 ${coils} 圈 × ${bat} 顆串聯電池 ⚡`;
+
+  if (bat === 0) {
+    leftEl.className = 'em-pole off'; leftEl.textContent = '左端：無磁性';
+    rightEl.className = 'em-pole off'; rightEl.textContent = '右端：無磁性';
+    res.innerHTML = '🔌 <strong>斷電狀態（吸起 0 根迴紋針）</strong>：電磁鐵只有在通電時才具磁性，斷電後磁力就會消失！';
+    return;
+  }
+
+  if (core !== 'iron') {
+    const matName = core === 'aluminum' ? '鋁棒' : '木棒';
+    leftEl.className = 'em-pole off'; leftEl.textContent = '左端：磁力極弱';
+    rightEl.className = 'em-pole off'; rightEl.textContent = '右端：磁力極弱';
+    res.innerHTML = `⚠️ <strong>放入「${matName}」無法製成電磁鐵（吸起 0 根迴紋針）</strong>：單純通電線圈磁力不足以吸起迴紋針，必須放入「<strong>鐵棒</strong>」！`;
+    return;
+  }
+
+  const clips = Math.round(bat * (coils / 10));
+  if (dir === 'normal') {
+    leftEl.className = 'em-pole n'; leftEl.textContent = '左端：N 極';
+    rightEl.className = 'em-pole s'; rightEl.textContent = '右端：S 極';
+  } else {
+    leftEl.className = 'em-pole s'; leftEl.textContent = '左端：S 極';
+    rightEl.className = 'em-pole n'; rightEl.textContent = '右端：N 極';
+  }
+
+  res.innerHTML = `🧲 <strong>電磁鐵運作中！預估可吸起約 ${clips} 根迴紋針</strong><br>
+    • 磁極狀態：${dir === 'normal' ? '正向通電（左 N 極、右 S 極）' : '電池反接（電流反向 ➔ 磁極對調為 左 S 極、右 N 極！）'}<br>
+    • 實驗發現：增加串聯電池數或增加線圈圈數，磁力就會明顯變強！`;
+}
+
+// --- 單元與段考渲染 ---
+let mockState = { questions: [], index: 0, score: 0, correct: 0, answered: false, label: '期中評量（第1~2單元）' };
+
+function switchTab(idx) {
+  playSound('click');
+  activeTab = idx;
+  document.querySelectorAll('.unit-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  if (idx < 4) {
+    renderUnit(idx);
+  } else {
+    startMockExam('midterm');
+  }
+}
+
+function renderUnit(uIdx) {
+  const unit = INLINE_CURRICULUM[uIdx];
+  const stage = document.getElementById('mainStage');
+  const letters = ['A', 'B', 'C', 'D'];
+
+  let html = `
+    <div class="section-card">
+      <div class="card-header">
+        <h2 class="card-title"><span>${unit.icon}</span><span>${unit.title}</span></h2>
+        <span class="badge-tag">3 大活動重點 ＋ 互動實驗室 ＋ ${unit.quiz.length} 題真題</span>
+      </div>
+      <p style="color:var(--text-muted); margin-bottom:16px; font-size:0.98rem;">${unit.subtitle}</p>
+
+      <div class="topic-grid">
+        ${unit.topics.map(t => `
+          <div class="topic-card">
+            <h3>📘 ${t.name}</h3>
+            <p class="topic-summary">${t.summary}</p>
+            <ul class="kp-list">
+              ${t.key_points.map(kp => `<li>✅ ${kp}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
+
+      ${getUnitLabHtml(unit.labType)}
+
+      <h3 style="margin:18px 0 8px; color:var(--primary-dark); font-size:1.15rem;">🗂️ 核心科學名詞速查卡</h3>
+      <div class="vocab-grid">
+        ${unit.vocab.map(v => `
+          <div class="vocab-card">
+            <div class="vocab-word">📌 ${v.word}</div>
+            <div class="vocab-meaning">${v.meaning}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3 style="margin:22px 0 12px; color:var(--text-main); font-size:1.18rem;">✏️ 康軒練習簿、素養校卷與新挑戰真題闖關（選項自動隨機化）</h3>
+      <div class="quiz-list">
+        ${unit.quiz.map((q, qIdx) => {
+          const opts = shuffleArr(q.options);
+          return `
+            <div class="quiz-item" id="uQuiz_${uIdx}_${qIdx}">
+              <div class="quiz-header">
+                <div class="quiz-badge">${unit.icon}</div>
+                <div style="flex:1;">
+                  <span class="quiz-qnum">第 ${qIdx + 1} 題</span>
+                  <div class="quiz-text">${q.q}</div>
+                </div>
+              </div>
+              <div class="quiz-options">
+                ${opts.map((opt, oIdx) => `
+                  <button type="button" class="quiz-opt-btn" data-opt="${encodeURIComponent(opt)}" onclick="checkUnitQuiz(${uIdx}, ${qIdx}, this, '${encodeURIComponent(opt)}', '${encodeURIComponent(q.ans)}')">
+                    <span class="quiz-opt-letter">${letters[oIdx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="quiz-explain" id="uExp_${uIdx}_${qIdx}">
+                <strong>⚡ 電寶科學家解析：</strong>${q.steps}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  stage.innerHTML = html;
+  if (unit.labType === 'weather') showWeatherLab('cloud');
+  if (unit.labType === 'solution') runSolutionLab('vinegar');
+  if (unit.labType === 'animal') showAnimalLab('arm_bend');
+  if (unit.labType === 'electromagnet') updateElectromagnetLab();
+}
+
+function checkUnitQuiz(uIdx, qIdx, btn, encSel, encAns) {
+  const sel = decodeURIComponent(encSel);
+  const ans = decodeURIComponent(encAns);
+  const card = document.getElementById(`uQuiz_${uIdx}_${qIdx}`);
+  const exp = document.getElementById(`uExp_${uIdx}_${qIdx}`);
+  card.querySelectorAll('.quiz-opt-btn').forEach(b => {
+    b.disabled = true;
+    if (decodeURIComponent(b.dataset.opt) === ans) b.classList.add('correct-opt');
+  });
+  if (sel === ans) {
+    card.classList.add('correct-item');
+    playSound('correct');
+    addScore(10);
+    updateMascot('🎯 答對了！這個六年級自然考點完全拿捏！', 'cheer');
+  } else {
+    btn.classList.add('wrong-opt');
+    card.classList.add('wrong-item');
+    playSound('wrong');
+    resetCombo();
+    updateMascot('⚡ 沒關係，看看電寶解析，馬上把陷阱記起來！', 'encourage');
+  }
+  exp.style.display = 'block';
+}
+
+function startMockExam(scope) {
+  let pool = [];
+  if (scope === 'midterm') {
+    pool = [...INLINE_CURRICULUM[0].quiz, ...INLINE_CURRICULUM[1].quiz];
+    mockState.label = '期中評量模擬（第 1～2 單元：天氣與水溶液）';
+  } else if (scope === 'final') {
+    pool = [...INLINE_CURRICULUM[2].quiz, ...INLINE_CURRICULUM[3].quiz];
+    mockState.label = '期末評量模擬（第 3～4 單元：動物與電磁作用）';
+  } else {
+    pool = INLINE_CURRICULUM.flatMap(u => u.quiz);
+    mockState.label = '6上自然全冊總挑戰（第 1～4 單元綜合）';
+  }
+  const count = scope === 'all' ? 20 : 15;
+  mockState.questions = shuffleArr(pool).slice(0, count);
+  mockState.index = 0;
+  mockState.score = 0;
+  mockState.correct = 0;
+  mockState.answered = false;
+  renderMockQuestion();
+}
+
+function renderMockQuestion() {
+  const stage = document.getElementById('mainStage');
+  const q = mockState.questions[mockState.index];
+  const letters = ['A', 'B', 'C', 'D'];
+  const opts = shuffleArr(q.options);
+
+  stage.innerHTML = `
+    <div class="section-card">
+      <div class="card-header">
+        <h2 class="card-title"><span>🏆</span><span>${mockState.label}</span></h2>
+        <span class="badge-tag">第 ${mockState.index + 1} / ${mockState.questions.length} 題</span>
+      </div>
+      <div class="lab-btn-grid" style="margin-bottom:16px;">
+        <button type="button" class="lab-btn" onclick="startMockExam('midterm')">📘 期中評量（1~2單元 15題）</button>
+        <button type="button" class="lab-btn" onclick="startMockExam('final')">📗 期末評量（3~4單元 15題）</button>
+        <button type="button" class="lab-btn" onclick="startMockExam('all')">🏆 全冊總挑戰（1~4單元 20題）</button>
+      </div>
+      <div class="quiz-item" id="mockCard">
+        <div class="quiz-header">
+          <div class="quiz-badge">📝</div>
+          <div style="flex:1;">
+            <span class="quiz-qnum">段考模擬第 ${mockState.index + 1} 題</span>
+            <div class="quiz-text">${q.q}</div>
+          </div>
+        </div>
+        <div class="quiz-options">
+          ${opts.map((opt, idx) => `
+            <button type="button" class="quiz-opt-btn" data-opt="${encodeURIComponent(opt)}" onclick="checkMockAns(this, '${encodeURIComponent(opt)}', '${encodeURIComponent(q.ans)}')">
+              <span class="quiz-opt-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-explain" id="mockExp"><strong>⚡ 電寶科學家解析：</strong>${q.steps}</div>
+      </div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-primary" id="mockNextBtn" style="display:none;" onclick="nextMockQuestion()">
+          ${mockState.index === mockState.questions.length - 1 ? '查看模擬考成績 🏆 (Enter)' : '下一題 ➡️ (Enter)'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function checkMockAns(btn, encSel, encAns) {
+  if (mockState.answered) return;
+  mockState.answered = true;
+  const sel = decodeURIComponent(encSel);
+  const ans = decodeURIComponent(encAns);
+  const card = document.getElementById('mockCard');
+  card.querySelectorAll('.quiz-opt-btn').forEach(b => {
+    b.disabled = true;
+    if (decodeURIComponent(b.dataset.opt) === ans) b.classList.add('correct-opt');
+  });
+  if (sel === ans) {
+    card.classList.add('correct-item');
+    mockState.correct++;
+    mockState.score += Math.round(100 / mockState.questions.length);
+    playSound('correct');
+    addScore(10);
+  } else {
+    btn.classList.add('wrong-opt');
+    card.classList.add('wrong-item');
+    playSound('wrong');
+    resetCombo();
+  }
+  document.getElementById('mockExp').style.display = 'block';
+  document.getElementById('mockNextBtn').style.display = 'inline-block';
+}
+
+function nextMockQuestion() {
+  mockState.index++;
+  mockState.answered = false;
+  if (mockState.index >= mockState.questions.length) {
+    const pct = Math.round((mockState.correct / mockState.questions.length) * 100);
+    if (pct >= 80 && typeof confetti === 'function') {
+      confetti({ particleCount: 110, spread: 80, origin: { y: 0.6 } });
+    }
+    document.getElementById('mainStage').innerHTML = `
+      <div class="section-card" style="text-align:center; padding:32px 20px;">
+        <div style="font-size:4.2rem; margin-bottom:10px;">${pct >= 80 ? '🏆' : '⚡'}</div>
+        <h2 style="font-size:1.8rem; font-weight:900; color:var(--primary-dark); margin-bottom:8px;">${mockState.label} 完成！</h2>
+        <div style="font-size:2.8rem; font-weight:900; color:#D97706; margin:12px 0;">${pct} 分</div>
+        <p style="color:var(--text-muted); margin-bottom:20px;">共答對 ${mockState.correct} / ${mockState.questions.length} 題</p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="startMockExam('midterm')">📘 重考期中評量</button>
+          <button type="button" class="btn-primary" onclick="startMockExam('final')">📗 重考期末評量</button>
+          <button type="button" class="btn-primary" onclick="startMockExam('all')">🏆 挑戰全冊 20 題</button>
+        </div>
+      </div>
+    `;
+  } else {
+    renderMockQuestion();
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.isComposing) return;
+  if (activeTab === 4 && e.key === 'Enter' && mockState.answered) {
+    e.preventDefault();
+    nextMockQuestion();
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateMascot('嗨！我是電寶科學家 ⚡ 一起挑戰天氣、水溶液、仿生與電磁鐵吧！', 'happy');
+  nextArcadeRound();
+  renderUnit(0);
+});
+</script>
+</body>
+</html>

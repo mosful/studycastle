@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>國小 3 上數學 第 8 單元：分數王國 | 學習城堡</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -504,6 +505,456 @@
             box-shadow: 0 12px 24px rgba(249, 115, 22, 0.5);
             border-color: #FBBF24;
         }
+
+        /* 🦋 8-5 分數比大小三大心法與蝴蝶法 */
+        .compare-rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .compare-rule-card {
+            background: #FFFBF5;
+            border: 2px solid #FED7AA;
+            border-radius: var(--radius-md);
+            padding: 18px;
+            position: relative;
+        }
+
+        .compare-rule-card.butterfly-featured {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 55%, #ECFEFF 100%);
+            border: 2px solid #FB923C;
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.12);
+        }
+
+        .rule-step-pill {
+            display: inline-block;
+            background: #EA580C;
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .rule-formula-chip {
+            display: inline-block;
+            background: #FFFFFF;
+            border: 1.5px solid #FDBA74;
+            color: #C2410C;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 10px;
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* 🎬 可愛動畫影片解說劇場 */
+        .butterfly-theater {
+            background: linear-gradient(180deg, #FFFBF5 0%, #FFF7ED 100%);
+            border: 3px solid #FB923C;
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 36px;
+            box-shadow: 0 14px 32px rgba(234, 88, 12, 0.16);
+        }
+
+        .theater-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .theater-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: #C2410C;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theater-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .preset-pill {
+            background: #FFFFFF;
+            color: #9A3412;
+            border: 2px solid #FDBA74;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-pill:hover, .preset-pill.active {
+            background: #EA580C;
+            color: #FFFFFF;
+            border-color: #EA580C;
+            transform: translateY(-1px);
+        }
+
+        .video-screen-frame {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            border-radius: 20px;
+            padding: 14px;
+            border: 4px solid #FDBA74;
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(15, 23, 42, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-top-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #FED7AA;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            padding: 0 6px;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #34D399;
+            margin-right: 6px;
+            animation: sparklePulse 1.4s infinite;
+        }
+
+        .video-svg-wrap {
+            background: linear-gradient(180deg, #FFFDF7 0%, #FEF3C7 100%);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid #FDE68A;
+        }
+
+        #butterflyVideoSvg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-subtitle-bar {
+            margin-top: 12px;
+            background: rgba(15, 23, 42, 0.88);
+            color: #FFFBEB;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(253, 186, 116, 0.5);
+            font-size: 1.02rem;
+            font-weight: 600;
+            line-height: 1.55;
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .video-timeline {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timeline-track {
+            flex: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .timeline-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #FB923C, #FACC15, #34D399);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .step-dots-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .step-dot-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #E2E8F0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .step-dot-btn.active {
+            background: #F59E0B;
+            color: #1C1917;
+            border-color: #FDE047;
+        }
+
+        .video-controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .vctrl-btn {
+            background: #FFFFFF;
+            color: #9A3412;
+            border: 2px solid #FDBA74;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .vctrl-btn:hover {
+            background: #FFEDD5;
+            transform: translateY(-1px);
+        }
+
+        .vctrl-btn.primary {
+            background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+            color: #FFFFFF;
+            border-color: #EA580C;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+        }
+
+        .vctrl-btn.voice-on {
+            background: #DCFCE7;
+            color: #166534;
+            border-color: #4ADE80;
+        }
+
+        /* 🦋 蝴蝶法互動實驗機 & 快閃挑戰 */
+        .butterfly-lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+
+        .butterfly-lab-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            border: 2px solid #FED7AA;
+            box-shadow: var(--shadow);
+        }
+
+        .frac-picker-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 14px 0;
+        }
+
+        .frac-stepper-box {
+            background: #FFF7ED;
+            border: 2px solid #FDBA74;
+            border-radius: 16px;
+            padding: 12px 16px;
+            text-align: center;
+            min-width: 126px;
+        }
+
+        .frac-stepper-box.right-box {
+            background: #F0F9FF;
+            border-color: #7DD3FC;
+        }
+
+        .stepper-ctrl {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 4px 0;
+        }
+
+        .step-mini-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: #EA580C;
+            color: #FFFFFF;
+            font-weight: 900;
+            font-size: 1rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .right-box .step-mini-btn {
+            background: #0284C7;
+        }
+
+        .step-num-val {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        .frac-divider-line {
+            height: 3px;
+            background: #44403C;
+            margin: 6px 10px;
+            border-radius: 2px;
+        }
+
+        .lab-result-banner {
+            background: linear-gradient(135deg, #FFF7ED 0%, #ECFEFF 100%);
+            border: 2px dashed #FB923C;
+            border-radius: 14px;
+            padding: 14px 16px;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .compare-choice-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 18px 0 12px;
+        }
+
+        .compare-sign-btn {
+            width: 74px;
+            height: 64px;
+            border-radius: 18px;
+            border: 3px solid #FDBA74;
+            background: #FFF7ED;
+            color: #C2410C;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .compare-sign-btn:hover:not(:disabled) {
+            background: #EA580C;
+            color: #FFFFFF;
+            transform: translateY(-3px) scale(1.06);
+        }
+
+        .compare-sign-btn.correct {
+            background: #22C55E;
+            color: #FFFFFF;
+            border-color: #16A34A;
+        }
+
+        .compare-sign-btn.wrong {
+            background: #EF4444;
+            color: #FFFFFF;
+            border-color: #DC2626;
+        }
+
+        .battle-stage-box {
+            background: #FFFBF5;
+            border: 2px solid #FED7AA;
+            border-radius: 18px;
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        .battle-frac-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 10px 0;
+        }
+
+        .battle-frac-card {
+            background: #FFFFFF;
+            border: 3px solid #FB923C;
+            border-radius: 16px;
+            padding: 10px 22px;
+            min-width: 86px;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.12);
+        }
+
+        .battle-frac-card.right-card {
+            border-color: #0EA5E9;
+        }
+
+        .battle-qmark {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #FEF3C7;
+            border: 3px dashed #D97706;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: #B45309;
+        }
+
+        @keyframes wingFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(2deg); }
+        }
+
+        @keyframes sparklePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(1.18); }
+        }
+
+        .mascot-float {
+            animation: wingFloat 2.4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @media (max-width: 640px) {
+            .butterfly-theater {
+                padding: 18px 14px;
+            }
+            .video-subtitle-bar {
+                font-size: 0.92rem;
+                padding: 12px;
+            }
+            .compare-sign-btn {
+                width: 64px;
+                height: 56px;
+                font-size: 1.7rem;
+            }
+        }
+    
     
     </style>
 </head>
@@ -605,23 +1056,216 @@
             </div>
         </div>
 
-        <!-- 觀念 5 寬幅展示：同分母分數大小比較 -->
+        <!-- 觀念 5 寬幅展示：分數比大小三大心法與蝴蝶法 -->
         <div class="card" style="margin-bottom: 32px;">
             <div class="card-title">
-                <div class="card-icon">⚖️</div>
-                <span>8-5 同分母分數的大小比較法則</span>
+                <div class="card-icon">🦋</div>
+                <span>8-5 分數比大小三大心法與「蝴蝶法」算式秘笈</span>
             </div>
-            <p>在三年級階段，當<strong>「分母相同」</strong>時，代表每等份都切得一樣大：</p>
-            <div style="background: #FFF7ED; border: 2px solid #FDBA74; border-radius: var(--radius-md); padding: 20px; margin-top: 12px;">
-                <div style="font-size: 1.25rem; font-weight: 800; color: #C2410C; margin-bottom: 8px;">
-                    ✨ 黃金法則：分母相同時，分子越大，分數就越大！
+            <p>比較兩個分數誰比較大，只要記住這 <strong>3 招超能力</strong>，不管分母一不一樣都能秒殺！</p>
+
+            <div class="compare-rules-grid">
+                <div class="compare-rule-card">
+                    <span class="rule-step-pill">心法 ① 同分母</span>
+                    <div style="font-size: 1.08rem; font-weight: 800; color: #C2410C;">分母相同 → 分子越大就越大</div>
+                    <p style="font-size: 0.92rem; color: #57534E; margin-top: 6px;">
+                        每一片都切得一樣大，拿越多片當然越多！
+                    </p>
+                    <div class="rule-formula-chip">5/8 ＞ 3/8（5 片 ＞ 3 片）</div>
                 </div>
-                <p style="font-size: 1rem; color: #44403C;">
-                    例如：5/8 個披薩 ＞ 3/8 個披薩，因為 5 個 1/8 比 3 個 1/8 還要多！<br>
-                    再例如：7/10 條彩帶 ＞ 4/10 條彩帶。
-                </p>
+
+                <div class="compare-rule-card">
+                    <span class="rule-step-pill" style="background: #0284C7;">心法 ② 同分子</span>
+                    <div style="font-size: 1.08rem; font-weight: 800; color: #0369A1;">分子相同 → 分母越小反而越大</div>
+                    <p style="font-size: 0.92rem; color: #57534E; margin-top: 6px;">
+                        同樣拿 1 塊蛋糕，分給越少人，每人分到的就越大塊！
+                    </p>
+                    <div class="rule-formula-chip" style="border-color: #7DD3FC; color: #0369A1;">1/3 ＞ 1/5（切 3 份比切 5 份大）</div>
+                </div>
+
+                <div class="compare-rule-card butterfly-featured">
+                    <span class="rule-step-pill" style="background: linear-gradient(135deg, #EA580C, #EC4899);">心法 ③ 萬用必殺技：蝴蝶法 🦋</span>
+                    <div style="font-size: 1.08rem; font-weight: 800; color: #9A3412;">交叉相乘寫在觸角上，比觸角大小！</div>
+                    <p style="font-size: 0.92rem; color: #44403C; margin-top: 6px;">
+                        • <strong style="color: #EA580C;">左翅膀</strong>：左分子 × 右分母 → 寫左觸角<br>
+                        • <strong style="color: #0284C7;">右翅膀</strong>：右分子 × 左分母 → 寫右觸角<br>
+                        哪邊觸角數字大，那邊分數就大；一樣大就是 <strong>＝</strong>！
+                    </p>
+                    <div class="rule-formula-chip">例：2/3 vs 3/5 → 左 2×5=10 ＞ 右 3×3=9 → 2/3 ＞ 3/5</div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 16px; margin-bottom: 0; font-size: 0.95rem;">
+                💡 <strong>小蝶老師偷偷告訴你原理：</strong>蝴蝶法其實是幫兩個分數偷偷「通分」成相同的分母（分母 1 × 分母 2），左觸角與右觸角就是通分後的新分子，所以直接比觸角數字就行囉！
             </div>
         </div>
+
+        <!-- 🎬 可愛動畫影片解說劇場：小蝶老師的蝴蝶法魔法教室 -->
+        <section class="butterfly-theater" id="butterflyVideoTheater">
+            <div class="theater-header">
+                <div class="theater-title">
+                    <span>🎬</span>
+                    <span>可愛動畫解說劇場：《小蝶老師的蝴蝶法魔法教室》</span>
+                </div>
+                <span style="background: #FEF3C7; color: #B45309; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; border: 1px solid #FCD34D;">
+                    🦋 5 幕互動動畫＋中文語音旁白
+                </span>
+            </div>
+
+            <div class="theater-presets" id="theaterPresetsRow">
+                <button class="preset-pill active" onclick="selectVideoExample(0)">🍕 範例 1：2/3 vs 3/5（大於）</button>
+                <button class="preset-pill" onclick="selectVideoExample(1)">🍰 範例 2：3/4 vs 5/6（小於）</button>
+                <button class="preset-pill" onclick="selectVideoExample(2)">✨ 範例 3：2/4 vs 3/6（一樣大！）</button>
+                <button class="preset-pill" onclick="selectVideoExample(3)">🎂 範例 4：1/3 vs 1/4（同分子驗證）</button>
+            </div>
+
+            <div class="video-screen-frame">
+                <div class="video-top-badge">
+                    <span><span class="live-dot"></span>小蝶老師動畫頻道 • HD 互動教學</span>
+                    <span id="videoSceneIndicator">第 1 / 5 幕：提出問題</span>
+                </div>
+
+                <div class="video-svg-wrap">
+                    <svg id="butterflyVideoSvg" viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="蝴蝶法分數比大小可愛動畫解說"></svg>
+                </div>
+
+                <div class="video-subtitle-bar">
+                    <span style="font-size: 1.5rem; flex-shrink: 0;">🦋</span>
+                    <span id="videoSubtitleText">嗨！我是小蝶老師！按下「▶ 播放動畫」，跟我一起用可愛的蝴蝶翅膀，3 秒破解分數比大小吧！</span>
+                </div>
+
+                <div class="video-timeline">
+                    <span id="videoTimeLabel" style="color: #FDE68A; font-size: 0.82rem; font-weight: 700; min-width: 52px;">01 / 05</span>
+                    <div class="timeline-track">
+                        <div class="timeline-fill" id="videoProgressFill" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <div class="step-dots-row" id="videoStepDots">
+                    <button class="step-dot-btn active" onclick="jumpVideoStep(0)">① 題目登場</button>
+                    <button class="step-dot-btn" onclick="jumpVideoStep(1)">② 畫左翅膀</button>
+                    <button class="step-dot-btn" onclick="jumpVideoStep(2)">③ 畫右翅膀</button>
+                    <button class="step-dot-btn" onclick="jumpVideoStep(3)">④ 觸角大PK</button>
+                    <button class="step-dot-btn" onclick="jumpVideoStep(4)">⑤ 披薩驗證</button>
+                </div>
+            </div>
+
+            <div class="video-controls-bar">
+                <button class="vctrl-btn primary" id="btnPlayPause" onclick="toggleVideoPlay()">▶ 播放動畫</button>
+                <button class="vctrl-btn" onclick="stepVideo(-1)">⏮ 上一步</button>
+                <button class="vctrl-btn" onclick="stepVideo(1)">⏭ 下一步</button>
+                <button class="vctrl-btn" onclick="replayVideo()">🔄 從頭重播</button>
+                <button class="vctrl-btn voice-on" id="btnVoiceToggle" onclick="toggleVoiceNarration()">🔊 語音旁白：開</button>
+            </div>
+        </section>
+
+        <!-- 🦋 互動工具：蝴蝶法自由實驗機 + 快閃比大小挑戰 -->
+        <section class="butterfly-lab-grid">
+            <!-- 左卡：蝴蝶法算式自由實驗機 -->
+            <div class="butterfly-lab-card">
+                <div class="card-title" style="margin-bottom: 10px;">
+                    <div class="card-icon">🧪</div>
+                    <span>蝴蝶法算式自由實驗機</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-gray);">
+                    自己調整左右兩個分數，看看蝴蝶翅膀怎麼交叉相乘比大小！
+                </p>
+
+                <div class="frac-picker-row">
+                    <div class="frac-stepper-box">
+                        <div style="font-size: 0.78rem; font-weight: 800; color: #EA580C;">左邊分數</div>
+                        <div class="stepper-ctrl">
+                            <button class="step-mini-btn" onclick="adjustLabFrac('n1', -1)">−</button>
+                            <span class="step-num-val" id="labN1">2</span>
+                            <button class="step-mini-btn" onclick="adjustLabFrac('n1', 1)">+</button>
+                        </div>
+                        <div class="frac-divider-line"></div>
+                        <div class="stepper-ctrl">
+                            <button class="step-mini-btn" onclick="adjustLabFrac('d1', -1)">−</button>
+                            <span class="step-num-val" id="labD1">3</span>
+                            <button class="step-mini-btn" onclick="adjustLabFrac('d1', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div id="labSignBadge" style="font-family: 'Fredoka', sans-serif; font-size: 2.2rem; font-weight: 900; color: #EA580C;">＞</div>
+
+                    <div class="frac-stepper-box right-box">
+                        <div style="font-size: 0.78rem; font-weight: 800; color: #0284C7;">右邊分數</div>
+                        <div class="stepper-ctrl">
+                            <button class="step-mini-btn" onclick="adjustLabFrac('n2', -1)">−</button>
+                            <span class="step-num-val" id="labN2">3</span>
+                            <button class="step-mini-btn" onclick="adjustLabFrac('n2', 1)">+</button>
+                        </div>
+                        <div class="frac-divider-line"></div>
+                        <div class="stepper-ctrl">
+                            <button class="step-mini-btn" onclick="adjustLabFrac('d2', -1)">−</button>
+                            <span class="step-num-val" id="labD2">5</span>
+                            <button class="step-mini-btn" onclick="adjustLabFrac('d2', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #FFFDF7; border-radius: 14px; border: 1.5px solid #FED7AA; padding: 6px;">
+                    <svg id="butterflyLabSvg" viewBox="0 0 360 190" style="width: 100%; height: auto; display: block;"></svg>
+                </div>
+
+                <div class="lab-result-banner" id="labResultText">
+                    🧡 左翅膀 2 × 5 ＝ <strong>10</strong>　vs　💙 右翅膀 3 × 3 ＝ <strong>9</strong><br>
+                    因為 10 ＞ 9，所以 <strong>2/3 ＞ 3/5</strong>！
+                </div>
+            </div>
+
+            <!-- 右卡：蝴蝶法比大小快閃挑戰 -->
+            <div class="butterfly-lab-card">
+                <div class="card-title" style="margin-bottom: 10px; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="card-icon">⚡</div>
+                        <span>蝴蝶法比大小快閃挑戰</span>
+                    </div>
+                    <span style="font-size: 0.88rem; background: #FFEDD5; color: #C2410C; padding: 4px 10px; border-radius: 999px;">
+                        得分 <strong id="battleScore">0</strong>｜連勝 <strong id="battleStreak">0</strong>
+                    </span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-gray); margin-bottom: 12px;">
+                    心算左右蝴蝶翅膀的乘積，快速選出正確的 <strong>＞、＝、＜</strong>！（24 題洗牌不重複）
+                </p>
+
+                <div class="battle-stage-box">
+                    <div id="battleHintTag" style="display: inline-block; background: #FEF3C7; color: #B45309; font-size: 0.8rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
+                        🦋 異分母蝴蝶挑戰
+                    </div>
+                    <div class="battle-frac-display">
+                        <div class="battle-frac-card">
+                            <div class="fraction-math-display" style="margin: 0; font-size: 2rem; color: #C2410C;">
+                                <span class="frac-num" id="battleN1" style="border-color: #C2410C;">2</span>
+                                <span class="frac-den" id="battleD1">3</span>
+                            </div>
+                        </div>
+                        <div class="battle-qmark" id="battleCenterSign">？</div>
+                        <div class="battle-frac-card right-card">
+                            <div class="fraction-math-display" style="margin: 0; font-size: 2rem; color: #0369A1;">
+                                <span class="frac-num" id="battleN2" style="border-color: #0369A1;">3</span>
+                                <span class="frac-den" id="battleD2">5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="compare-choice-row" id="battleBtnRow">
+                        <button class="compare-sign-btn" onclick="answerButterflyBattle('>')">＞</button>
+                        <button class="compare-sign-btn" onclick="answerButterflyBattle('=')">＝</button>
+                        <button class="compare-sign-btn" onclick="answerButterflyBattle('<')">＜</button>
+                    </div>
+
+                    <div id="battleFeedback" style="min-height: 76px; background: #FFFFFF; border-radius: 12px; padding: 10px 14px; border: 1.5px solid #FED7AA; font-size: 0.92rem; text-align: left; color: #44403C;">
+                        🦋 <strong>小提示：</strong>先算「左分子 × 右分母」，再算「右分子 × 左分母」，比看看哪邊觸角數字大！
+                    </div>
+
+                    <button class="btn-cut active" id="battleNextBtn" onclick="nextButterflyBattle()" style="margin-top: 12px; display: none;">
+                        下一題 ➡
+                    </button>
+                </div>
+            </div>
+        </section>
 
         <!-- 互動工具：動態分數披薩切割實驗室 -->
         <section class="interactive-tool">
@@ -709,10 +1353,10 @@
             <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
                 <div>
                     <h2 style="font-size: 1.8rem; font-weight: 900; color: var(--primary-dark);">🎯 練習 8：分數王國闖關挑戰</h2>
-                    <p style="color: var(--text-gray);">完整取材自課本 P90~P125、平分判定、真分數累加與同分母比大小！</p>
+                    <p style="color: var(--text-gray);">完整收錄平分判定、真分數累加、同分母／同分子比大小，與 🦋 蝴蝶法異分母必殺試題！</p>
                 </div>
                 <span style="font-weight: 700; color: var(--primary-dark); background: var(--primary-bg); padding: 6px 14px; border-radius: 999px;">
-                    共 10 題
+                    共 16 題
                 </span>
             </div>
 
@@ -946,6 +1590,54 @@
                 opts: ["0 條", "1 條", "7 條", "1/7 條"],
                 ans: 0,
                 exp: "7/7 條就等於 1 條完整繩子。小安把整條剪去了，因此剩下 0 條。"
+            },
+            {
+                id: 11,
+                tag: "同分子比大小",
+                q: "兩塊一樣大的生日蛋糕，一塊平分成 3 份，另一塊平分成 5 份。小晴拿了 1/3 塊，小宇拿了 1/5 塊，誰拿的比較大塊？",
+                opts: ["小晴的 1/3 塊比較大", "小宇的 1/5 塊比較大", "兩個人一樣大", "無法比較"],
+                ans: 0,
+                exp: "分子相同時，分母越小代表切得越少塊，每一塊反而越大！也可用蝴蝶法驗證：左 1×5=5 ＞ 右 1×3=3，所以 1/3 ＞ 1/5。"
+            },
+            {
+                id: 12,
+                tag: "🦋 蝴蝶法算式",
+                q: "使用「蝴蝶法」比較 2/3 和 3/5 的大小時，左邊翅膀（左上分子 × 右下分母）算出的左觸角數字是多少？",
+                opts: ["10（因為 2 × 5 ＝ 10）", "9（因為 3 × 3 ＝ 9）", "6（因為 2 × 3 ＝ 6）", "15（因為 3 × 5 ＝ 15）"],
+                ans: 0,
+                exp: "🦋 蝴蝶法左翅膀是「左分子 × 右分母」＝ 2 × 5 ＝ 10；右翅膀是 3 × 3 ＝ 9。因為 10 ＞ 9，所以 2/3 ＞ 3/5！"
+            },
+            {
+                id: 13,
+                tag: "🦋 蝴蝶法比大小",
+                q: "請用蝴蝶法比較 3/4 和 4/5 的大小，下列哪一個結果是正確的？",
+                opts: ["3/4 ＜ 4/5", "3/4 ＞ 4/5", "3/4 ＝ 4/5", "無法用蝴蝶法比較"],
+                ans: 0,
+                exp: "🦋 蝴蝶法算式：左翅膀 3 × 5 ＝ 15，右翅膀 4 × 4 ＝ 16。因為左觸角 15 ＜ 右觸角 16，所以 3/4 ＜ 4/5！"
+            },
+            {
+                id: 14,
+                tag: "🦋 蝴蝶法相等分數",
+                q: "小蝶老師用蝴蝶法比較 2/4 和 3/6，算完左右兩邊的觸角數字後，會發現什麼驚喜？",
+                opts: ["兩邊觸角都是 12，所以 2/4 ＝ 3/6", "左邊比較大，所以 2/4 ＞ 3/6", "右邊比較大，所以 2/4 ＜ 3/6", "左邊是 8、右邊是 18"],
+                ans: 0,
+                exp: "🦋 左翅膀 2 × 6 ＝ 12，右翅膀 3 × 4 ＝ 12！兩邊觸角數字一樣大，代表 2/4 和 3/6 都剛好是一半，完全相等（＝）！"
+            },
+            {
+                id: 15,
+                tag: "🦋 蝴蝶法生活應用",
+                q: "兩瓶一樣多的柳橙汁，小美喝了 2/5 瓶，小傑喝了 3/7 瓶，誰喝得比較多？",
+                opts: ["小傑喝得比較多（15 ＞ 14）", "小美喝得比較多（14 ＞ 15）", "兩個人喝得一樣多", "題目條件不足"],
+                ans: 0,
+                exp: "🦋 用蝴蝶法比較 2/5 和 3/7：小美（左翅膀）2 × 7 ＝ 14，小傑（右翅膀）3 × 5 ＝ 15。因為 14 ＜ 15，所以小傑喝得比較多！"
+            },
+            {
+                id: 16,
+                tag: "🦋 綜合分數比大小",
+                q: "請用蝴蝶法檢查，下列哪一個分數大小比較是「正確」的？",
+                opts: ["3/4 ＞ 2/3（9 ＞ 8）", "2/5 ＞ 1/2（4 ＞ 5）", "3/8 ＞ 1/2（6 ＞ 8）", "1/4 ＞ 2/6（6 ＞ 8）"],
+                ans: 0,
+                exp: "🦋 逐一用蝴蝶法檢查：3/4 vs 2/3 → 左 3×3=9 ＞ 右 2×4=8，正確！其餘選項都是右邊觸角比較大。"
             }
         ];
 
@@ -1005,7 +1697,7 @@
                 card.innerHTML = `
                     <div class="quiz-header">
                         <span class="quiz-badge">${qItem.tag}</span>
-                        <span style="font-weight: 700; color: var(--text-gray);">第 ${qItem.displayNum} / 10 題</span>
+                        <span style="font-weight: 700; color: var(--text-gray);">第 ${qItem.displayNum} / ${processedQuiz.length} 題</span>
                     </div>
                     <div class="quiz-question">${qItem.displayNum}. ${qItem.q}</div>
                     <div class="quiz-options" id="optGroup_${qItem.id}">
@@ -1055,7 +1747,7 @@
                         correctCount++;
                     }
                 });
-                score = correctCount * 10;
+                score = Math.round((correctCount / processedQuiz.length) * 100);
 
                 const summaryCard = document.getElementById('quizSummary');
                 const scoreEl = document.getElementById('finalScore');
@@ -1063,11 +1755,11 @@
 
                 scoreEl.textContent = `${score} 分`;
                 if (score === 100) {
-                    msgEl.textContent = "🏆 完美全對！你已經完全通曉分數概念、平分真理與大小比較，獲頒分數大師勳章！";
+                    msgEl.textContent = "🏆 完美全對！你已經完全通曉分數概念、平分真理與蝴蝶法比大小，獲頒分數大師勳章！";
                 } else if (score >= 80) {
-                    msgEl.textContent = "🌟 表現優異！對單位分數與同分母大小比較掌握極佳，是優秀的分數探險家！";
+                    msgEl.textContent = "🌟 表現優異！對單位分數與蝴蝶法比大小掌握極佳，是優秀的分數探險家！";
                 } else {
-                    msgEl.textContent = "💪 再接再厲！記住「平分才算分數」與「分子等於分母就等於 1」，一定能考滿分！";
+                    msgEl.textContent = "💪 再接再厲！記住「平分才算分數」與「蝴蝶法交叉相乘比觸角」，一定能考滿分！";
                 }
 
                 summaryCard.style.display = 'block';
@@ -1189,9 +1881,492 @@
             }
         }
 
+        // ============================================================
+        // 🎬 可愛動畫影片解說劇場：《小蝶老師的蝴蝶法魔法教室》
+        // ============================================================
+        const VIDEO_EXAMPLES = [
+            { n1: 2, d1: 3, n2: 3, d2: 5, title: "2/3 vs 3/5（異分母比大小）" },
+            { n1: 3, d1: 4, n2: 5, d2: 6, title: "3/4 vs 5/6（異分母比大小）" },
+            { n1: 2, d1: 4, n2: 3, d2: 6, title: "2/4 vs 3/6（相等分數彩蛋）" },
+            { n1: 1, d1: 3, n2: 1, d2: 4, title: "1/3 vs 1/4（同分子也能驗證）" }
+        ];
+
+        const SCENE_NAMES = [
+            "第 1 / 5 幕：提出問題",
+            "第 2 / 5 幕：畫出左翅膀",
+            "第 3 / 5 幕：畫出右翅膀",
+            "第 4 / 5 幕：觸角數字大 PK",
+            "第 5 / 5 幕：披薩切塊驗證"
+        ];
+
+        let videoExampleIdx = 0;
+        let videoStep = 0;
+        let videoPlaying = false;
+        let videoTimer = null;
+        let voiceEnabled = true;
+
+        function getCompareSymbol(leftVal, rightVal) {
+            if (leftVal > rightVal) return "＞";
+            if (leftVal < rightVal) return "＜";
+            return "＝";
+        }
+
+        function getCompareWord(leftVal, rightVal) {
+            if (leftVal > rightVal) return "大於";
+            if (leftVal < rightVal) return "小於";
+            return "等於";
+        }
+
+        function buildMiniPizzaSvg(cx, cy, r, num, den, fillColor, strokeColor) {
+            let paths = `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="#FED7AA" />`;
+            const step = (2 * Math.PI) / den;
+            for (let i = 0; i < den; i++) {
+                const a1 = i * step - Math.PI / 2;
+                const a2 = (i + 1) * step - Math.PI / 2;
+                const x1 = cx + r * Math.cos(a1);
+                const y1 = cy + r * Math.sin(a1);
+                const x2 = cx + r * Math.cos(a2);
+                const y2 = cy + r * Math.sin(a2);
+                const largeArc = step > Math.PI ? 1 : 0;
+                const isFilled = i < num;
+                paths += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${isFilled ? fillColor : '#FFFBF5'}" stroke="${strokeColor}" stroke-width="1.5" />`;
+            }
+            return paths;
+        }
+
+        function getSceneNarration(ex, step) {
+            const leftProd = ex.n1 * ex.d2;
+            const rightProd = ex.n2 * ex.d1;
+            const sym = getCompareSymbol(leftProd, rightProd);
+            const word = getCompareWord(leftProd, rightProd);
+            if (step === 0) {
+                return `大家好！今天來比看看 ${ex.n1}/${ex.d1} 和 ${ex.n2}/${ex.d2} 誰比較大？分母不一樣別怕，快召喚蝴蝶法！`;
+            }
+            if (step === 1) {
+                return `第一步：畫出橘色左翅膀！把左邊分子 ${ex.n1} 乘以右邊分母 ${ex.d2}，算出左觸角是 ${leftProd}！`;
+            }
+            if (step === 2) {
+                return `第二步：畫出藍色右翅膀！把右邊分子 ${ex.n2} 乘以左邊分母 ${ex.d1}，算出右觸角是 ${rightProd}！`;
+            }
+            if (step === 3) {
+                return `第三步：比看看兩邊觸角！左邊 ${leftProd} ${word} 右邊 ${rightProd}，所以 ${ex.n1}/${ex.d1} ${sym} ${ex.n2}/${ex.d2}！`;
+            }
+            return `太棒了！看看下方的披薩切塊圖，${ex.n1}/${ex.d1} 真的 ${word} ${ex.n2}/${ex.d2}！蝴蝶法是不是超簡單又超準呢？`;
+        }
+
+        function speakNarration(text) {
+            if (!voiceEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'zh-TW';
+                utter.rate = 1.05;
+                utter.pitch = 1.15;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                // 語音不支援時靜默降級
+            }
+        }
+
+        function renderButterflyVideoScene(shouldSpeak = false) {
+            const ex = VIDEO_EXAMPLES[videoExampleIdx];
+            const leftProd = ex.n1 * ex.d2;
+            const rightProd = ex.n2 * ex.d1;
+            const sym = getCompareSymbol(leftProd, rightProd);
+            const svg = document.getElementById('butterflyVideoSvg');
+
+            const showLeftWing = videoStep >= 1;
+            const showRightWing = videoStep >= 2;
+            const showResult = videoStep >= 3;
+            const showPizzaProof = videoStep >= 4;
+
+            // 可愛小蝶老師 SVG 角色（左上角：外層定位、內層浮動動畫，避免 CSS transform 覆蓋 translate）
+            const mascotSvg = `
+                <g transform="translate(76, 86)"><g class="mascot-float">
+                    <ellipse cx="-24" cy="-6" rx="22" ry="15" transform="rotate(-24 -24 -6)" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/>
+                    <ellipse cx="24" cy="-6" rx="22" ry="15" transform="rotate(24 24 -6)" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+                    <ellipse cx="-18" cy="14" rx="15" ry="11" transform="rotate(18 -18 14)" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+                    <ellipse cx="18" cy="14" rx="15" ry="11" transform="rotate(-18 18 14)" fill="#7DD3FC" stroke="#0369A1" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="18" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5"/>
+                    <path d="M -7 -16 Q -14 -30 -20 -26" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M 7 -16 Q 14 -30 20 -26" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="-20" cy="-26" r="3.5" fill="#EA580C"/>
+                    <circle cx="20" cy="-26" r="3.5" fill="#0284C7"/>
+                    <circle cx="-6" cy="-2" r="2.8" fill="#1C1917"/>
+                    <circle cx="6" cy="-2" r="2.8" fill="#1C1917"/>
+                    <circle cx="-11" cy="3" r="3.2" fill="#FDA4AF" opacity="0.8"/>
+                    <circle cx="11" cy="3" r="3.2" fill="#FDA4AF" opacity="0.8"/>
+                    <path d="M -5 5 Q 0 11 5 5" fill="none" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="-38" y="34" width="76" height="22" rx="11" fill="#EA580C"/>
+                    <text x="0" y="49" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">小蝶老師</text>
+                </g></g>
+            `;
+
+            // 可愛小披薩同學（右上角）
+            const friendSvg = `
+                <g transform="translate(684, 88)">
+                    <polygon points="0,-28 28,24 -28,24" fill="#FDE047" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M -30 24 Q 0 34 30 24" fill="none" stroke="#EA580C" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="-6" cy="2" r="2.8" fill="#1C1917"/>
+                    <circle cx="6" cy="2" r="2.8" fill="#1C1917"/>
+                    <path d="M -4 10 Q 0 14 4 10" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="0" cy="-10" r="4" fill="#EF4444"/>
+                    <circle cx="12" cy="14" r="3.5" fill="#EF4444"/>
+                    <rect x="-42" y="34" width="84" height="22" rx="11" fill="#0284C7"/>
+                    <text x="0" y="49" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">小披薩同學</text>
+                </g>
+            `;
+
+            // 中央蝴蝶法主舞台 (中心點 x=380, y=185)
+            // 左分數中心 x=290 (分子 y=155, 分母 y=230), 右分數中心 x=470 (分子 y=155, 分母 y=230)
+            const leftWingSvg = showLeftWing ? `
+                <g>
+                    <ellipse cx="380" cy="192" rx="135" ry="42" transform="rotate(24 380 192)" fill="rgba(251, 146, 60, 0.24)" stroke="#EA580C" stroke-width="4" stroke-dasharray="${videoStep === 1 ? '10 6' : 'none'}"/>
+                    <path d="M 320 120 Q 290 88 262 76" fill="none" stroke="#EA580C" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="242" cy="68" r="28" fill="#EA580C" stroke="#FFF7ED" stroke-width="3"/>
+                    <text x="242" y="76" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900" font-family="Fredoka, sans-serif">${leftProd}</text>
+                    <rect x="136" y="102" width="128" height="28" rx="14" fill="#FFEDD5" stroke="#FB923C" stroke-width="2"/>
+                    <text x="200" y="121" text-anchor="middle" fill="#9A3412" font-size="13.5" font-weight="800">左翅 ${ex.n1} × ${ex.d2} ＝ ${leftProd}</text>
+                </g>
+            ` : '';
+
+            const rightWingSvg = showRightWing ? `
+                <g>
+                    <ellipse cx="380" cy="192" rx="135" ry="42" transform="rotate(-24 380 192)" fill="rgba(56, 189, 248, 0.24)" stroke="#0284C7" stroke-width="4" stroke-dasharray="${videoStep === 2 ? '10 6' : 'none'}"/>
+                    <path d="M 440 120 Q 470 88 498 76" fill="none" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="518" cy="68" r="28" fill="#0284C7" stroke="#F0F9FF" stroke-width="3"/>
+                    <text x="518" y="76" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900" font-family="Fredoka, sans-serif">${rightProd}</text>
+                    <rect x="496" y="102" width="128" height="28" rx="14" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2"/>
+                    <text x="560" y="121" text-anchor="middle" fill="#075985" font-size="13.5" font-weight="800">右翅 ${ex.n2} × ${ex.d1} ＝ ${rightProd}</text>
+                </g>
+            ` : '';
+
+            const centerResultSvg = showResult ? `
+                <g>
+                    <circle cx="380" cy="68" r="24" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+                    <text x="380" y="78" text-anchor="middle" fill="#9A3412" font-size="28" font-weight="900">${sym}</text>
+                    <ellipse cx="380" cy="192" rx="16" ry="38" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5"/>
+                    <circle cx="375" cy="184" r="2.3" fill="#1C1917"/>
+                    <circle cx="385" cy="184" r="2.3" fill="#1C1917"/>
+                    <path d="M 375 194 Q 380 199 385 194" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="260" y="280" width="240" height="44" rx="22" fill="#16A34A" stroke="#BBF7D0" stroke-width="3"/>
+                    <text x="380" y="309" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="900">結論：${ex.n1}/${ex.d1}  ${sym}  ${ex.n2}/${ex.d2}</text>
+                </g>
+            ` : `
+                <g>
+                    <circle cx="380" cy="192" r="24" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5" stroke-dasharray="5 4"/>
+                    <text x="380" y="201" text-anchor="middle" fill="#B45309" font-size="24" font-weight="900">？</text>
+                </g>
+            `;
+
+            const pizzaProofSvg = showPizzaProof ? `
+                <g>
+                    ${buildMiniPizzaSvg(115, 275, 44, ex.n1, ex.d1, "#EA580C", "#9A3412")}
+                    <text x="115" y="340" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="900">左邊 ${ex.n1}/${ex.d1} 個披薩</text>
+                    ${buildMiniPizzaSvg(645, 275, 44, ex.n2, ex.d2, "#0284C7", "#075985")}
+                    <text x="645" y="340" text-anchor="middle" fill="#075985" font-size="14" font-weight="900">右邊 ${ex.n2}/${ex.d2} 個披薩</text>
+                </g>
+            ` : '';
+
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#FFFDF7"/>
+                        <stop offset="100%" stop-color="#FEF3C7"/>
+                    </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="760" height="360" fill="url(#skyBg)"/>
+                <circle cx="62" cy="30" r="10" fill="#FDE68A" opacity="0.6"/>
+                <circle cx="712" cy="34" r="14" fill="#BAE6FD" opacity="0.6"/>
+                <rect x="165" y="20" width="430" height="320" rx="22" fill="#FFFFFF" stroke="#FED7AA" stroke-width="3"/>
+
+                ${mascotSvg}
+                ${friendSvg}
+                ${leftWingSvg}
+                ${rightWingSvg}
+                ${centerResultSvg}
+
+                <!-- 左分數 -->
+                <g>
+                    <text x="290" y="168" text-anchor="middle" fill="#C2410C" font-size="44" font-weight="900" font-family="Fredoka, sans-serif">${ex.n1}</text>
+                    <line x1="258" y1="186" x2="322" y2="186" stroke="#1C1917" stroke-width="5" stroke-linecap="round"/>
+                    <text x="290" y="236" text-anchor="middle" fill="#C2410C" font-size="44" font-weight="900" font-family="Fredoka, sans-serif">${ex.d1}</text>
+                </g>
+
+                <!-- 右分數 -->
+                <g>
+                    <text x="470" y="168" text-anchor="middle" fill="#0369A1" font-size="44" font-weight="900" font-family="Fredoka, sans-serif">${ex.n2}</text>
+                    <line x1="438" y1="186" x2="502" y2="186" stroke="#1C1917" stroke-width="5" stroke-linecap="round"/>
+                    <text x="470" y="236" text-anchor="middle" fill="#0369A1" font-size="44" font-weight="900" font-family="Fredoka, sans-serif">${ex.d2}</text>
+                </g>
+
+                ${pizzaProofSvg}
+            `;
+
+            const narration = getSceneNarration(ex, videoStep);
+            document.getElementById('videoSubtitleText').textContent = narration;
+            document.getElementById('videoSceneIndicator').textContent = SCENE_NAMES[videoStep];
+            document.getElementById('videoTimeLabel').textContent = `0${videoStep + 1} / 05`;
+            document.getElementById('videoProgressFill').style.width = `${(videoStep + 1) * 20}%`;
+
+            const dots = document.querySelectorAll('#videoStepDots .step-dot-btn');
+            dots.forEach((btn, idx) => btn.classList.toggle('active', idx === videoStep));
+
+            if (shouldSpeak) {
+                speakNarration(narration);
+            }
+        }
+
+        function stopVideoPlayback() {
+            videoPlaying = false;
+            if (videoTimer) {
+                clearInterval(videoTimer);
+                videoTimer = null;
+            }
+            const btn = document.getElementById('btnPlayPause');
+            if (btn) btn.textContent = '▶ 播放動畫';
+        }
+
+        function toggleVideoPlay() {
+            if (videoPlaying) {
+                stopVideoPlayback();
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                return;
+            }
+            if (videoStep >= 4) {
+                videoStep = 0;
+            }
+            videoPlaying = true;
+            document.getElementById('btnPlayPause').textContent = '⏸ 暫停動畫';
+            renderButterflyVideoScene(true);
+            playSound('correct');
+
+            videoTimer = setInterval(() => {
+                if (videoStep < 4) {
+                    videoStep++;
+                    renderButterflyVideoScene(true);
+                    if (videoStep === 4) {
+                        playSound('complete');
+                        stopVideoPlayback();
+                    }
+                } else {
+                    stopVideoPlayback();
+                }
+            }, 3800);
+        }
+
+        function stepVideo(delta) {
+            stopVideoPlayback();
+            videoStep = Math.max(0, Math.min(4, videoStep + delta));
+            renderButterflyVideoScene(true);
+        }
+
+        function jumpVideoStep(stepIdx) {
+            stopVideoPlayback();
+            videoStep = stepIdx;
+            renderButterflyVideoScene(true);
+        }
+
+        function replayVideo() {
+            stopVideoPlayback();
+            videoStep = 0;
+            toggleVideoPlay();
+        }
+
+        function selectVideoExample(idx) {
+            stopVideoPlayback();
+            videoExampleIdx = idx;
+            videoStep = 0;
+            const pills = document.querySelectorAll('#theaterPresetsRow .preset-pill');
+            pills.forEach((p, i) => p.classList.toggle('active', i === idx));
+            renderButterflyVideoScene(false);
+            playSound('correct');
+        }
+
+        function toggleVoiceNarration() {
+            voiceEnabled = !voiceEnabled;
+            const btn = document.getElementById('btnVoiceToggle');
+            btn.classList.toggle('voice-on', voiceEnabled);
+            btn.textContent = voiceEnabled ? '🔊 語音旁白：開' : '🔇 語音旁白：關';
+            if (!voiceEnabled && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        // ============================================================
+        // 🧪 蝴蝶法自由實驗機
+        // ============================================================
+        const labState = { n1: 2, d1: 3, n2: 3, d2: 5 };
+
+        function adjustLabFrac(key, delta) {
+            if (key === 'd1' || key === 'd2') {
+                labState[key] = Math.max(2, Math.min(10, labState[key] + delta));
+                const nKey = key === 'd1' ? 'n1' : 'n2';
+                if (labState[nKey] > labState[key]) labState[nKey] = labState[key];
+            } else {
+                const dKey = key === 'n1' ? 'd1' : 'd2';
+                labState[key] = Math.max(1, Math.min(labState[dKey], labState[key] + delta));
+            }
+            renderButterflyLab();
+        }
+
+        function renderButterflyLab() {
+            const { n1, d1, n2, d2 } = labState;
+            const leftProd = n1 * d2;
+            const rightProd = n2 * d1;
+            const sym = getCompareSymbol(leftProd, rightProd);
+
+            document.getElementById('labN1').textContent = n1;
+            document.getElementById('labD1').textContent = d1;
+            document.getElementById('labN2').textContent = n2;
+            document.getElementById('labD2').textContent = d2;
+            document.getElementById('labSignBadge').textContent = sym;
+
+            const svg = document.getElementById('butterflyLabSvg');
+            svg.innerHTML = `
+                <ellipse cx="180" cy="112" rx="78" ry="26" transform="rotate(24 180 112)" fill="rgba(251, 146, 60, 0.22)" stroke="#EA580C" stroke-width="3"/>
+                <ellipse cx="180" cy="112" rx="78" ry="26" transform="rotate(-24 180 112)" fill="rgba(56, 189, 248, 0.22)" stroke="#0284C7" stroke-width="3"/>
+                <path d="M 142 66 Q 124 44 106 38" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 218 66 Q 236 44 254 38" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="96" cy="34" r="21" fill="#EA580C"/>
+                <text x="96" y="41" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="900" font-family="Fredoka, sans-serif">${leftProd}</text>
+                <circle cx="264" cy="34" r="21" fill="#0284C7"/>
+                <text x="264" y="41" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="900" font-family="Fredoka, sans-serif">${rightProd}</text>
+                <circle cx="180" cy="34" r="18" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+                <text x="180" y="41" text-anchor="middle" fill="#9A3412" font-size="20" font-weight="900">${sym}</text>
+
+                <text x="128" y="98" text-anchor="middle" fill="#C2410C" font-size="28" font-weight="900" font-family="Fredoka, sans-serif">${n1}</text>
+                <line x1="110" y1="108" x2="146" y2="108" stroke="#1C1917" stroke-width="3.5" stroke-linecap="round"/>
+                <text x="128" y="138" text-anchor="middle" fill="#C2410C" font-size="28" font-weight="900" font-family="Fredoka, sans-serif">${d1}</text>
+
+                <text x="232" y="98" text-anchor="middle" fill="#0369A1" font-size="28" font-weight="900" font-family="Fredoka, sans-serif">${n2}</text>
+                <line x1="214" y1="108" x2="250" y2="108" stroke="#1C1917" stroke-width="3.5" stroke-linecap="round"/>
+                <text x="232" y="138" text-anchor="middle" fill="#0369A1" font-size="28" font-weight="900" font-family="Fredoka, sans-serif">${d2}</text>
+
+                ${buildMiniPizzaSvg(46, 128, 30, n1, d1, "#EA580C", "#9A3412")}
+                ${buildMiniPizzaSvg(314, 128, 30, n2, d2, "#0284C7", "#075985")}
+            `;
+
+            document.getElementById('labResultText').innerHTML = `
+                🧡 左翅膀 ${n1} × ${d2} ＝ <strong>${leftProd}</strong>　vs　💙 右翅膀 ${n2} × ${d1} ＝ <strong>${rightProd}</strong><br>
+                因為 ${leftProd} ${sym} ${rightProd}，所以 <strong>${n1}/${d1} ${sym} ${n2}/${d2}</strong>！
+            `;
+        }
+
+        // ============================================================
+        // ⚡ 蝴蝶法比大小快閃挑戰（24 題洗牌不重複 Deck Queue）
+        // ============================================================
+        const BUTTERFLY_BATTLE_POOL = [
+            { n1: 2, d1: 3, n2: 3, d2: 5, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 3, d1: 4, n2: 4, d2: 5, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 2, d1: 4, n2: 3, d2: 6, type: "✨ 相等分數彩蛋" },
+            { n1: 1, d1: 3, n2: 1, d2: 5, type: "🍰 同分子比大小" },
+            { n1: 5, d1: 8, n2: 3, d2: 8, type: "🍕 同分母比大小" },
+            { n1: 2, d1: 5, n2: 3, d2: 7, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 3, d1: 5, n2: 4, d2: 7, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 1, d1: 2, n2: 4, d2: 8, type: "✨ 相等分數彩蛋" },
+            { n1: 4, d1: 6, n2: 2, d2: 3, type: "✨ 相等分數彩蛋" },
+            { n1: 3, d1: 8, n2: 2, d2: 5, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 5, d1: 6, n2: 7, d2: 8, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 2, d1: 7, n2: 2, d2: 9, type: "🍰 同分子比大小" },
+            { n1: 4, d1: 9, n2: 5, d2: 9, type: "🍕 同分母比大小" },
+            { n1: 3, d1: 4, n2: 5, d2: 6, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 2, d1: 3, n2: 4, d2: 6, type: "✨ 相等分數彩蛋" },
+            { n1: 1, d1: 4, n2: 2, d2: 7, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 5, d1: 7, n2: 4, d2: 6, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 3, d1: 10, n2: 2, d2: 6, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 4, d1: 5, n2: 7, d2: 9, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 3, d1: 6, n2: 5, d2: 10, type: "✨ 相等分數彩蛋" },
+            { n1: 1, d1: 6, n2: 1, d2: 4, type: "🍰 同分子比大小" },
+            { n1: 6, d1: 8, n2: 3, d2: 4, type: "✨ 相等分數彩蛋" },
+            { n1: 5, d1: 9, n2: 3, d2: 5, type: "🦋 異分母蝴蝶挑戰" },
+            { n1: 7, d1: 10, n2: 3, d2: 4, type: "🦋 異分母蝴蝶挑戰" }
+        ];
+
+        let battleDeck = [];
+        let currentBattleItem = null;
+        let battleAnswered = false;
+        let battleScore = 0;
+        let battleStreak = 0;
+        let lastBattleKey = "";
+
+        function drawNextBattleItem() {
+            if (battleDeck.length === 0) {
+                battleDeck = shuffleArray([...BUTTERFLY_BATTLE_POOL]);
+                const top = battleDeck[battleDeck.length - 1];
+                const topKey = `${top.n1}/${top.d1}_${top.n2}/${top.d2}`;
+                if (lastBattleKey && topKey === lastBattleKey && battleDeck.length > 1) {
+                    [battleDeck[battleDeck.length - 1], battleDeck[0]] = [battleDeck[0], battleDeck[battleDeck.length - 1]];
+                }
+            }
+            const item = battleDeck.pop();
+            lastBattleKey = `${item.n1}/${item.d1}_${item.n2}/${item.d2}`;
+            return item;
+        }
+
+        function nextButterflyBattle() {
+            currentBattleItem = drawNextBattleItem();
+            battleAnswered = false;
+
+            document.getElementById('battleHintTag').textContent = currentBattleItem.type;
+            document.getElementById('battleN1').textContent = currentBattleItem.n1;
+            document.getElementById('battleD1').textContent = currentBattleItem.d1;
+            document.getElementById('battleN2').textContent = currentBattleItem.n2;
+            document.getElementById('battleD2').textContent = currentBattleItem.d2;
+            document.getElementById('battleCenterSign').textContent = '？';
+            document.getElementById('battleNextBtn').style.display = 'none';
+            document.getElementById('battleFeedback').innerHTML = `🦋 <strong>小提示：</strong>先算「左分子 ${currentBattleItem.n1} × 右分母 ${currentBattleItem.d2}」，再算「右分子 ${currentBattleItem.n2} × 左分母 ${currentBattleItem.d1}」！`;
+
+            const btns = document.querySelectorAll('#battleBtnRow .compare-sign-btn');
+            btns.forEach(b => {
+                b.disabled = false;
+                b.classList.remove('correct', 'wrong');
+            });
+        }
+
+        function answerButterflyBattle(choice) {
+            if (battleAnswered || !currentBattleItem) return;
+            battleAnswered = true;
+
+            const { n1, d1, n2, d2 } = currentBattleItem;
+            const leftProd = n1 * d2;
+            const rightProd = n2 * d1;
+            const correctChoice = leftProd > rightProd ? '>' : (leftProd < rightProd ? '<' : '=');
+            const sym = getCompareSymbol(leftProd, rightProd);
+
+            const btns = document.querySelectorAll('#battleBtnRow .compare-sign-btn');
+            const mapOrder = ['>', '=', '<'];
+            btns.forEach((b, idx) => {
+                b.disabled = true;
+                if (mapOrder[idx] === correctChoice) b.classList.add('correct');
+                if (mapOrder[idx] === choice && choice !== correctChoice) b.classList.add('wrong');
+            });
+
+            document.getElementById('battleCenterSign').textContent = sym;
+
+            const fb = document.getElementById('battleFeedback');
+            if (choice === correctChoice) {
+                battleStreak++;
+                battleScore += 10 + battleStreak * 5;
+                playSound('correct');
+                fb.innerHTML = `🎉 <strong style="color: #15803D;">答對了！</strong><br>🦋 蝴蝶法算式：左翅膀 ${n1}×${d2}＝<strong>${leftProd}</strong>，右翅膀 ${n2}×${d1}＝<strong>${rightProd}</strong>，所以 <strong>${n1}/${d1} ${sym} ${n2}/${d2}</strong>！`;
+            } else {
+                battleStreak = 0;
+                playSound('wrong');
+                fb.innerHTML = `💡 <strong style="color: #B91C1C;">差一點點！正確答案是 ${sym}</strong><br>🦋 蝴蝶法算式：左翅膀 ${n1}×${d2}＝<strong>${leftProd}</strong>，右翅膀 ${n2}×${d1}＝<strong>${rightProd}</strong>，所以 <strong>${n1}/${d1} ${sym} ${n2}/${d2}</strong>！`;
+            }
+
+            document.getElementById('battleScore').textContent = battleScore;
+            document.getElementById('battleStreak').textContent = battleStreak;
+            document.getElementById('battleNextBtn').style.display = 'inline-block';
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             nextShooterRound();
             renderPizza();
+            renderButterflyVideoScene(false);
+            renderButterflyLab();
+            nextButterflyBattle();
             initQuiz();
         });
     </script>
