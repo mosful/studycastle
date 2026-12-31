@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-path = r"C:\Users\MossLin林建良\.gemini\GEMINI.md"
+path = r"C:\Users\Moss.Lin\.gemini\GEMINI.md"
 
 with open(path, "r", encoding="utf-8") as f:
     text = f.read()
